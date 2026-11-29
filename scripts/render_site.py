@@ -1,4 +1,4 @@
-"""Render short, source-checked reading editions; retain full technical studies in Markdown."""
+"""Render source-checked reading editions; retain canonical research records in Markdown."""
 
 from __future__ import annotations
 
@@ -87,6 +87,11 @@ def validate_study(root: Path, slug: str, study: dict, ledger: dict) -> dict[str
         if "caption" in section:
             public_text(section["caption"], values)
         if "table" in section:
+            table = section["table"]
+            if "label" in table:
+                public_text(table["label"], values)
+            if "compact" in table and not isinstance(table["compact"], bool):
+                raise ValueError(f"Invalid table layout in {slug}")
             for row in [section["table"]["heading"], *section["table"]["rows"]]:
                 for cell in row:
                     public_text(cell, values)
@@ -160,7 +165,12 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
                      for paragraph in section["paragraphs"])
         if "table" in section:
             table = section["table"]
-            parts.append('<section class="table-scroll" tabindex="0" aria-label="Historical results comparison"><table>')
+            table_label = public_text(table.get("label", "Historical results comparison"), values)
+            table_class = ' class="compact-table"' if table.get("compact", False) else ""
+            if study.get("expanded", False) and not table.get("compact", False):
+                parts.append('<p class="table-note">On small screens, scroll sideways to see every column.</p>')
+            parts.append(f'<section class="table-scroll" tabindex="0" aria-label="{table_label}">'
+                         f'<table{table_class}>')
             parts.append("<thead><tr>" + "".join(
                 f'<th scope="col">{public_text(h, values)}</th>'
                 for h in table["heading"]) + "</tr></thead><tbody>")
@@ -203,9 +213,10 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
         f'<a href="{other_slug}.html">{escape(other["name"])}</a>'
         for other_slug, other in STUDIES.items() if other_slug != slug
     )
+    article_class = ' class="study-expanded"' if study.get("expanded", False) else ""
     html = f"""<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#research">Studies</a>
 <span aria-hidden="true"> / </span><span aria-current="page">{label}</span></nav>
-<article><div class="article-head">
+<article{article_class}><div class="article-head">
 <h1>{public_text(study["title"], values)}</h1>
 <p class="lead">{public_text(study["subtitle"], values)}</p>
 <p><strong>Decision.</strong> {public_text(study["decision"], values)}</p>

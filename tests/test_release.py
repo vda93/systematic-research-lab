@@ -208,6 +208,28 @@ class PublicationAuditTests(unittest.TestCase):
         self.assertFalse(archived('docs/orb.html', blob, merge))
         self.assertFalse(archived(page, '0' * 40, merge))
 
+    def test_pre_expansion_stylesheet_is_bound_to_exact_blob_path_and_ancestry(self):
+        from scripts.audit_public import (
+            is_archived_site_blob, PRE_EXPANSION_STYLESHEET_BLOB,
+        )
+
+        old = {'pre-expansion-commit'}
+        self.assertTrue(is_archived_site_blob(
+            'docs/site.css', PRE_EXPANSION_STYLESHEET_BLOB, 'pre-expansion-commit',
+            pre_expansion_style_revisions=old))
+        for path, blob, revision in (
+                ('docs/site.css', PRE_EXPANSION_STYLESHEET_BLOB, 'new-commit'),
+                ('docs/other.css', PRE_EXPANSION_STYLESHEET_BLOB, 'pre-expansion-commit'),
+                ('docs/site.css', '0' * 40, 'pre-expansion-commit')):
+            with self.subTest(path=path, blob=blob, revision=revision):
+                self.assertFalse(is_archived_site_blob(
+                    path, blob, revision, pre_expansion_style_revisions=old))
+        self.assertFalse(is_archived_site_blob(
+            'docs/site.css', PRE_EXPANSION_STYLESHEET_BLOB, 'pre-expansion-commit'))
+        self.assertFalse(is_archived_site_blob(
+            'docs/site.css', PRE_EXPANSION_STYLESHEET_BLOB, 'pre-expansion-commit',
+            prior_style_revisions=old))
+
     def test_ownership_page_is_retired_without_erasing_git_history(self):
         root = Path(__file__).resolve().parents[1]
         archived = json.loads((root / 'archived-public-paths.json').read_text())
