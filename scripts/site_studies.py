@@ -338,7 +338,7 @@ STUDIES = json.loads(r"""{
               "Midpoint high and low over {range} minutes from {open}; discovery also compares {short_range} and {long_range} minutes."
             ],
             [
-              "Confirmation",
+              "Signal close",
               "Completed {timeframe} midpoint close strictly outside the range. The preceding completed close must be inside, including its boundaries."
             ],
             [
@@ -465,11 +465,12 @@ STUDIES = json.loads(r"""{
         "heading": "What adding EMA changed",
         "paragraphs": [
           "I compared every matched {ema}-off/on pair while holding market, range length, direction and ATR fixed. The chart includes all {ema_pairs} pairs on a common discovery calendar. Positive values favor EMA.",
-          "The effect depended on the metric. Profit factor (PF), gross winning R divided by absolute gross losing R, often improved on {tech}. Daily returns were less consistent. Lower realized drawdown came with fewer trades, so it does not by itself establish a stronger edge.",
+          "The effect depended on the metric. Profit factor (PF), gross winning R divided by absolute gross losing R, often improved on {tech}. In the table, daily R is commission-scenario R per common eligible day; drawdown is realized gross drawdown. Lower drawdown came with fewer trades, so it does not by itself establish a stronger edge.",
           "The paired daily analysis did not establish an EMA improvement. None of the {contrasts} fixed contrasts survived Holm multiple-testing correction, which accounts for testing several comparisons. Those tests concern differences among configurations, not every strategy's absolute expectancy. The shortlisted EMA-on {tech} variant was blocked by defective source history; EMA's later performance remains unknown."
         ],
         "table": {
           "label": "Effects of enabling EMA across all matched discovery comparisons",
+          "compact": true,
           "heading": [
             "Effect of EMA",
             "{us}: {pairs_per_market} pairs",
@@ -477,17 +478,17 @@ STUDIES = json.loads(r"""{
           ],
           "rows": [
             [
-              "PF higher / lower / unchanged",
+              "PF: higher / lower / same",
               "{us_pf_counts}",
               "{tech_pf_counts}"
             ],
             [
-              "Commission-scenario R per common day higher / lower",
+              "Daily R: higher / lower",
               "{us_daily_counts}",
               "{tech_daily_counts}"
             ],
             [
-              "Realized gross drawdown lower / higher / unchanged",
+              "Drawdown: lower / higher / same",
               "{us_drawdown_counts}",
               "{tech_drawdown_counts}"
             ],
@@ -500,7 +501,7 @@ STUDIES = json.loads(r"""{
         },
         "figure": "orb-setup-filters-ema.svg",
         "alt": "All twenty-four matched EMA-on minus EMA-off differences in commission-scenario R per common eligible day, split by market",
-        "caption": "Each dot is EMA on minus off. The configurations overlap; these are descriptive differences, not independent trials or individual significance estimates. Unchanged table values refer to published precision.",
+        "caption": "Each dot is EMA on minus off. The configurations overlap; these are descriptive differences, not independent trials or individual significance estimates. Same in the table means unchanged at published precision.",
         "sources": [
           "ORBF1",
           "ORBF2"
