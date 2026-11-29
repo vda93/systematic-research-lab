@@ -1,12 +1,14 @@
 # Maintaining the research website
 
-The site has two layers: concise public reading editions and complete technical research records. The public copy is in [scripts/site_studies.py](../scripts/site_studies.py), while the detailed [ORBINDEX](../studies/orbindex.md), [news-release](../studies/news-research.md), and [ORB setup and filter](../studies/orb-setup-filters.md) articles remain canonical for scientific results.
+The site has two layers: public reading editions and canonical research records. The public copy is in [scripts/site_studies.py](../scripts/site_studies.py), while the detailed [ORBINDEX](../studies/orbindex.md), [news-release](../studies/news-research.md), and [ORB setup and filter](../studies/orb-setup-filters.md) articles remain canonical for scientific results. The ORB setup page is an expanded case study: readers can assess its rules, samples, matched results and limitations directly on the website.
 
 ## Editing a reading edition
 
-Edit the study's presentation copy and keep the summary limited to the question, the actual decision, the evidence and the most consequential uncertainty. Numeric facts are bound to registered paragraphs of the complete studies. The renderer refuses unbound numeric claims or figures without matching source IDs.
+Edit the study's presentation copy around the question, the actual decision, the evidence and the most consequential uncertainty. Numeric facts, including table labels, are bound to registered paragraphs of the complete studies. The renderer refuses unbound numeric claims or figures without matching source IDs.
 
-The ORB setup and filter study also links to a [technical appendix](../studies/orb-setup-filters-appendix.md) for implementation details, missing-data conventions, and statistical limits. Its reading edition shows the illustrative setup, matched-period results, complete EMA comparison, and fixed-trade cost sensitivity. The recorded signal-admission breakdown stays in the appendix. Preserve each figure's denominator and limits: the setup is schematic, EMA pairs overlap, and the cost curve holds the observed closes fixed.
+The ORB setup and filter study also links to a [technical appendix](../studies/orb-setup-filters-appendix.md) for implementation details, missing-data conventions, and statistical limits. Its expanded reading edition includes the exact rule and sample tables, every later-tested setup, the complete matched EMA summary, fixed-trade cost sensitivity, and supplemental uncertainty. It retains the illustrative setup and a concise account of signal admission; the complete admission breakdown stays in the appendix. Preserve each figure's denominator and limits: the setup is schematic, EMA pairs overlap, and the cost curve holds the observed closes fixed.
+
+The expanded article has a separate, explicit length budget in the rendering tests. Other studies keep their concise budgets. Its mobile contents remain visible, compact rule and sample tables fit the viewport, and wider numerical tables scroll within their own labeled regions. Preserve the existing source checks and exact asset hashes when revising layout or copy.
 
 The original ORBINDEX figures, tables and technical classifications remain in its complete record. The public page should explain potential prior exposure of the later period in ordinary language, not print internal status flags.
 
@@ -20,7 +22,7 @@ python -m coverage report
 python scripts/audit_public.py --history
 ```
 
-Review the generated HTML changes, claim bindings, exact release inventory, Git history audit, figures and source links before opening a PR. Check all pages on desktop and mobile, with network resources blocked to verify that the approved SVG figures remain usable offline. The website's short reading editions are not substitutes for the full technical records.
+Review the generated HTML changes, claim bindings, exact release inventory, Git history audit, figures and source links before opening a PR. Check all pages on desktop and mobile, with network resources blocked to verify that the approved SVG figures remain usable offline. The website articles explain the study; the canonical records and appendix retain the complete audit trail.
 
 ## Publishing
 

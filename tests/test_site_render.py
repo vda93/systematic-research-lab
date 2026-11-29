@@ -1,5 +1,6 @@
-"""Public reading editions must stay short, source-checked and reproducible."""
+"""Public reading editions must stay focused, source-checked and reproducible."""
 
+from copy import deepcopy
 import json
 from pathlib import Path
 import re
@@ -51,23 +52,40 @@ class SiteRenderingTests(unittest.TestCase):
         finally:
             STUDIES["orbindex"]["facts"]["a_eur"]["value"] = original
 
-    def test_short_website_and_full_technical_record_are_distinct(self):
+    def test_reading_editions_have_explicit_lengths_and_keep_source_links(self):
         orb = (ROOT / "docs/orbindex.html").read_text(encoding="utf-8")
         news = (ROOT / "docs/macroimpulse.html").read_text(encoding="utf-8")
         filters = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
-        for html in (orb, news, filters):
+        # The ORB setup article includes full rules and matched results at the
+        # author's request. Other studies retain their concise reading editions.
+        for html, word_limit in ((orb, 1000), (news, 1000), (filters, 2000)):
             self.assertNotIn("OOS_EXPLORATORY", html)
             self.assertNotIn("POSSIBLE_PRIOR_EXPOSURE", html)
             self.assertIn("Data and verification", html)
             self.assertIn("Complete research record", html)
             self.assertNotIn('class="mark"', html)
-            self.assertLess(len(re.sub(r"<[^>]+>", " ", html).split()), 1000)
+            self.assertLess(len(re.sub(r"<[^>]+>", " ", html).split()), word_limit)
         self.assertIn("cannot be treated as a completely fresh independent test", orb)
         self.assertIn("None of the frozen portfolios was promoted", orb)
         self.assertIn("News-Release Trading", news)
         self.assertIn("Why I shelved this", news)
         self.assertIn("slippage", news)
         self.assertNotIn("MacroImpulse", news)
+
+    def test_table_labels_keep_numeric_binding_and_escape_markup(self):
+        ledger = json.loads((ROOT / "data/claim-registry.json").read_text(encoding="utf-8"))
+        study = deepcopy(STUDIES["orb-setup-filters"])
+        table = next(section["table"] for section in study["sections"] if "table" in section)
+        table["label"] = "Unverified return 999.9%"
+        with self.assertRaises(ValueError):
+            render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
+        table["label"] = 'Rules for {us}: "quotes" & <markup>'
+        values = render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
+        page = render_site.article(ROOT, "orb-setup-filters", study, values).decode()
+        self.assertIn('aria-label="Rules for US500: &quot;quotes&quot; &amp; &lt;markup&gt;"', page)
+        table["compact"] = "unexpected-class"
+        with self.assertRaises(ValueError):
+            render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
 
     def test_full_orbindex_record_and_verified_figures_remain(self):
         article = (ROOT / "studies/orbindex.md").read_text(encoding="utf-8")

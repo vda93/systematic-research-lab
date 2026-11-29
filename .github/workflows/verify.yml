@@ -76,7 +76,7 @@ jobs:
               test -s "$snapshot/docs/$page.html"
               viewports=(1440,1000 390,844)
               if [[ "$page" == orb-setup-filters ]]; then
-                viewports+=(1440,6000 390,10000)
+                viewports+=(1440,9000 390,16000)
               fi
               for viewport in "${viewports[@]}"; do
                 google-chrome --headless --disable-gpu --disable-dev-shm-usage \

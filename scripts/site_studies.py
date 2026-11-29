@@ -7,7 +7,7 @@ import json
 STUDIES = json.loads(r"""{
   "orb-setup-filters": {
     "name": "ORB Setup and Filters",
-    "title": "Opening-range breakout: filters and later performance",
+    "title": "Opening-range breakout: do the filters hold up?",
     "technical": "studies/orb-setup-filters.md",
     "appendix": "studies/orb-setup-filters-appendix.md",
     "data": "data/orb-setup-filters-public.json",
@@ -80,102 +80,453 @@ STUDIES = json.loads(r"""{
       "break_even": {
         "value": "0.0233",
         "source": "ORBF2"
+      },
+      "timeframe": {
+        "value": "M15",
+        "source": "ORBF1"
+      },
+      "short_range": {
+        "value": "5",
+        "source": "ORBF1"
+      },
+      "long_range": {
+        "value": "30",
+        "source": "ORBF1"
+      },
+      "or_short": {
+        "value": "OR5",
+        "source": "ORBF1"
+      },
+      "or_reference": {
+        "value": "OR15",
+        "source": "ORBF1"
+      },
+      "or_long": {
+        "value": "OR30",
+        "source": "ORBF1"
+      },
+      "confirmation": {
+        "value": "10:00",
+        "source": "ORBF1"
+      },
+      "long_confirmation": {
+        "value": "10:15",
+        "source": "ORBF1"
+      },
+      "last_start": {
+        "value": "11:45",
+        "source": "ORBF1"
+      },
+      "last_close": {
+        "value": "12:00",
+        "source": "ORBF1"
+      },
+      "atr": {
+        "value": "ATR(1344)",
+        "source": "ORBF1"
+      },
+      "atr_band": {
+        "value": "[1.25, 3.0]",
+        "source": "ORBF1"
+      },
+      "ema": {
+        "value": "EMA200",
+        "source": "ORBF1"
+      },
+      "us_discovery_dates": {
+        "value": "1 March 2020 through 31 March 2025",
+        "source": "ORBF1"
+      },
+      "tech_discovery_dates": {
+        "value": "1 March 2020 through 28 February 2025",
+        "source": "ORBF1"
+      },
+      "off_grid": {
+        "value": "715",
+        "source": "ORBF1"
+      },
+      "signals": {
+        "value": "1,890",
+        "source": "ORBF1"
+      },
+      "admitted": {
+        "value": "377",
+        "source": "ORBF1"
+      },
+      "pairs_per_market": {
+        "value": "12",
+        "source": "ORBF1"
+      },
+      "us_pf_counts": {
+        "value": "5 / 6 / 1",
+        "source": "ORBF1"
+      },
+      "tech_pf_counts": {
+        "value": "11 / 1 / 0",
+        "source": "ORBF1"
+      },
+      "us_daily_counts": {
+        "value": "2 / 10",
+        "source": "ORBF1"
+      },
+      "tech_daily_counts": {
+        "value": "6 / 6",
+        "source": "ORBF1"
+      },
+      "us_drawdown_counts": {
+        "value": "12 / 0 / 0",
+        "source": "ORBF1"
+      },
+      "tech_drawdown_counts": {
+        "value": "8 / 3 / 1",
+        "source": "ORBF1"
+      },
+      "reference_is_mean": {
+        "value": "+0.163",
+        "source": "ORBF1"
+      },
+      "reference_is_count": {
+        "value": "322",
+        "source": "ORBF1"
+      },
+      "long_atr_is_mean": {
+        "value": "+0.245",
+        "source": "ORBF1"
+      },
+      "long_atr_is_count": {
+        "value": "211",
+        "source": "ORBF1"
+      },
+      "primary_is_count": {
+        "value": "377",
+        "source": "ORBF1"
+      },
+      "short_is_mean": {
+        "value": "+0.238",
+        "source": "ORBF1"
+      },
+      "short_is_count": {
+        "value": "240",
+        "source": "ORBF1"
+      },
+      "a_dates": {
+        "value": "1 June 2025 through 28 February 2026",
+        "source": "ORBF2"
+      },
+      "b_dates": {
+        "value": "1 April through 31 October 2026",
+        "source": "ORBF2"
+      },
+      "a_sessions": {
+        "value": "187",
+        "source": "ORBF2"
+      },
+      "b_sessions": {
+        "value": "148",
+        "source": "ORBF2"
+      },
+      "excluded_month": {
+        "value": "March 2026",
+        "source": "ORBF2"
+      },
+      "reference_a_mean": {
+        "value": "-0.110",
+        "source": "ORBF2"
+      },
+      "reference_a_count": {
+        "value": "65",
+        "source": "ORBF2"
+      },
+      "reference_b_mean": {
+        "value": "-0.005",
+        "source": "ORBF2"
+      },
+      "reference_b_count": {
+        "value": "35",
+        "source": "ORBF2"
+      },
+      "long_atr_a_mean": {
+        "value": "-0.013",
+        "source": "ORBF2"
+      },
+      "long_atr_a_count": {
+        "value": "41",
+        "source": "ORBF2"
+      },
+      "long_atr_b_mean": {
+        "value": "-0.045",
+        "source": "ORBF2"
+      },
+      "long_atr_b_count": {
+        "value": "26",
+        "source": "ORBF2"
+      },
+      "primary_a_count": {
+        "value": "74",
+        "source": "ORBF2"
+      },
+      "primary_b_count": {
+        "value": "40",
+        "source": "ORBF2"
+      },
+      "short_a_mean": {
+        "value": "-0.234",
+        "source": "ORBF2"
+      },
+      "short_a_count": {
+        "value": "54",
+        "source": "ORBF2"
+      },
+      "short_b_mean": {
+        "value": "-0.142",
+        "source": "ORBF2"
+      },
+      "short_b_count": {
+        "value": "29",
+        "source": "ORBF2"
+      },
+      "scenario_mean": {
+        "value": "+0.047",
+        "source": "ORBF2"
+      },
+      "daily_mean": {
+        "value": "+0.0120",
+        "source": "ORBF2"
+      },
+      "interval_level": {
+        "value": "95%",
+        "source": "ORBF2"
+      },
+      "daily_lower": {
+        "value": "-0.0573",
+        "source": "ORBF2"
+      },
+      "daily_upper": {
+        "value": "+0.0870",
+        "source": "ORBF2"
       }
     },
     "sections": [
       {
-        "heading": "The setup and the research question",
+        "heading": "The idea, shown in candles",
         "paragraphs": [
-          "The reference setup measures the first {range} minutes after the {open} New York cash open. A completed fifteen-minute midpoint candle must close outside that range after the preceding close was inside it. Entry uses the next eligible quote, the stop sits at the opposite boundary, and the target is {target} times initial price risk.",
-          "Midpoint is the average of Bid and Ask; execution uses the tradeable quote side. Off-grid stops and targets are rejected without rounding. Positions may span days, with one open position per entry session and possible overlap between sessions.",
-          "I compared range lengths, directions and an average true range (ATR) volatility filter, then added an exponential moving average (EMA) trend filter during discovery. The matrix covers {configurations} configurations across {us} and {tech} CFDs."
+          "Can a confirmed move beyond the opening range capture continuation after the New York cash open? I tested that idea on historical Exness {us} and {tech} CFD Bid/Ask quotes, compared range lengths and directions, then added an exponential moving average (EMA) trend filter during discovery.",
+          "The reference is long only: measure the first {range} minutes from {open}, wait for a completed breakout candle, and target {target} times initial price risk. An average true range (ATR) filter tests whether the opening range is suitably sized relative to recent movement. EMA tests whether the breakout agrees with the prevailing direction. These are hypotheses, not established explanations for the results."
         ],
         "figure": "orb-setup-filters-setup-candles.svg",
-        "alt": "Illustrative candlesticks showing the opening range, completed confirmation, next-quote Ask entry, stop at the range low, target, and optional EMA filter",
-        "caption": "Illustrative fifteen-minute candles show the range and completed confirmation. The next-quote marker shows entry at Ask. Prices and the EMA line are synthetic; ATR and EMA are optional filters.",
+        "alt": "Synthetic M15 candles show the opening range, completed breakout confirmation, next eligible Ask entry, stop at the range low, a 1.5R target and the optional EMA200 filter",
+        "caption": "Synthetic illustration of the rules. The candle after the opening range confirms at {confirmation}; entry follows on the next eligible Ask quote. Prices and EMA context are illustrative, and the trade's later outcome is unspecified.",
         "sources": [
           "ORBF1"
         ]
       },
       {
-        "heading": "The same setups in discovery and later history",
+        "heading": "The exact trading rules",
         "paragraphs": [
-          "All four selected {us} setups had positive average gross R in discovery. The long-only alternatives turned negative on observed natural closes in both later cohorts. The bidirectional ATR setup stayed slightly positive, with a much smaller average outcome.",
-          "R expresses outcomes relative to initial trade risk. Gross R includes quoted spread through Bid/Ask execution but excludes commission and other account charges. The chart compares unchanged setups across periods and includes natural-close counts."
+          "Midpoint is the average of Bid and Ask. Signals use midpoint prices; fills use the executable quote side. The clock follows New York daylight saving time. Indicators use all available completed fifteen-minute ({timeframe}) CFD bars, including outside the cash session."
         ],
         "table": {
+          "label": "Exact opening-range breakout trading rules",
+          "compact": true,
           "heading": [
-            "{us} bidirectional ATR candidate",
-            "Average gross R per close"
+            "Component",
+            "Tested rule"
           ],
           "rows": [
             [
-              "Discovery",
-              "{discovery_mean}R"
+              "Opening range",
+              "Midpoint high and low over {range} minutes from {open}; discovery also compares {short_range} and {long_range} minutes."
+            ],
+            [
+              "Confirmation",
+              "Completed {timeframe} midpoint close strictly outside the range. The preceding completed close must be inside, including its boundaries."
+            ],
+            [
+              "Direction",
+              "Long only in the reference; long and short in the bidirectional alternative."
+            ],
+            [
+              "Entry and exit",
+              "Next eligible quote: buy at Ask and exit at Bid; sell at Bid and exit at Ask."
+            ],
+            [
+              "Stop and target",
+              "Stop exactly at the opposite range boundary. Target {target} times initial price risk measured from the actual entry."
+            ],
+            [
+              "Signal window",
+              "First confirmation at {confirmation} for {or_short}/{or_reference}, or {long_confirmation} for {or_long}. Last signal candle starts {last_start} and closes {last_close}."
+            ],
+            [
+              "Positions",
+              "One currently open position per entry session; another entry is possible after it closes. Older sessions may overlap. No scheduled daily exit, breakeven or trailing stop."
+            ],
+            [
+              "ATR filter",
+              "Optional Wilder {atr} on {timeframe}. Range width divided by ATR must lie within {atr_band}, inclusive."
+            ],
+            [
+              "Later EMA filter",
+              "Optional {ema} on completed {timeframe} closes, including the signal candle. Long signal strictly above the average; short below. Equality or unavailable EMA rejects."
+            ]
+          ]
+        },
+        "sources": [
+          "ORBF1"
+        ]
+      },
+      {
+        "heading": "The experiment and its samples",
+        "paragraphs": [
+          "The comparison crossed two markets, three range lengths, two directions, and ATR and EMA on/off: {configurations} configurations. EMA was added during discovery, before seven candidates were frozen for later evaluation. The matrix preceded the comparison outcomes, but the discovery history had already been inspected.",
+          "Historical out-of-sample (OOS) here means later historical evaluation under frozen rules. The candidates were fixed before their nominated later outcomes were opened. This was retrospective testing; globally untouched later history was not established. {excluded_month} entries were excluded after an engineering run exposed a {us} outcome. Only {us} completed qualified later tests."
+        ],
+        "table": {
+          "label": "Discovery and later evaluation entry-session dates",
+          "compact": true,
+          "heading": [
+            "Sample",
+            "Entry-session dates and role"
+          ],
+          "rows": [
+            [
+              "{us} discovery",
+              "{us_discovery_dates}. Comparison and candidate selection."
+            ],
+            [
+              "{tech} discovery",
+              "{tech_discovery_dates}. Same discovery design."
             ],
             [
               "Later cohort A",
-              "{a_mean}R"
+              "{a_dates}. Frozen evaluation; {a_sessions} eligible sessions, incomplete coverage."
             ],
             [
               "Later cohort B",
-              "{b_mean}R"
+              "{b_dates}. Frozen evaluation; {b_sessions} eligible sessions."
+            ]
+          ]
+        },
+        "sources": [
+          "ORBF1",
+          "ORBF2"
+        ]
+      },
+      {
+        "heading": "In sample versus later history",
+        "paragraphs": [
+          "Every selected {us} setup weakened. The long-only alternatives turned negative in both later cohorts; the bidirectional ATR setup retained a much smaller positive result. All four later-tested setups have EMA off.",
+          "R measures outcome relative to initial price risk. Gross R includes quoted spread through Bid/Ask execution but excludes commission and other account charges. A natural close reaches the stop or target; cutoff-censored positions are excluded. Each table cell shows mean gross R per natural close, with the close count in parentheses."
+        ],
+        "table": {
+          "label": "Four fixed {us} setups: mean gross R per natural close with close counts",
+          "heading": [
+            "{us} setup, EMA off",
+            "Discovery (IS)",
+            "Later A",
+            "Later B"
+          ],
+          "rows": [
+            [
+              "{or_reference}, long only, no ATR",
+              "{reference_is_mean} ({reference_is_count})",
+              "{reference_a_mean} ({reference_a_count})",
+              "{reference_b_mean} ({reference_b_count})"
+            ],
+            [
+              "{or_reference}, long only, ATR",
+              "{long_atr_is_mean} ({long_atr_is_count})",
+              "{long_atr_a_mean} ({long_atr_a_count})",
+              "{long_atr_b_mean} ({long_atr_b_count})"
+            ],
+            [
+              "{or_reference}, long and short, ATR",
+              "{discovery_mean} ({primary_is_count})",
+              "{a_mean} ({primary_a_count})",
+              "{b_mean} ({primary_b_count})"
+            ],
+            [
+              "{or_short}, long only, no ATR",
+              "{short_is_mean} ({short_is_count})",
+              "{short_a_mean} ({short_a_count})",
+              "{short_b_mean} ({short_b_count})"
             ]
           ]
         },
         "figure": "orb-setup-filters-comparison.svg",
-        "alt": "Four frozen US500 configurations show lower average gross R per natural close in the two later historical cohorts than in discovery",
-        "caption": "All plotted setups have EMA off. Cohort A has incomplete coverage, so these observed-close outcomes do not establish a complete-cohort return. The comparison is descriptive and does not establish why performance changed.",
+        "alt": "All four frozen US500 setups have lower mean gross R per natural close in both later cohorts than in discovery",
+        "caption": "Same settings, different historical samples. Cohort A is incomplete, so these observed closes do not establish a complete-cohort return. Enabling shorts also changes which signals occupy the session's position slot; this does not isolate a causal benefit from short selling.",
         "sources": [
           "ORBF1",
           "ORBF2"
         ]
       },
       {
-        "heading": "What adding the EMA actually showed",
+        "heading": "What adding EMA changed",
         "paragraphs": [
-          "EMA permits long breakouts only above the moving average and shorts only below it. Each matched pair holds the other settings fixed.",
-          "Discovery results were mixed. Profit factor sometimes improved; drawdown often fell with fewer trades. Neither establishes better daily returns. None of the {contrasts} fixed comparisons survived multiple-testing correction; they tested configuration differences, not every strategy's absolute expectancy.",
-          "All later-tested {us} setups had EMA off. The shortlisted EMA-on {tech} candidate was source-blocked, so EMA has no qualified out-of-sample result."
+          "I compared every matched {ema}-off/on pair while holding market, range length, direction and ATR fixed. The chart includes all {ema_pairs} pairs on a common discovery calendar. Positive values favor EMA.",
+          "The effect depended on the metric. Profit factor (PF), gross winning R divided by absolute gross losing R, often improved on {tech}. Daily returns were less consistent. Lower realized drawdown came with fewer trades, so it does not by itself establish a stronger edge.",
+          "The paired daily analysis did not establish an EMA improvement. None of the {contrasts} fixed contrasts survived Holm multiple-testing correction, which accounts for testing several comparisons. Those tests concern differences among configurations, not every strategy's absolute expectancy. The shortlisted EMA-on {tech} variant was blocked by defective source history; EMA's later performance remains unknown."
         ],
+        "table": {
+          "label": "Effects of enabling EMA across all matched discovery comparisons",
+          "heading": [
+            "Effect of EMA",
+            "{us}: {pairs_per_market} pairs",
+            "{tech}: {pairs_per_market} pairs"
+          ],
+          "rows": [
+            [
+              "PF higher / lower / unchanged",
+              "{us_pf_counts}",
+              "{tech_pf_counts}"
+            ],
+            [
+              "Commission-scenario R per common day higher / lower",
+              "{us_daily_counts}",
+              "{tech_daily_counts}"
+            ],
+            [
+              "Realized gross drawdown lower / higher / unchanged",
+              "{us_drawdown_counts}",
+              "{tech_drawdown_counts}"
+            ],
+            [
+              "Fewer trades",
+              "{pairs_per_market}",
+              "{pairs_per_market}"
+            ]
+          ]
+        },
         "figure": "orb-setup-filters-ema.svg",
-        "alt": "All matched EMA-on minus EMA-off differences in commission-scenario R per common eligible day, split by market",
-        "caption": "All {ema_pairs} matched comparisons, on the common discovery calendar. Positive values favor EMA. These overlapping configurations are descriptive comparisons, not independent trials or individual significance estimates.",
+        "alt": "All twenty-four matched EMA-on minus EMA-off differences in commission-scenario R per common eligible day, split by market",
+        "caption": "Each dot is EMA on minus off. The configurations overlap; these are descriptive differences, not independent trials or individual significance estimates. Unchanged table values refer to published precision.",
         "sources": [
           "ORBF1",
           "ORBF2"
         ]
       },
       {
-        "heading": "How much margin remained after costs?",
+        "heading": "How much margin survived costs?",
         "paragraphs": [
-          "The bidirectional ATR candidate made approximately {scenario_total}R across {closes} natural closes under the published-commission assumption. This combines separately initialized cohorts, not a continuous account return or a complete daily series.",
-          "An extra hypothetical {extra_cost}R per fill side reduces that total to approximately {stressed_total}R, before extra financing. The trades stay fixed; this does not estimate actual slippage. Historical all-in broker net performance remains unknown."
+          "Under the published-commission assumption, the bidirectional ATR candidate produced approximately {scenario_total}R across {closes} natural closes, or {scenario_mean}R per close. This combines separately initialized cohorts, not a continuous account return or complete daily series.",
+          "An extra hypothetical {extra_cost}R per fill side reduces that total to approximately {stressed_total}R. The calculation debits entry and exit while keeping the trades fixed. It is a sensitivity calculation, not measured slippage. Financing remains extra, and the later published commission schedule does not establish historical all-in broker net performance.",
+          "The fully observed cohort B supplied a supplemental estimate of {daily_mean} commission-scenario R per eligible day, with a {interval_level} block-bootstrap interval from {daily_lower} to {daily_upper}. That spans losses and gains. Incomplete confirmation coverage in cohort A prevented estimation of the full primary daily-return statistic."
         ],
         "figure": "orb-setup-filters-cost-sensitivity.svg",
-        "alt": "Combined observed closed-trade scenario R falls as hypothetical extra cost per fill side increases",
-        "caption": "The line crosses zero at approximately {break_even}R extra per fill side, using rounded public aggregates. It describes only these observed closes; financing remains extra.",
+        "alt": "The positive observed closed-trade scenario total disappears as hypothetical extra cost per fill side increases",
+        "caption": "Break-even is approximately {break_even}R extra per fill side, using rounded public aggregates and the same observed closes. The supplemental daily interval is a different statistic and does not complete the missing primary test.",
         "sources": [
           "ORBF2"
         ]
       },
       {
-        "heading": "What the research can support",
+        "heading": "The decision and the research lessons",
         "paragraphs": [
-          "The candidate list was frozen before its later strategy outcomes were opened, but the evaluation was historical and some related work had exposed later data. It should not be described as a completely untouched forward test.",
-          "Incomplete confirmation coverage in cohort A prevents the full primary daily-return statistic from being estimated. Positions still open at the cutoff were censored rather than counted as ordinary exits. The supplemental estimate from the fully observed cohort B remained inconclusive.",
-          "Discovery missing-source sessions contributed zero recorded execution while remaining in the calendar denominator. The later analysis instead leaves unavailable daily outcomes missing. Neither convention turns absent quotes into an observed no-signal day."
-        ],
-        "sources": [
-          "ORBF1",
-          "ORBF2"
-        ]
-      },
-      {
-        "heading": "The decision and the next useful test",
-        "paragraphs": [
-          "The study supports withholding promotion: the long-only results deteriorated, the remaining positive margin was fragile, and the EMA extension still lacks a qualified later evaluation.",
-          "The next useful evidence would be a complete, admissible later sample evaluated under frozen rules and declared costs. Retuning on the outcomes already examined would create a new development exercise and require a fresh evaluation sample."
+          "No candidate was promoted. The later observations weakened the discovery case, and the remaining positive margin was fragile. This conclusion applies to these tested setups and samples; it does not establish that every opening-range breakout is ineffective.",
+          "Execution rules are part of the strategy. Stops and targets outside the diagnostic contract's price grid were rejected without rounding. For the primary {us} bidirectional ATR candidate in discovery, {off_grid} of {signals} signals received that rejection status and {admitted} became trades. These results belong to that admission policy. The diagnostic contract tests the declared mechanics; it does not verify historical broker-account fills.",
+          "Missing observations also matter. Discovery retained missing-source sessions in the calendar denominator with zero recorded execution contribution. Later unavailable daily outcomes stayed missing, and cutoff-censored trades were excluded from natural-close results. Absent quotes are not observed no-signal days.",
+          "I kept the candidate rules frozen and withheld promotion when the evidence was insufficient. A useful next test would need complete admissible data, declared costs and a fresh evaluation sample. Retuning on these now-observed results would begin another development cycle."
         ],
         "sources": [
           "ORBF1",
@@ -184,9 +535,10 @@ STUDIES = json.loads(r"""{
       }
     ],
     "verification": [
-      "The released aggregates reproduce the charts and selected arithmetic. They do not contain the daily inputs needed to recompute the reported bootstrap intervals or adjusted significance tests.",
-      "Research choices and final decisions were directed by the repository author, with AI-assisted implementation and test automation."
-    ]
+      "Matched summaries and displayed cost arithmetic can also be rebuilt from the released aggregates. Recomputing the bootstrap intervals and adjusted significance tests requires private daily series.",
+      "This is a separate study from ORBINDEX. I directed the research questions, comparisons and final decisions; implementation and test automation were AI-assisted."
+    ],
+    "expanded": true
   },
   "orbindex": {
     "name": "ORBINDEX",
