@@ -20,6 +20,13 @@ SOCIAL_IMAGE_FILE = 'docs/social-preview.png'
 # These exact original public SVGs were approved for inclusion in the website.
 # A directly navigable SVG is a document. Its path alone cannot authorize it.
 PLOT_HASHES = {
+    'docs/plots/us500-timing-surface.svg': 'e203871272d2be659c0c0016230a00c0905439dc8a951d9b3467e926abf5e5dd',
+    'docs/plots/us500-timing-transfer.svg': 'ccec2cf8dd5b524f43d3e8a7ec7ecfd068f1a2835664c1f4b31dec3b1950951b',
+    'docs/plots/us500-timing-annual.svg': 'd89d5f078a87122e75f15b0dce6c5b5214cb36434ff43ac250f75816bc5f7446',
+    'docs/plots/us500-timing-decomposition.svg': '5b859d8368849d20b5c16575aacce427261b2c7125a813abcd68faf80dac1f5f',
+    'docs/plots/us500-timing-passage.svg': '9b5a70f919c27c9843f22e8ddcca0b5658439b2d77b9ad2b44dc3624333cdb4d',
+    'docs/plots/us500-timing-benchmark.svg': '965c212970b13dbe15e2f79b29fc2783364abe8ccce748a315fd8b7e6e961c06',
+    'docs/plots/us500-timing-calibration.svg': 'e6d486eaa879af46c0a12dcf5604af3e558e7efff8b56617af7b26d6d2a7991e',
     'docs/plots/orb-setup-filters-comparison.svg': '3224f2f1854558fb270f8a7918fe1c3a6a887c4fb6462d6504e67d0c827fa328',
     'docs/plots/orb-setup-filters-setup.svg': 'c8870abf3ba6e9791b5a1ebf60bbcada92b66da45a91ef736163ad255db9bc10',
     'docs/plots/orb-setup-filters-setup-candles.svg': '4296ced159263fb4e3adab629531dfbaff5c4a6da38db8875af59132cb8498af',

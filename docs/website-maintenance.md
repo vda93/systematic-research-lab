@@ -27,3 +27,5 @@ Review the generated HTML changes, claim bindings, exact release inventory, Git 
 ## Publishing
 
 GitHub Pages serves `main` from `/docs`. A merge updates the public site. Review the draft PR and its hosted checks first, then verify the Pages deployment uses the merged commit. Confirm that all public studies, source links and figures work before announcing the live revision.
+
+The ORB setup and filter reading edition also includes a distinct US500 timing-search extension. The separate aggregate JSON and deterministic SVG renderer are registered alongside the original cash-open exhibits. Retain both aggregate links, distinct sample roles and the negative verdict. The expanded article's explicit length budget accommodates both research arcs; other articles' budgets and the three-card landing page remain unchanged.

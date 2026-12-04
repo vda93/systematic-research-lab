@@ -7,15 +7,15 @@ import json
 STUDIES = json.loads(r"""{
   "orb-setup-filters": {
     "name": "ORB Setup and Filters",
-    "title": "Opening-range breakout: do the filters hold up?",
+    "title": "Opening-range breakouts: filters, timing and the limits of historical edges",
     "technical": "studies/orb-setup-filters.md",
     "appendix": "studies/orb-setup-filters-appendix.md",
     "data": "data/orb-setup-filters-public.json",
     "cover": "orb-setup-filters-comparison.svg",
     "cover_alt": "The same four opening-range setups compared on average gross risk units per close in discovery and two later historical cohorts",
-    "subtitle": "Another opening-range breakout study: define the setup, compare range and filter choices, then carry frozen candidates into later historical data.",
-    "decision": "No candidate promoted. Later results weakened, the remaining positive margin was sensitive to costs, and the available evidence did not establish positive expectancy.",
-    "caveat": "This was a retrospective historical evaluation with incomplete coverage, not a live forward test. The EMA extension has no qualified later result.",
+    "subtitle": "Two distinct US index breakout investigations: cash-open filter comparisons, followed by a full-day timing search and a study of why its apparent edge did not survive.",
+    "decision": "No candidate promoted. Cash-open tests weakened in later history; the separate timing-search branch failed its frozen evaluation and was closed after an inconclusive failure investigation.",
+    "caveat": "Both studies use retrospective historical samples with coverage or prior-exposure limitations, not live forward tests. The EMA extension has no qualified later result; the timing replay does not establish broker-net performance.",
     "facts": {
       "range": {
         "value": "15",
@@ -304,6 +304,134 @@ STUDIES = json.loads(r"""{
       "daily_upper": {
         "value": "+0.0870",
         "source": "ORBF2"
+      },
+      "timing_claim_a": {
+        "value": "Part II: a separate US500 timing study",
+        "source": "US5D"
+      },
+      "timing_claim_b": {
+        "value": "I next tested whether time of day itself carried a repeatable breakout advantage. This is a different rule set from the cash-open filter tests above. It uses a Bid opening range, completed M5 breakout logic with frozen first-bar and market-versus-retest rules, a midpoint stop, and a structural target one range width beyond the broken boundary. Entry expires two hours after the range ends; open positions and pending orders can block subsequent anchors. No forced midnight exit.",
+        "source": "US5D"
+      },
+      "timing_claim_c": {
+        "value": "The fixed design was 96 New York quarter-hour anchors, opening ranges of 5, 15, 30 and 60 minutes, and LONG, SHORT or BOTH: 1,152 configurations. Discovery ran from 1 February 2020 to 30 November 2023, with December reserved for existing exposure. The Python quote-side replay consumed 32,405,629 ordered Exness observations. This is a price-space model, not qualified native execution or all-in broker economics.",
+        "source": "US5D"
+      },
+      "timing_claim_d": {
+        "value": "Bid highs and lows; 5, 15, 30 or 60 minutes",
+        "source": "US5D"
+      },
+      "timing_claim_e": {
+        "value": "Frozen first-bar and completed M5 logic; market or boundary retest",
+        "source": "US5D"
+      },
+      "timing_claim_f": {
+        "value": "All 1,152 cells reached a terminal disposition: 1,137 valid and 15 scientific-invalid. Within the valid group, 36 had no completed trades or opening quotes. There were 171 positive raw total price-R cells and only 54 remained positive after an illustrative 0.05R extra debit per trade.",
+        "source": "US5D"
+      },
+      "timing_claim_g": {
+        "value": "I looked for neighbouring settings, not a single attractive peak. Each rectangle consisted of three consecutive clock anchors and two adjacent range lengths in the same direction. All members had to meet the trade-count, profit-factor and annual-stability screen. There were 82 individually passing cells, but none of the 846 rectangles passed in full.",
+        "source": "US5D"
+      },
+      "timing_claim_h": {
+        "value": "The union of the descriptive screen and sufficiently traded extra-cost survivors, plus a negative comparison control, produced 93 frozen identities. The sole primary was 09:45 NY OR60 LONG. The later New York origins were 1 January 2024 to 30 September 2026, with October burnoff. Related US500 strategies had already inspected some of this history, so this was historical OOS relative to discovery, not a globally untouched holdout.",
+        "source": "US5O"
+      },
+      "timing_claim_i": {
+        "value": "All 93 completed. Raw mean R/trade declined in 86; 23 retained positive raw totals and only 3 stayed positive after the 0.05R debit. Of 76 inference-eligible cells, none passed even an unadjusted positive-mean test at the five-percent level (minimum marginal p = 0.2733). None survived the frozen Holm correction. Ineligible cells remain visible.",
+        "source": "US5O"
+      },
+      "timing_claim_j": {
+        "value": "The primary fell from +70.57R on 418 discovery closes to +12.49R on 320 later closes. After the illustrative 0.05R debit, the total moved from +49.67R to -3.51R. The primary endpoint was the later mean per nominal New York origin date, not per executed trade: -0.00350R, with reported block-bootstrap interval [-0.04048, +0.03384] R per origin and Holm p equal to one.",
+        "source": "US5O"
+      },
+      "timing_claim_k": {
+        "value": "Both fixed-weight baskets lost after the debit (-25.82R and -45.00R). These are weighted sums of standalone ledgers, not shared-account execution. No exploratory survivor was promoted.",
+        "source": "US5O"
+      },
+      "timing_claim_l": {
+        "value": "418",
+        "source": "US5O"
+      },
+      "timing_claim_m": {
+        "value": "320",
+        "source": "US5O"
+      },
+      "timing_claim_n": {
+        "value": "+70.57R",
+        "source": "US5O"
+      },
+      "timing_claim_o": {
+        "value": "+12.49R",
+        "source": "US5O"
+      },
+      "timing_claim_p": {
+        "value": "After 0.05R per trade",
+        "source": "US5O"
+      },
+      "timing_claim_q": {
+        "value": "+49.67R",
+        "source": "US5O"
+      },
+      "timing_claim_r": {
+        "value": "-3.51R",
+        "source": "US5O"
+      },
+      "timing_claim_s": {
+        "value": "45.22%",
+        "source": "US5O"
+      },
+      "timing_claim_t": {
+        "value": "40.00%",
+        "source": "US5O"
+      },
+      "timing_claim_u": {
+        "value": "I reconciled the original ledgers rather than retune the strategy. Winning closes fell from 189/418 (45.22%) to 128/320 (40.00%), with no breakevens. Target and stop classifications matched those signs. Signal and fill rates per calendar date rose, while average winning and losing magnitudes changed little.",
+        "source": "US5M"
+      },
+      "timing_claim_v": {
+        "value": "A symmetric expectancy decomposition attributes -0.13783R per trade to sign-frequency change, offset by +0.00415R and +0.00387R from payoff sizes. The total change was -0.12981R per trade. Exploratory date-block intervals for the win-rate difference [-12.08, +1.27] percentage points and mean-return difference [-0.31179, +0.04210] R/trade both contain zero.",
+        "source": "US5M"
+      },
+      "timing_claim_w": {
+        "value": "I divided held paths by which threshold was first crossed: favourable or adverse 0.25R relative to actual entry risk. Target conversion fell within both groups. The first-state mix accounts for -0.65 percentage points of the win-rate shift and within-state conversion for -4.56 points. This is descriptive and uses post-entry information.",
+        "source": "US5M"
+      },
+      "timing_claim_x": {
+        "value": "109/189 (57.67%)",
+        "source": "US5M"
+      },
+      "timing_claim_y": {
+        "value": "70/135 (51.85%)",
+        "source": "US5M"
+      },
+      "timing_claim_z": {
+        "value": "80/229 (34.93%)",
+        "source": "US5M"
+      },
+      "timing_claim_aa": {
+        "value": "58/185 (31.35%)",
+        "source": "US5M"
+      },
+      "timing_claim_ab": {
+        "value": "I compared forward quote moves from actual fills with those from the fixed 10:45 New York clock at 30, 60 and 120 minutes. At 60 minutes on paired dates, the clock weakened by 0.09758 opening widths and the fill-relative move by 0.05297. Fill minus clock improved by 0.04461, with interval [-0.01154, +0.09857]. The broad supported-date and no-signal reference intervals also spanned zero.",
+        "source": "US5M"
+      },
+      "timing_claim_ac": {
+        "value": "The paired dates condition on fills, actual fill times differ from the clock, and some endpoints follow the original exits: they are counterfactual observations, not extra strategy profit. Past-only covariates did not establish a market-state explanation. Omitting discovery 2021 reduced the raw mean change to -0.0774R/trade. Broad market change, signal-specific change and discovery selection luck remain observationally unresolved.",
+        "source": "US5M"
+      },
+      "timing_claim_ad": {
+        "value": "A separate prospective study was proposed with unchanged rules and a frozen future calendar. The initial synthetic calibration passed its written permissive gate but did not establish its advertised error rate. A revised fixed-calendar studentized method was tested on 500,000 fresh synthetic paths; 9 of 10 families met both the 1% false-positive and 95% interval-coverage gates.",
+        "source": "US5S"
+      },
+      "timing_claim_ae": {
+        "value": "The prespecified long-regime challenge failed: 13.186% false positives and 62.718% coverage. These are synthetic calibration results, not evidence of an actual US500 regime. The method also had low simulated power at modest positive means. No prospective evaluation was released.",
+        "source": "US5S"
+      },
+      "timing_claim_af": {
+        "value": "I closed the US500 timing branch on 4 December 2026. The frozen historical test failed, the cause remained unresolved, and the proposed 2027–2028 acquisition and inference programme had low expected informational value relative to its cost. Closure preserves the negative evidence instead of manufacturing another winner.",
+        "source": "US5S"
       }
     },
     "sections": [
@@ -533,13 +661,200 @@ STUDIES = json.loads(r"""{
           "ORBF1",
           "ORBF2"
         ]
+      },
+      {
+        "heading": "{timing_claim_a}",
+        "paragraphs": [
+          "{timing_claim_b}",
+          "{timing_claim_c}"
+        ],
+        "sources": [
+          "US5D"
+        ],
+        "table": {
+          "heading": [
+            "Property",
+            "Separate timing-search rule"
+          ],
+          "rows": [
+            [
+              "Clock",
+              "America/New_York with historical daylight saving rules"
+            ],
+            [
+              "Opening range",
+              "{timing_claim_d}"
+            ],
+            [
+              "Entry",
+              "{timing_claim_e}"
+            ],
+            [
+              "Exit",
+              "Midpoint stop; target one range width beyond the break"
+            ],
+            [
+              "State",
+              "Per-cell occupancy; natural exits or explicit censor at tape fence"
+            ],
+            [
+              "Risk",
+              "Signed quote-side exit minus entry divided by absolute actual entry-to-stop distance"
+            ]
+          ],
+          "compact": true
+        }
+      },
+      {
+        "heading": "Search the whole clock before selecting",
+        "paragraphs": [
+          "{timing_claim_f}",
+          "{timing_claim_g}"
+        ],
+        "figure": "us500-timing-surface.svg",
+        "alt": "Three direction panels show the complete discovery grid; invalid and no-opening-quote states are distinct and the selected morning cell is outlined",
+        "caption": "Mean price R per closed trade rounded to thousandths. Colour bins saturate at extremes. Invalid cells are not zero returns; white cells have no opening quotes or completed trades.",
+        "sources": [
+          "US5D"
+        ]
+      },
+      {
+        "heading": "Freeze candidates and test later history",
+        "paragraphs": [
+          "{timing_claim_h}",
+          "{timing_claim_i}"
+        ],
+        "figure": "us500-timing-transfer.svg",
+        "alt": "All frozen candidates and the control plotted on their discovery and later mean R per trade; primary and stressed survivors highlighted",
+        "caption": "The diagonal means unchanged raw R per trade. The points are correlated configurations, not independent trials or broker-net results.",
+        "sources": [
+          "US5O",
+          "US5D"
+        ]
+      },
+      {
+        "heading": "The primary and both baskets failed",
+        "paragraphs": [
+          "{timing_claim_j}",
+          "{timing_claim_k}"
+        ],
+        "table": {
+          "heading": [
+            "Primary metric",
+            "Discovery",
+            "Historical OOS"
+          ],
+          "rows": [
+            [
+              "Natural closes",
+              "{timing_claim_l}",
+              "{timing_claim_m}"
+            ],
+            [
+              "Raw total R",
+              "{timing_claim_n}",
+              "{timing_claim_o}"
+            ],
+            [
+              "{timing_claim_p}",
+              "{timing_claim_q}",
+              "{timing_claim_r}"
+            ],
+            [
+              "Win rate",
+              "{timing_claim_s}",
+              "{timing_claim_t}"
+            ]
+          ]
+        },
+        "figure": "us500-timing-annual.svg",
+        "alt": "Annual raw and extra-debit price-risk totals for the unchanged primary candidate",
+        "caption": "Returns are attributed to signal-origin year. The boundary years have shorter origin windows. Extra cost is a hypothetical debit, not measured commission or slippage.",
+        "sources": [
+          "US5O",
+          "US5M"
+        ]
+      },
+      {
+        "heading": "What changed in the completed trades?",
+        "paragraphs": [
+          "{timing_claim_u}",
+          "{timing_claim_v}"
+        ],
+        "figure": "us500-timing-decomposition.svg",
+        "alt": "Arithmetic contribution of win-frequency and average winning and losing sizes to the observed expectancy change",
+        "caption": "Arithmetic decomposition at published rounding, not a causal explanation or a statistically established structural break.",
+        "sources": [
+          "US5M"
+        ]
+      },
+      {
+        "heading": "Follow the original held paths",
+        "paragraphs": [
+          "{timing_claim_w}",
+          "Market entries dominated both samples; retests were too sparse for a strong separate conclusion. The later dense gap-free sensitivity still lost. Neither requested-entry risk normalization nor removing gap-exposed observations rescued the primary."
+        ],
+        "table": {
+          "heading": [
+            "First passage",
+            "Discovery target conversion",
+            "Later target conversion"
+          ],
+          "rows": [
+            [
+              "Favourable",
+              "{timing_claim_x}",
+              "{timing_claim_y}"
+            ],
+            [
+              "Adverse",
+              "{timing_claim_z}",
+              "{timing_claim_aa}"
+            ]
+          ]
+        },
+        "figure": "us500-timing-passage.svg",
+        "alt": "Target-conversion rates after first favourable or adverse quarter-risk move",
+        "caption": "Each denominator is the number of original paths in that first-state group. Both conditional-change intervals span zero.",
+        "sources": [
+          "US5M"
+        ]
+      },
+      {
+        "heading": "Was it the signal or the market?",
+        "paragraphs": [
+          "{timing_claim_ab}",
+          "{timing_claim_ac}"
+        ],
+        "figure": "us500-timing-benchmark.svg",
+        "alt": "Five exploratory 60-minute period-change estimates and date-block intervals for clock, fill and paired difference",
+        "caption": "Endpoint Bid minus start Ask, scaled by opening width. Paired dates condition on original fills; the comparison does not isolate a causal signal effect.",
+        "sources": [
+          "US5M"
+        ]
+      },
+      {
+        "heading": "When a better test costs more than the hypothesis is worth",
+        "paragraphs": [
+          "{timing_claim_ad}",
+          "{timing_claim_ae}",
+          "{timing_claim_af}"
+        ],
+        "figure": "us500-timing-calibration.svg",
+        "alt": "Synthetic false-positive and interval-coverage results across ten predeclared validation families with long-regime failure highlighted",
+        "caption": "Synthetic validation, not market data. Lines show nominal targets; the qualification decision uses simultaneous exact binomial bounds. No prospective evaluation or trading occurred.",
+        "sources": [
+          "US5S"
+        ]
       }
     ],
     "verification": [
       "Matched summaries and displayed cost arithmetic can also be rebuilt from the released aggregates. Recomputing the bootstrap intervals and adjusted significance tests requires private daily series.",
-      "This is a separate study from ORBINDEX. I directed the research questions, comparisons and final decisions; implementation and test automation were AI-assisted."
+      "This is a separate study from ORBINDEX. I directed the research questions, comparisons and final decisions; implementation and test automation were AI-assisted.",
+      "The timing-search aggregates include the complete discovery grid, all frozen later identities, original-ledger diagnostics and synthetic calibration summaries. Public figures reproduce the disclosed values, not original quote replay or calibration simulations."
     ],
-    "expanded": true
+    "expanded": true,
+    "extension_data": "data/us500-timing-public.json"
   },
   "orbindex": {
     "name": "ORBINDEX",

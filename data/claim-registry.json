@@ -9,6 +9,16 @@
           "ORBF1",
           "ORBF2"
         ]
+      },
+      {
+        "sha256": "0df671ec0f11320d5b82e9129b0198a6f520366e5409a324aea069918a407a20",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O",
+          "US5M",
+          "US5S"
+        ]
       }
     ],
     "SECURITY.md": [],
@@ -19,6 +29,16 @@
         "source_ids": [
           "ORBF1",
           "ORBF2"
+        ]
+      },
+      {
+        "sha256": "a87047c53cae4f905d537d4945469ef6346e20f2ebbfea7c5317e57adad73f4a",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O",
+          "US5M",
+          "US5S"
         ]
       }
     ],
@@ -281,6 +301,62 @@
           "E5",
           "E6"
         ]
+      },
+      {
+        "sha256": "1d77cd0c8393340e7d337d9b133a3087207ca6916af579ef8d68f8ca167d118b",
+        "kind": "documentation",
+        "source_ids": [
+          "US5D"
+        ]
+      },
+      {
+        "sha256": "acae84db7728b351c842f0ea3694ec4fbb78aceb5fe33a0d4166fbc0d7b95110",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D"
+        ]
+      },
+      {
+        "sha256": "a92a0c48d0e134f0ad662da04d805390c833101f0e1c53286cc4cf06463fd98f",
+        "kind": "documentation",
+        "source_ids": [
+          "US5O"
+        ]
+      },
+      {
+        "sha256": "496f868ad74286149fcdf02bf8a58b8d7107a798570d626a1aac9199e6fa2079",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5O"
+        ]
+      },
+      {
+        "sha256": "5dbe7291859cb6adc1e4f19215f16bebd7e710172c6780f994fcb73a2a029a0e",
+        "kind": "documentation",
+        "source_ids": [
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "a7325f896dce6fde702db6d177660a1e2f6b4ef8740eb2606bd9a78a33cc6d5b",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "42be6103ad84187dd56386a6f9fadcb536c6a28bbc4882e3be0e60aea91da1b3",
+        "kind": "documentation",
+        "source_ids": [
+          "US5S"
+        ]
+      },
+      {
+        "sha256": "5bcb53fd194b97b64a732331c0bd9f2ebcc73464e5042cca26fd645e62b90704",
+        "kind": "methods",
+        "source_ids": [
+          "US5S"
+        ]
       }
     ],
     "docs/exact-block-means.md": [
@@ -352,6 +428,16 @@
         "sha256": "7fe7b63fee74e74a89ffd6b196610e18b5645030bdbb2348d526cc112b0eb836",
         "kind": "documentation",
         "source_ids": []
+      },
+      {
+        "sha256": "ee2624cbb4e5a05581e047179f62b3285c42908565fd7b981e29775820058458",
+        "kind": "documentation",
+        "source_ids": [
+          "US5D",
+          "US5O",
+          "US5M",
+          "US5S"
+        ]
       }
     ],
     "docs/research-atlas.md": [
@@ -958,10 +1044,31 @@
           "ORBF1",
           "ORBF2"
         ]
+      },
+      {
+        "sha256": "eeda5d566dd301ca4cc3a2ac53d3eb78cf79ab10dd82d3c1281bb3946f7da06b",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O",
+          "US5M",
+          "US5S"
+        ]
       }
     ],
     "docs/research-publishing-guide.md": [],
-    "docs/website-maintenance.md": [],
+    "docs/website-maintenance.md": [
+      {
+        "sha256": "899971c69c9519564951f9ea5bc4fe9d6bd7458b56509804478e6b9dfb9d9cbd",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O",
+          "US5M",
+          "US5S"
+        ]
+      }
+    ],
     "studies/orb-setup-filters.md": [
       {
         "sha256": "c21f65663c563f5975a2763aadfee8ef375d05da14399af9bce02b5812ea5933",
@@ -1130,9 +1237,231 @@
         ]
       },
       {
-        "sha256": "8ad93c025880ba34caa5f145f4f81dc3a7e441c3a94e2ca9826481bfea9b8fda",
+        "sha256": "099e5a5f1e93966c24ded2948336f4458a9d5e76bf59faf1c1da66b3eeada1ef",
         "kind": "documentation",
-        "source_ids": []
+        "source_ids": [
+          "US5D",
+          "US5O",
+          "US5M",
+          "US5S"
+        ]
+      },
+      {
+        "sha256": "92e5b873c75d7b2268e395e04ae58614f5fd7c438af1a97ab805dfa777cb6cbd",
+        "kind": "documentation",
+        "source_ids": [
+          "US5D"
+        ]
+      },
+      {
+        "sha256": "93169404eb539e75902450edba8413776e73d8d8bd79748e32eed46accb270ac",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D"
+        ]
+      },
+      {
+        "sha256": "83870c48cfe900e144d92b3af99abafef9cc0c2a73dc63cc668f68749dac5fd7",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D"
+        ]
+      },
+      {
+        "sha256": "6fe3b492ab0c09e7bf8abce58c00d3507b05eb9abb6863df32e3f0d0d7071b85",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D"
+        ]
+      },
+      {
+        "sha256": "c25ad1df4a2856cd232aa6e1cb27408686628a888149cc44b0195f5f7776e329",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D"
+        ]
+      },
+      {
+        "sha256": "ce40cc5457ae3edd88849eabf5096f758e745d6934805227b58c17844fc4eece",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D"
+        ]
+      },
+      {
+        "sha256": "8782c45cbd53531f67ee8a2e03be187233a90ed12a508da42723228dbe3c830e",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D"
+        ]
+      },
+      {
+        "sha256": "c25ad1df4a2856cd232aa6e1cb27408686628a888149cc44b0195f5f7776e329",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D"
+        ]
+      },
+      {
+        "sha256": "2e212aa064d640b02610fd9dc57dac04b9037e15af533de296acb391046eb485",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5O",
+          "US5D"
+        ]
+      },
+      {
+        "sha256": "ab0ae56f0a94704cc0ee983e976786578cb2244876eb312401d6f35e6e9c0e35",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5O",
+          "US5D"
+        ]
+      },
+      {
+        "sha256": "00f9d475b61ec2ea57384b57eaf3cf073d5aad4809cc01df5d95fbf6236b0a26",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5O",
+          "US5D"
+        ]
+      },
+      {
+        "sha256": "7f85c4ecbed343152ce5608b9b0437fc733557280faf2fc29372f8784d0fcc19",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5O",
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "4c9f95743fd2e352d616c976f578651d07cd1fb2ecf9038cb46110b46d2094da",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5O",
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "655a642404412b7a7701e06e245af2f900c778e128e6a7189bc08b82aef4e802",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5O",
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "5d4c85dfab082a87a7d86fbe80b1dc2a1044e3a9783e8f85529bdfd247eb73a5",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5O",
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "b87f93631e3166ed5b40c9fd9a18683844a11d63c1db69da81a71a30a0edaba8",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "085a10d20351d2f99f980c9b3d0f6e2e9f5ccaf014e838b28ca04f057de59f49",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "4806496f2000074c0f486aac5f691ece7cde44dead7b690e38fd7b148ea8303b",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "006ac890e48f5f88031aa70d424f3f192e0aeb465bbadd5dcd5ffb288e22af47",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "01782864fa8c653858cd0683ab1c4714016838ba74534db97e6141695c09d7d7",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "4806496f2000074c0f486aac5f691ece7cde44dead7b690e38fd7b148ea8303b",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "4760ad5291c7cf049a5de1d4851152833490ed0929f716d90ffda49c60caf5da",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "91d12d474ad188c0088f8575252cdea96a1a7b3b52a85f062cf0fb5de6adf755",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "54b218296f01ddc8b34bbb14bbc9dd27fe30a88b1c9dc3a1f2379961cc1506fd",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "4806496f2000074c0f486aac5f691ece7cde44dead7b690e38fd7b148ea8303b",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "e1e98ad40b3d5516ab197377ef10510db72ed909e4ba24cf38ccc638f1a5b7b8",
+        "kind": "methods",
+        "source_ids": [
+          "US5S"
+        ]
+      },
+      {
+        "sha256": "4664da5d68a76d3caf4a102d6e6ae2d929639828a9bf2b129162de57fbe47beb",
+        "kind": "methods",
+        "source_ids": [
+          "US5S"
+        ]
+      },
+      {
+        "sha256": "39ba4629ab2a6ba6c2ffeb82721ad7303c68b02c1b20f42cb0d2fbd7a0135758",
+        "kind": "methods",
+        "source_ids": [
+          "US5S"
+        ]
+      },
+      {
+        "sha256": "78800dbf754eae436623e81cc96a3bc640f4e47c348d5a83cc3924ff615a6fe2",
+        "kind": "methods",
+        "source_ids": [
+          "US5S"
+        ]
+      },
+      {
+        "sha256": "d4aed854ee33a6726294197e1822b1f35e2f331ea46dea525b900754caf45172",
+        "kind": "documentation",
+        "source_ids": [
+          "US5S"
+        ]
       }
     ],
     "studies/orb-setup-filters-appendix.md": [
@@ -1450,6 +1779,111 @@
           "ORBF1",
           "ORBF2"
         ]
+      },
+      {
+        "sha256": "b68ba7b3024b15c14c8863edbebc6cc11ad61ee396d13cdfcbf19a5dc457293b",
+        "kind": "documentation",
+        "source_ids": [
+          "US5D",
+          "US5O",
+          "US5M",
+          "US5S"
+        ]
+      },
+      {
+        "sha256": "a46fcad8403b107684c566339070253a0507ad5b6a8925a1783e55b7110075b9",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O",
+          "US5M",
+          "US5S"
+        ]
+      },
+      {
+        "sha256": "568da256765748c041c3640d3b2a33312c3e362305a5cd90ad5f41e47e3a9d5f",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O"
+        ]
+      },
+      {
+        "sha256": "a89db05d246d5cc5a1296a78fda022e24bdcb8f3c30e4265bdfcd3649dbfe643",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O"
+        ]
+      },
+      {
+        "sha256": "77fa0e92291f64f45b13cbcacd1a9a272b52e42276946ed35ef747a68619547d",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O"
+        ]
+      },
+      {
+        "sha256": "0f2e23e35c7cdbb8285d71a6bba2191d3414bb9ed55f92721d4d192227f8844d",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O"
+        ]
+      },
+      {
+        "sha256": "613650caa9a139ff168fe84373ac1e95896807154771fa2dca41bdb6efdb25a1",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O"
+        ]
+      },
+      {
+        "sha256": "ff39dec463071f06228104209ec5d7af696cee7ecd70f0be6620d5e025558e51",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "fa1beb776976bb9981cfd781850e12a40d7eff4dc9246ce0d69c7e84f470f17d",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "49b7e87d7276863e34fa4ea75974f530a82186d3f2e318d3d2e7a1a3afcd0e7c",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "861409eae2c7cfa09aeba69e75c46055b933b22abdf709a00ccc52bd0619e59b",
+        "kind": "methods",
+        "source_ids": [
+          "US5S"
+        ]
+      },
+      {
+        "sha256": "ae74eb1f82fda5fb528c88f9358e588ae376af68b05d29250420c13de4ce9b1d",
+        "kind": "methods",
+        "source_ids": [
+          "US5S"
+        ]
+      },
+      {
+        "sha256": "9dc9820f2deefe6f5de7c756ba552f519903411227e88f05e4cbe3ef8dd6d92d",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O",
+          "US5M",
+          "US5S"
+        ]
       }
     ]
   },
@@ -1688,9 +2122,88 @@
         "ORBF1"
       ],
       "scope": "CONCEPTUAL_SCHEMATIC"
+    },
+    {
+      "path": "figures/us500-timing-surface.svg",
+      "renderer": "scripts/render_us500_timing.py",
+      "inputs": {
+        "data/us500-timing-public.json": "ab4736d2833960d92041ed25335b7240d663cc47c4e4a6ddd650e7554c811869"
+      },
+      "source_ids": [
+        "US5D"
+      ],
+      "scope": "EMPIRICAL_REPORTED"
+    },
+    {
+      "path": "figures/us500-timing-transfer.svg",
+      "renderer": "scripts/render_us500_timing.py",
+      "inputs": {
+        "data/us500-timing-public.json": "ab4736d2833960d92041ed25335b7240d663cc47c4e4a6ddd650e7554c811869"
+      },
+      "source_ids": [
+        "US5D",
+        "US5O"
+      ],
+      "scope": "EMPIRICAL_REPORTED"
+    },
+    {
+      "path": "figures/us500-timing-annual.svg",
+      "renderer": "scripts/render_us500_timing.py",
+      "inputs": {
+        "data/us500-timing-public.json": "ab4736d2833960d92041ed25335b7240d663cc47c4e4a6ddd650e7554c811869"
+      },
+      "source_ids": [
+        "US5O",
+        "US5M"
+      ],
+      "scope": "EMPIRICAL_REPORTED"
+    },
+    {
+      "path": "figures/us500-timing-decomposition.svg",
+      "renderer": "scripts/render_us500_timing.py",
+      "inputs": {
+        "data/us500-timing-public.json": "ab4736d2833960d92041ed25335b7240d663cc47c4e4a6ddd650e7554c811869"
+      },
+      "source_ids": [
+        "US5M"
+      ],
+      "scope": "EMPIRICAL_REPORTED"
+    },
+    {
+      "path": "figures/us500-timing-passage.svg",
+      "renderer": "scripts/render_us500_timing.py",
+      "inputs": {
+        "data/us500-timing-public.json": "ab4736d2833960d92041ed25335b7240d663cc47c4e4a6ddd650e7554c811869"
+      },
+      "source_ids": [
+        "US5M"
+      ],
+      "scope": "EMPIRICAL_REPORTED"
+    },
+    {
+      "path": "figures/us500-timing-benchmark.svg",
+      "renderer": "scripts/render_us500_timing.py",
+      "inputs": {
+        "data/us500-timing-public.json": "ab4736d2833960d92041ed25335b7240d663cc47c4e4a6ddd650e7554c811869"
+      },
+      "source_ids": [
+        "US5M"
+      ],
+      "scope": "EMPIRICAL_REPORTED"
+    },
+    {
+      "path": "figures/us500-timing-calibration.svg",
+      "renderer": "scripts/render_us500_timing.py",
+      "inputs": {
+        "data/us500-timing-public.json": "ab4736d2833960d92041ed25335b7240d663cc47c4e4a6ddd650e7554c811869"
+      },
+      "source_ids": [
+        "US5S"
+      ],
+      "scope": "SYNTHETIC_REPORTED_CALIBRATION"
     }
   ],
-  "reviewed_on": "2026-11-23",
+  "reviewed_on": "2026-12-04",
   "sources": [
     {
       "disclosure": "approved",
@@ -1845,6 +2358,34 @@
       "disclosure": "approved",
       "evidence_kind": "historical",
       "sample_role": "later_partial_and_missing"
+    },
+    {
+      "id": "US5D",
+      "kind": "retained_private_report",
+      "disclosure": "approved",
+      "evidence_kind": "historical",
+      "sample_role": "retrospective_spent"
+    },
+    {
+      "id": "US5O",
+      "kind": "retained_private_report",
+      "disclosure": "approved",
+      "evidence_kind": "historical",
+      "sample_role": "retrospective_spent"
+    },
+    {
+      "id": "US5M",
+      "kind": "retained_private_report",
+      "disclosure": "approved",
+      "evidence_kind": "historical",
+      "sample_role": "retrospective_spent"
+    },
+    {
+      "id": "US5S",
+      "kind": "retained_private_report",
+      "disclosure": "approved",
+      "evidence_kind": "synthetic",
+      "sample_role": "synthetic_calibration_not_released"
     }
   ],
   "version": 1

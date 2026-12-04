@@ -31,7 +31,7 @@ META = {
     "macroimpulse": ("News-Release Trading | Execution Research",
                       "News-release backtests met the reality of spreads, poor fills and slippage. Why the research was shelved."),
     "orb-setup-filters": ("Opening-Range Breakout | Filters and Later Performance",
-                          "Another opening-range breakout study: the setup, a later EMA extension, and weaker results in historical evaluation."),
+                          "Two US-index ORB studies: cash-open filters, a full-day timing search, failed historical evaluation and failure-mechanism research."),
 }
 
 
@@ -187,6 +187,8 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
             "IX3": "Later-period results", "IX4": "Follow-up analysis",
             "B08": "Execution rules", "B09": "Historical baseline",
             "ORBF1": "Discovery and filter comparisons", "ORBF2": "Later historical evaluation",
+            "US5D": "US500 timing discovery", "US5O": "Frozen later evaluation",
+            "US5M": "Failure-mechanism diagnosis", "US5S": "Synthetic calibration and closure",
         }
         parts.append('<p class="citation">Research evidence: ' + " · ".join(
             source("docs/evidence.md#" + evidence.lower(), readable_sources[evidence])
@@ -199,12 +201,14 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
                       for paragraph in study.get("verification", []))
     appendix = (" · " + source(study["appendix"], "Technical appendix")
                 if "appendix" in study else "")
+    extension_data = (" · " + source(study["extension_data"], "US500 timing aggregate data")
+                      if "extension_data" in study else "")
     verification = (
         '<section id="verification"><h2>Data and verification</h2>'
         '<p>The public figures can be rebuilt from released aggregates. The original '
         'market backtests require private quotes and implementations, so they cannot '
         'be independently rerun from this website.</p>'
-        f'{details}<p>{technical}{appendix} · {source(data, "Published aggregate data")} · '
+        f'{details}<p>{technical}{appendix} · {source(data, "Published aggregate data")}{extension_data} · '
         f'{source("docs/security.md#reproduce-the-checks", "Reproduce the figures")}</p>'
         '</section>'
     )

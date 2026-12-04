@@ -109,10 +109,131 @@ Two data limits matter to that decision. Discovery retained missing-source sessi
 
 The useful research outcome is a narrower claim: attractive discovery metrics, native execution qualification, and evidence of a tradable edge are separate achievements. I kept the candidate rules frozen and withheld promotion when the later evidence was insufficient. Further work would require complete admissible data and a fresh evaluation sample, rather than tuning on these now-observed results.
 
+## US500 timing-search extension
+
+This is a distinct frozen rule set, not another ATR/EMA variant of the cash-open experiment. [Timing-study appendix](orb-setup-filters-appendix.md#us500-timing-study).
+
+### Part II: a separate US500 timing study
+
+I next tested whether time of day itself carried a repeatable breakout advantage. This is a different rule set from the cash-open filter tests above. It uses a Bid opening range, completed M5 breakout logic with frozen first-bar and market-versus-retest rules, a midpoint stop, and a structural target one range width beyond the broken boundary. Entry expires two hours after the range ends; open positions and pending orders can block subsequent anchors. No forced midnight exit.
+
+The fixed design was 96 New York quarter-hour anchors, opening ranges of 5, 15, 30 and 60 minutes, and LONG, SHORT or BOTH: 1,152 configurations. Discovery ran from 1 February 2020 to 30 November 2023, with December reserved for existing exposure. The Python quote-side replay consumed 32,405,629 ordered Exness observations. This is a price-space model, not qualified native execution or all-in broker economics.
+
+| Property | Separate timing-search rule |
+| --- | --- |
+| Clock | America/New_York with historical daylight saving rules |
+| Opening range | Bid highs and lows; 5, 15, 30 or 60 minutes |
+| Entry | Frozen first-bar and completed M5 logic; market or boundary retest |
+| Exit | Midpoint stop; target one range width beyond the break |
+| State | Per-cell occupancy; natural exits or explicit censor at tape fence |
+| Risk | Signed quote-side exit minus entry divided by absolute actual entry-to-stop distance |
+
+[US5D](../docs/evidence.md#us5d)
+
+### Search the whole clock before selecting
+
+All 1,152 cells reached a terminal disposition: 1,137 valid and 15 scientific-invalid. Within the valid group, 36 had no completed trades or opening quotes. There were 171 positive raw total price-R cells and only 54 remained positive after an illustrative 0.05R extra debit per trade.
+
+I looked for neighbouring settings, not a single attractive peak. Each rectangle consisted of three consecutive clock anchors and two adjacent range lengths in the same direction. All members had to meet the trade-count, profit-factor and annual-stability screen. There were 82 individually passing cells, but none of the 846 rectangles passed in full.
+
+![Three direction panels show the complete discovery grid; invalid and no-opening-quote states are distinct and the selected morning cell is outlined](../figures/us500-timing-surface.svg)
+
+*Mean price R per closed trade rounded to thousandths. Colour bins saturate at extremes. Invalid cells are not zero returns; white cells have no opening quotes or completed trades.*
+
+[US5D](../docs/evidence.md#us5d)
+
+### Freeze candidates and test later history
+
+The union of the descriptive screen and sufficiently traded extra-cost survivors, plus a negative comparison control, produced 93 frozen identities. The sole primary was 09:45 NY OR60 LONG. The later New York origins were 1 January 2024 to 30 September 2026, with October burnoff. Related US500 strategies had already inspected some of this history, so this was historical OOS relative to discovery, not a globally untouched holdout.
+
+All 93 completed. Raw mean R/trade declined in 86; 23 retained positive raw totals and only 3 stayed positive after the 0.05R debit. Of 76 inference-eligible cells, none passed even an unadjusted positive-mean test at the five-percent level (minimum marginal p = 0.2733). None survived the frozen Holm correction. Ineligible cells remain visible.
+
+![All frozen candidates and the control plotted on their discovery and later mean R per trade; primary and stressed survivors highlighted](../figures/us500-timing-transfer.svg)
+
+*The diagonal means unchanged raw R per trade. The points are correlated configurations, not independent trials or broker-net results.*
+
+[US5O](../docs/evidence.md#us5o) · [US5D](../docs/evidence.md#us5d)
+
+### The primary and both baskets failed
+
+The primary fell from +70.57R on 418 discovery closes to +12.49R on 320 later closes. After the illustrative 0.05R debit, the total moved from +49.67R to -3.51R. The primary endpoint was the later mean per nominal New York origin date, not per executed trade: -0.00350R, with reported block-bootstrap interval [-0.04048, +0.03384] R per origin and Holm p equal to one.
+
+Both fixed-weight baskets lost after the debit (-25.82R and -45.00R). These are weighted sums of standalone ledgers, not shared-account execution. No exploratory survivor was promoted.
+
+| Primary metric | Discovery | Historical OOS |
+| --- | --- | --- |
+| Natural closes | 418 | 320 |
+| Raw total R | +70.57R | +12.49R |
+| After 0.05R per trade | +49.67R | -3.51R |
+| Win rate | 45.22% | 40.00% |
+
+![Annual raw and extra-debit price-risk totals for the unchanged primary candidate](../figures/us500-timing-annual.svg)
+
+*Returns are attributed to signal-origin year. The boundary years have shorter origin windows. Extra cost is a hypothetical debit, not measured commission or slippage.*
+
+[US5O](../docs/evidence.md#us5o) · [US5M](../docs/evidence.md#us5m)
+
+### What changed in the completed trades?
+
+I reconciled the original ledgers rather than retune the strategy. Winning closes fell from 189/418 (45.22%) to 128/320 (40.00%), with no breakevens. Target and stop classifications matched those signs. Signal and fill rates per calendar date rose, while average winning and losing magnitudes changed little.
+
+A symmetric expectancy decomposition attributes -0.13783R per trade to sign-frequency change, offset by +0.00415R and +0.00387R from payoff sizes. The total change was -0.12981R per trade. Exploratory date-block intervals for the win-rate difference [-12.08, +1.27] percentage points and mean-return difference [-0.31179, +0.04210] R/trade both contain zero.
+
+![Arithmetic contribution of win-frequency and average winning and losing sizes to the observed expectancy change](../figures/us500-timing-decomposition.svg)
+
+*Arithmetic decomposition at published rounding, not a causal explanation or a statistically established structural break.*
+
+[US5M](../docs/evidence.md#us5m)
+
+### Follow the original held paths
+
+I divided held paths by which threshold was first crossed: favourable or adverse 0.25R relative to actual entry risk. Target conversion fell within both groups. The first-state mix accounts for -0.65 percentage points of the win-rate shift and within-state conversion for -4.56 points. This is descriptive and uses post-entry information.
+
+Market entries dominated both samples; retests were too sparse for a strong separate conclusion. The later dense gap-free sensitivity still lost. Neither requested-entry risk normalization nor removing gap-exposed observations rescued the primary.
+
+| First passage | Discovery target conversion | Later target conversion |
+| --- | --- | --- |
+| Favourable | 109/189 (57.67%) | 70/135 (51.85%) |
+| Adverse | 80/229 (34.93%) | 58/185 (31.35%) |
+
+![Target-conversion rates after first favourable or adverse quarter-risk move](../figures/us500-timing-passage.svg)
+
+*Each denominator is the number of original paths in that first-state group. Both conditional-change intervals span zero.*
+
+[US5M](../docs/evidence.md#us5m)
+
+### Was it the signal or the market?
+
+I compared forward quote moves from actual fills with those from the fixed 10:45 New York clock at 30, 60 and 120 minutes. At 60 minutes on paired dates, the clock weakened by 0.09758 opening widths and the fill-relative move by 0.05297. Fill minus clock improved by 0.04461, with interval [-0.01154, +0.09857]. The broad supported-date and no-signal reference intervals also spanned zero.
+
+The paired dates condition on fills, actual fill times differ from the clock, and some endpoints follow the original exits: they are counterfactual observations, not extra strategy profit. Past-only covariates did not establish a market-state explanation. Omitting discovery 2021 reduced the raw mean change to -0.0774R/trade. Broad market change, signal-specific change and discovery selection luck remain observationally unresolved.
+
+![Five exploratory 60-minute period-change estimates and date-block intervals for clock, fill and paired difference](../figures/us500-timing-benchmark.svg)
+
+*Endpoint Bid minus start Ask, scaled by opening width. Paired dates condition on original fills; the comparison does not isolate a causal signal effect.*
+
+[US5M](../docs/evidence.md#us5m)
+
+### When a better test costs more than the hypothesis is worth
+
+A separate prospective study was proposed with unchanged rules and a frozen future calendar. The initial synthetic calibration passed its written permissive gate but did not establish its advertised error rate. A revised fixed-calendar studentized method was tested on 500,000 fresh synthetic paths; 9 of 10 families met both the 1% false-positive and 95% interval-coverage gates.
+
+The prespecified long-regime challenge failed: 13.186% false positives and 62.718% coverage. These are synthetic calibration results, not evidence of an actual US500 regime. The method also had low simulated power at modest positive means. No prospective evaluation was released.
+
+I closed the US500 timing branch on 4 December 2026. The frozen historical test failed, the cause remained unresolved, and the proposed 2027–2028 acquisition and inference programme had low expected informational value relative to its cost. Closure preserves the negative evidence instead of manufacturing another winner.
+
+![Synthetic false-positive and interval-coverage results across ten predeclared validation families with long-regime failure highlighted](../figures/us500-timing-calibration.svg)
+
+*Synthetic validation, not market data. Lines show nominal targets; the qualification decision uses simultaneous exact binomial bounds. No prospective evaluation or trading occurred.*
+
+[US5S](../docs/evidence.md#us5s)
+
 ## What readers can reproduce
 
 The [released aggregates](../data/orb-setup-filters-public.json) and [renderer](../scripts/render_orb_setup_filters.py) rebuild the charts, paired summaries, and displayed cost arithmetic. They do **not** reproduce the reported bootstrap inference without the private daily series, or the market experiments without private quote, trade, and implementation records. [Reproducibility boundary](orb-setup-filters-appendix.md#evidence-and-reproducibility).
 
 This is a separate study from [ORBINDEX](orbindex.md). I directed the research questions, comparisons, and final decisions; implementation and test automation were **AI-assisted**.
 
-*Presentation revised 23 November 2026; research outcomes unchanged.*
+The [timing-search aggregate](../data/us500-timing-public.json) and [renderer](../scripts/render_us500_timing.py) reproduce the extension's figures. Original strategy replay, date-block inference and Monte Carlo calibration require retained private evidence.
+
+*Presentation revised 4 December 2026; all original research outcomes unchanged.*

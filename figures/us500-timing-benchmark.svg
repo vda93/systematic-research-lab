@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 596" role="img" font-family="Arial, sans-serif">
+<title>Did ordinary market behaviour change?</title>
+<rect x="0" y="0" width="1120" height="596" fill="#ffffff" stroke="none"/>
+<text x="34" y="44" font-size="31" fill="#182737" font-weight="700" text-anchor="start">Did ordinary market behaviour change?</text>
+<text x="34" y="76" font-size="19" fill="#455b69" font-weight="400" text-anchor="start">60-minute OOS minus discovery | opening-range widths | exploratory date-block intervals</text>
+<line x1="375" y1="119" x2="375" y2="520" stroke="#d7e1e7" stroke-width="1"/>
+<text x="375" y="110" font-size="17" fill="#455b69" font-weight="400" text-anchor="middle">-0.18000</text>
+<line x1="510" y1="119" x2="510" y2="520" stroke="#d7e1e7" stroke-width="1"/>
+<text x="510" y="110" font-size="17" fill="#455b69" font-weight="400" text-anchor="middle">-0.12000</text>
+<line x1="645" y1="119" x2="645" y2="520" stroke="#d7e1e7" stroke-width="1"/>
+<text x="645" y="110" font-size="17" fill="#455b69" font-weight="400" text-anchor="middle">-0.06000</text>
+<line x1="780" y1="119" x2="780" y2="520" stroke="#182737" stroke-width="2"/>
+<text x="780" y="110" font-size="17" fill="#455b69" font-weight="400" text-anchor="middle">0.00000</text>
+<line x1="915" y1="119" x2="915" y2="520" stroke="#d7e1e7" stroke-width="1"/>
+<text x="915" y="110" font-size="17" fill="#455b69" font-weight="400" text-anchor="middle">+0.06000</text>
+<line x1="1050" y1="119" x2="1050" y2="520" stroke="#d7e1e7" stroke-width="1"/>
+<text x="1050" y="110" font-size="17" fill="#455b69" font-weight="400" text-anchor="middle">+0.12000</text>
+<text x="34" y="151" font-size="20" fill="#182737" font-weight="600" text-anchor="start">All supported dates</text>
+<text x="34" y="174" font-size="16" fill="#455b69" font-weight="400" text-anchor="start">n = 972 / 707</text>
+<line x1="578" y1="155" x2="829" y2="155" stroke="#215e79" stroke-width="4"/>
+<line x1="578" y1="147" x2="578" y2="163" stroke="#215e79" stroke-width="2"/>
+<line x1="829" y1="147" x2="829" y2="163" stroke="#215e79" stroke-width="2"/>
+<circle cx="710" cy="155" r="8" fill="#215e79" stroke="none" stroke-width="1"/>
+<text x="710" y="185" font-size="17" fill="#215e79" font-weight="600" text-anchor="middle">-0.03099</text>
+<text x="34" y="227" font-size="20" fill="#182737" font-weight="600" text-anchor="start">Literal no-signal dates</text>
+<text x="34" y="250" font-size="16" fill="#455b69" font-weight="400" text-anchor="start">n = 516 / 344</text>
+<line x1="547" y1="231" x2="917" y2="231" stroke="#215e79" stroke-width="4"/>
+<line x1="547" y1="223" x2="547" y2="239" stroke="#215e79" stroke-width="2"/>
+<line x1="917" y1="223" x2="917" y2="239" stroke="#215e79" stroke-width="2"/>
+<circle cx="741" cy="231" r="8" fill="#215e79" stroke="none" stroke-width="1"/>
+<text x="741" y="261" font-size="17" fill="#215e79" font-weight="600" text-anchor="middle">-0.01724</text>
+<text x="34" y="303" font-size="20" fill="#182737" font-weight="600" text-anchor="start">Clock on paired fill dates</text>
+<text x="34" y="326" font-size="16" fill="#455b69" font-weight="400" text-anchor="start">n = 410 / 320</text>
+<line x1="412" y1="307" x2="703" y2="307" stroke="#215e79" stroke-width="4"/>
+<line x1="412" y1="299" x2="412" y2="315" stroke="#215e79" stroke-width="2"/>
+<line x1="703" y1="299" x2="703" y2="315" stroke="#215e79" stroke-width="2"/>
+<circle cx="560" cy="307" r="8" fill="#215e79" stroke="none" stroke-width="1"/>
+<text x="560" y="337" font-size="17" fill="#215e79" font-weight="600" text-anchor="middle">-0.09758</text>
+<text x="34" y="379" font-size="20" fill="#182737" font-weight="600" text-anchor="start">Actual fill on paired dates</text>
+<text x="34" y="402" font-size="16" fill="#455b69" font-weight="400" text-anchor="start">n = 410 / 320</text>
+<line x1="511" y1="383" x2="803" y2="383" stroke="#215e79" stroke-width="4"/>
+<line x1="511" y1="375" x2="511" y2="391" stroke="#215e79" stroke-width="2"/>
+<line x1="803" y1="375" x2="803" y2="391" stroke="#215e79" stroke-width="2"/>
+<circle cx="660" cy="383" r="8" fill="#215e79" stroke="none" stroke-width="1"/>
+<text x="660" y="413" font-size="17" fill="#215e79" font-weight="600" text-anchor="middle">-0.05297</text>
+<text x="34" y="455" font-size="20" fill="#182737" font-weight="600" text-anchor="start">Paired fill minus clock</text>
+<text x="34" y="478" font-size="16" fill="#455b69" font-weight="400" text-anchor="start">n = 410 / 320</text>
+<line x1="754" y1="459" x2="1001" y2="459" stroke="#218574" stroke-width="4"/>
+<line x1="754" y1="451" x2="754" y2="467" stroke="#218574" stroke-width="2"/>
+<line x1="1001" y1="451" x2="1001" y2="467" stroke="#218574" stroke-width="2"/>
+<circle cx="880" cy="459" r="8" fill="#218574" stroke="none" stroke-width="1"/>
+<text x="880" y="489" font-size="17" fill="#218574" font-weight="600" text-anchor="middle">+0.04461</text>
+<text x="34" y="566" font-size="17" fill="#455b69" font-weight="400" text-anchor="start">Paired dates condition on fills; actual entry times differ from the fixed 10:45 clock.</text>
+</svg>

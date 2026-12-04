@@ -58,7 +58,7 @@ class SiteRenderingTests(unittest.TestCase):
         filters = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
         # The ORB setup article includes full rules and matched results at the
         # author's request. Other studies retain their concise reading editions.
-        for html, word_limit in ((orb, 1000), (news, 1000), (filters, 2000)):
+        for html, word_limit in ((orb, 1000), (news, 1000), (filters, 3900)):
             self.assertNotIn("OOS_EXPLORATORY", html)
             self.assertNotIn("POSSIBLE_PRIOR_EXPOSURE", html)
             self.assertIn("Data and verification", html)
@@ -156,6 +156,10 @@ class SiteRenderingTests(unittest.TestCase):
                     self.assertNotIn(f'{render_site.REPO}/blob/main/{other}', page)
         filters = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
         self.assertIn("studies/orb-setup-filters-appendix.md", filters)
+        self.assertIn("data/us500-timing-public.json", filters)
+        self.assertIn("Part II: a separate US500 timing study", filters)
+        for panel in ("surface", "transfer", "annual", "decomposition", "passage", "benchmark", "calibration"):
+            self.assertEqual(filters.count(f'src="plots/us500-timing-{panel}.svg"'), 1)
 
 
 if __name__ == "__main__":
