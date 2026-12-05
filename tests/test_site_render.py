@@ -142,6 +142,15 @@ class SiteRenderingTests(unittest.TestCase):
         self.assertNotIn("Engulfing", landing)
         self.assertIn("Main limitation.", (ROOT / "docs/orbindex.html").read_text())
 
+    def test_landing_cards_use_question_titles_and_evidence_verdicts(self):
+        landing = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        self.assertEqual(set(render_site.CARD_EDITORIAL), set(STUDIES))
+        self.assertEqual(landing.count('class="verdict verdict-negative"'), 3)
+        for slug, editorial in render_site.CARD_EDITORIAL.items():
+            self.assertTrue(editorial["question"].endswith("?"))
+            self.assertIn(f'<h3><a href="{slug}.html">{editorial["question"]}</a></h3>', landing)
+            self.assertIn(editorial["verdict"], landing)
+
     def test_each_study_links_its_own_aggregate_data(self):
         expected = {
             "orbindex": "data/orbindex-public.json",
