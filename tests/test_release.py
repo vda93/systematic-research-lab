@@ -238,6 +238,22 @@ class PublicationAuditTests(unittest.TestCase):
         self.assertNotIn('docs/ownership.md', current)
         self.assertFalse((root / 'docs/ownership.md').exists())
 
+    def test_pre_review_site_bytes_cannot_be_reintroduced_at_a_new_revision(self):
+        from scripts.audit_public import is_archived_site_blob, PRE_REVIEW_SITE_BLOBS
+
+        old = {'reviewed-ancestor'}
+        for path, blob in PRE_REVIEW_SITE_BLOBS.items():
+            with self.subTest(path=path):
+                self.assertTrue(is_archived_site_blob(
+                    path, blob, 'reviewed-ancestor', pre_review_site_revisions=old))
+                for name, oid, revision in (
+                        (path, blob, 'new-commit'),
+                        ('docs/other.svg', blob, 'reviewed-ancestor'),
+                        (path, '0' * 40, 'reviewed-ancestor')):
+                    self.assertFalse(is_archived_site_blob(
+                        name, oid, revision, pre_review_site_revisions=old))
+                self.assertFalse(is_archived_site_blob(path, blob, 'reviewed-ancestor'))
+
     def test_retired_inventory_rejects_path_substitution_and_overlap(self):
         from scripts.audit_public import valid_archive
 

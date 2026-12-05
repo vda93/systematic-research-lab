@@ -58,7 +58,7 @@ class SiteRenderingTests(unittest.TestCase):
         filters = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
         # The ORB setup article includes full rules and matched results at the
         # author's request. Other studies retain their concise reading editions.
-        for html, word_limit in ((orb, 1000), (news, 1000), (filters, 2000)):
+        for html, word_limit in ((orb, 1000), (news, 1000), (filters, 2600)):
             self.assertNotIn("OOS_EXPLORATORY", html)
             self.assertNotIn("POSSIBLE_PRIOR_EXPOSURE", html)
             self.assertIn("Data and verification", html)
@@ -156,6 +156,44 @@ class SiteRenderingTests(unittest.TestCase):
                     self.assertNotIn(f'{render_site.REPO}/blob/main/{other}', page)
         filters = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
         self.assertIn("studies/orb-setup-filters-appendix.md", filters)
+        self.assertIn("data/us500-timing-public.json", filters)
+        self.assertIn("Part II: a separate US500 timing study", filters)
+        for panel in ("surface", "transfer", "annual", "decomposition", "passage", "benchmark", "calibration"):
+            self.assertEqual(filters.count(f'src="plots/us500-timing-{panel}.svg"'), 1)
+
+    def test_reading_paths_reject_bad_targets_and_unbound_claims(self):
+        ledger = json.loads((ROOT / "data/claim-registry.json").read_text(encoding="utf-8"))
+        original = STUDIES["orb-setup-filters"]
+        for change in ({"section": 0}, {"section": 99}, {"section": True},
+                       {"title": "Unreviewed profit 100%"}):
+            with self.subTest(change=change):
+                study = deepcopy(original)
+                study["reading_paths"][0].update(change)
+                with self.assertRaises(ValueError):
+                    render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
+
+    def test_orb_quick_read_is_short_and_source_bound(self):
+        ledger = json.loads((ROOT / "data/claim-registry.json").read_text(encoding="utf-8"))
+        study = deepcopy(STUDIES["orb-setup-filters"])
+        values = render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
+        summary = " ".join(render_site.public_text(p, values) for p in study["quick_read"])
+        self.assertLessEqual(len(summary.split()), 140)
+        page = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
+        self.assertEqual(page.count("In 60 seconds"), 1)
+        self.assertLess(page.index("In 60 seconds"), page.index('class="reading-paths"'))
+        study["quick_read"].append("Unreviewed return 999.9%")
+        with self.assertRaises(ValueError):
+            render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
+
+    def test_dense_figures_have_keyboard_accessible_scroll_regions(self):
+        for slug in STUDIES:
+            with self.subTest(study=slug):
+                page = (ROOT / "docs" / f"{slug}.html").read_text(encoding="utf-8")
+                figures = page.count('<figure class="figure-block">')
+                self.assertGreater(figures, 0)
+                self.assertEqual(page.count('class="figure-scroll" tabindex="0" aria-label="Figure: '), figures)
+                self.assertEqual(page.count('<figcaption>'), figures)
+                self.assertEqual(page.count('Open full-size figure</a>'), figures)
 
 
 if __name__ == "__main__":

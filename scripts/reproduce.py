@@ -20,6 +20,7 @@ from srl.visuals import render_summary
 from scripts.render_orbindex import orbindex_artifacts
 from scripts.render_macro import build_figures as macro_artifacts
 from scripts.render_orb_setup_filters import build as orb_setup_filter_artifacts
+from scripts.render_us500_timing import build as us500_timing_artifacts
 from srl.claims import audit_claims
 from srl.evidence import load_manifest, verify_manifest
 
@@ -80,6 +81,9 @@ def main() -> int:
     orb_setup_filters = json.loads((ROOT / 'data/orb-setup-filters-public.json').read_text(encoding='utf-8'))
     artifacts.update({f'figures/{name}': svg.encode('utf-8')
                       for name, svg in orb_setup_filter_artifacts(orb_setup_filters).items()})
+    us500_timing = json.loads((ROOT / 'data/us500-timing-public.json').read_text(encoding='utf-8'))
+    artifacts.update({f'figures/{name}': svg.encode('utf-8')
+                      for name, svg in us500_timing_artifacts(us500_timing).items()})
     artifacts.update(site_artifacts(ROOT))
     differences = check_artifacts(ROOT, artifacts)
     if differences:

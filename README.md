@@ -18,6 +18,8 @@ The study reports **48 US500/USTEC configurations**, then compares the same sele
 
 [Read the study](https://vda93.github.io/systematic-research-lab/orb-setup-filters.html) · [Research case study](studies/orb-setup-filters.md) · [Technical appendix](studies/orb-setup-filters-appendix.md) · [Released aggregate data](data/orb-setup-filters-public.json)
 
+The same article now includes a separate **US500 timing-search and failure-mechanism study**: 1,152 discovery configurations, 93 frozen later evaluations, original-ledger expectancy decomposition, market benchmarks and the decision to close. No later candidate was promoted. [Timing-study aggregates](data/us500-timing-public.json) · [Method and limitations](studies/orb-setup-filters-appendix.md#us500-timing-study).
+
 ## News-Release Trading
 
 Historical FX news tests showed promise under their stated cost assumptions. Live spreads, slippage and poor fills across brokers made the strategy impractical to pursue.

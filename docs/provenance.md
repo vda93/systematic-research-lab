@@ -23,3 +23,7 @@ The [technical appendix](../studies/orb-setup-filters-appendix.md) records the e
 The portfolio includes ORBINDEX, MacroImpulse, and the later ORB setup and filter study. Earlier Git commits preserve the ordinary opening-range, Engulfing Bar Play and NOWICK publications and their research decisions. The [depublication inventory](../archived-public-paths.json) records the retired paths so the [history audit](../scripts/audit_public.py) can still check them.
 
 Public code and original writing are under [MIT](../LICENSE). External strategy PDFs, proprietary EAs and raw market data have separate rights and remain outside this repository.
+
+## US500 timing extension
+
+The [separate timing-search study](../studies/orb-setup-filters.md#us500-timing-search-extension) is presented within the existing US-index ORB article without pooling its outcomes with the cash-open filter experiment or ORBINDEX. The complete timing grid and frozen later join were extracted at disclosed precision from retained reports; the [evidence register](evidence.md#us5d) identifies source hashes. Public aggregates and figure code do not release vendor quotes, account records, proprietary strategy implementations or private paths. Prospective synthetic calibration remains distinct from historical results and failed joint qualification. The owner closed the branch before prospective release.

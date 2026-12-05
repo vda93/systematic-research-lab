@@ -139,3 +139,19 @@ Inspected the preserved native-intent qualification report, including exact fiel
 ## E6
 
 **Exact circular-block means: public engineering and measurements.** The [walkthrough](exact-block-means.md), [source](../src/srl/block_means.py), [oracle tests](../tests/test_block_means.py) and [before/after receipt](../data/block-means-benchmark.json) expose the numerical contract, local performance and memory tradeoff. Mathematical fixtures are not market evidence.
+
+## US5D
+
+**US500 timing discovery (EXP-ORBUS500-001).** Retained complete review archive SHA-256 `31150962034072a682a83b1a31170df13f3c9835820ede60f7919b4a2be768b2`; CELL_METRICS.csv SHA-256 `a8b6cbc5b25246d6e69043f0cb8533cb2efacc8187c667834756d853c3d6b7f2`. The source calendar is February 2020 through November 2023 with December burnoff. The 1,152 terminal identities include 1,137 valid and 15 scientific-invalid, 171 positive raw total cells and 36 no-trade cells. The rounded 12-by-96 grid was independently extracted again from the original table for this publication and matched the prepared display data at published precision. The original discovery includes 568,344 overlapping closed-trade rows, not unique economic trades. The price-space Python replay does not qualify native US500 Model 4 or historical broker net. [Public extract](../data/us500-timing-public.json) · [Research record](../studies/orb-setup-filters.md#us500-timing-search-extension).
+
+## US5O
+
+**Frozen later historical evaluation (EXP-ORBUS500-OOS-V001).** Review ZIP SHA-256 `05b5a8a4008fd49cf3117d6c2ae4dac558d83120f23182676a57dcd91cbe2165`; ALL_93_CELLS.csv SHA-256 `e5c34ff82af936e92f27d74909a6f0a1f37f86ebdd7c2741e98762713a40441a`; frozen registry SHA-256 `5ffe141273adfc5ca1b590c1c277c565c70f10a1bc6fc3b7a7842beee184b809`. All 93 identities were joined to the exact discovery table, and public paired counts and totals were verified at disclosed precision. The evaluation comprises 36,229 overlapping closes across 93 cells; 76 inference-eligible, no positive Holm-qualified member. Prior related US500 exposure remains disclosed. Primary criterion not met. Weighted standalone baskets are not shared-account execution. No new strategy replay was performed for this publication.
+
+## US5M
+
+**Post-hoc failure-mechanism investigation.** Stage 2 ZIP SHA-256 `4d6b90f1fd8ad9cc930d315cfb53f3bcafc49c9c0ff0b4ef1d0aeb021542b589`; Stage 3 ZIP SHA-256 `474c2fb2b9ba5ab5bb2396d68ffbee64e68ef7b983439b072a8ddbff7410b406`. The original host reconciliation used 4,826 trades and 9,652 fill witnesses across six fixed cells. Primary annual counts, frequency/payoff decomposition, first-passage counts and paired 60-minute benchmark intervals were read from retained original diagnostic tables and reports. Historical cause remained inconclusive. Public aggregates and renderers do not replicate underlying original tapes or interval bootstrap. All historical samples are spent. [Technical limitations](../studies/orb-setup-filters-appendix.md#us500-timing-study).
+
+## US5S
+
+**Prospective method calibration and owner closeout (synthetic, not market evidence).** V001 preflight ZIP SHA-256 `0b356a613435b3d275a113b1dc57cc938db2eb268ab11c39fe313520989971dd`; V002 review ZIP SHA-256 `0625c80ba596b1de2a72061596bde691151e46abc32d5ce991aa07088ec3a51f`. V002 failed its joint qualification on the long-regime challenge despite nine passing families. The simulation counts and method limits are reported in the appendix; the public graph reproduces reported counts rather than rerunning the 500,000 validation paths. The calibration archives predate closeout and preserve the proposed, unreleased state. I subsequently closed the branch on 4 December 2026 and withdrew Stage 4 before release. No prospective strategy observations or orders were made. [Calibration and closure](../studies/orb-setup-filters-appendix.md#prospective-methodology-and-decision-to-stop).

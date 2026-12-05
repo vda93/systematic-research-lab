@@ -31,7 +31,7 @@ META = {
     "macroimpulse": ("News-Release Trading | Execution Research",
                       "News-release backtests met the reality of spreads, poor fills and slippage. Why the research was shelved."),
     "orb-setup-filters": ("Opening-Range Breakout | Filters and Later Performance",
-                          "Another opening-range breakout study: the setup, a later EMA extension, and weaker results in historical evaluation."),
+                          "Two US-index ORB studies: cash-open filters, a full-day timing search, failed historical evaluation and failure-mechanism research."),
 }
 
 
@@ -84,6 +84,8 @@ def validate_study(root: Path, slug: str, study: dict, ledger: dict) -> dict[str
         for paragraph in section["paragraphs"]:
             public_text(paragraph, values)
         public_text(section["heading"], values)
+        if "chapter" in section:
+            public_text(section["chapter"], values)
         if "caption" in section:
             public_text(section["caption"], values)
         if "table" in section:
@@ -99,6 +101,16 @@ def validate_study(root: Path, slug: str, study: dict, ledger: dict) -> dict[str
         public_text(study[key], values)
     for paragraph in study.get("verification", []):
         public_text(paragraph, values)
+    for paragraph in study.get("quick_read", []):
+        public_text(paragraph, values)
+    route_starts = set()
+    for route in study.get("reading_paths", []):
+        start = route["section"]
+        if type(start) is not int or not 1 <= start <= len(study["sections"]) or start in route_starts:
+            raise ValueError(f"Invalid reading path in {slug}")
+        route_starts.add(start)
+        public_text(route["title"], values)
+        public_text(route["description"], values)
     if "figures/" + study["cover"] not in figures:
         raise ValueError(f"Unknown cover in {slug}")
     return values
@@ -138,6 +150,7 @@ def shell(title: str, content: str, *, page: str) -> bytes:
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="shell nav">
+<a class="wordmark" href="index.html">Andrew Vu <span>Research</span></a>
 <nav aria-label="Main navigation"><a href="index.html#research">Studies</a>
 <a href="index.html#method">Methods</a>
 {source("docs/evidence.md", "Evidence")} <a href="{REPO}">GitHub</a></nav>
@@ -159,13 +172,20 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
     for i, section in enumerate(study["sections"], start=1):
         anchor = f"section-{i}"
         heading = public_text(section["heading"], values)
+        chapter = public_text(section["chapter"], values) if "chapter" in section else ""
+        if chapter:
+            links.append(f'<li class="contents-group"><span>{chapter}</span></li>')
         links.append(f'<li><a href="#{anchor}">{heading}</a></li>')
-        parts = [f'<section id="{anchor}"><h2>{heading}</h2>']
+        section_class = ' class="chapter-start"' if chapter else ""
+        parts = [f'<section id="{anchor}"{section_class}>']
+        if chapter:
+            parts.append(f'<p class="chapter-label">{chapter}</p>')
+        parts.append(f'<h2>{heading}</h2>')
         parts.extend(f'<p>{public_text(paragraph, values)}</p>'
                      for paragraph in section["paragraphs"])
         if "table" in section:
             table = section["table"]
-            table_label = public_text(table.get("label", "Historical results comparison"), values)
+            table_label = public_text(table.get("label", section["heading"]), values)
             table_class = ' class="compact-table"' if table.get("compact", False) else ""
             if study.get("expanded", False) and not table.get("compact", False):
                 parts.append('<p class="table-note">On small screens, scroll sideways to see every column.</p>')
@@ -179,14 +199,20 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
                     f"<td>{public_text(cell, values)}</td>" for cell in row) + "</tr>")
             parts.append("</tbody></table></section>")
         if "figure" in section:
+            parts.append('<figure class="figure-block">')
+            parts.append('<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>')
+            parts.append(f'<section class="figure-scroll" tabindex="0" aria-label="Figure: {heading}">')
             parts.append(figure(root, section["figure"], section["alt"]))
-            parts.append(f'<p class="citation">{public_text(section["caption"], values)} · '
-                         f'<a href="plots/{section["figure"]}">Open figure</a></p>')
+            parts.append('</section>')
+            parts.append(f'<figcaption>{public_text(section["caption"], values)} '
+                         f'<a href="plots/{section["figure"]}">Open full-size figure</a></figcaption></figure>')
         readable_sources = {
             "IX1": "Timing search", "IX2": "Portfolio simulation",
             "IX3": "Later-period results", "IX4": "Follow-up analysis",
             "B08": "Execution rules", "B09": "Historical baseline",
             "ORBF1": "Discovery and filter comparisons", "ORBF2": "Later historical evaluation",
+            "US5D": "US500 timing discovery", "US5O": "Frozen later evaluation",
+            "US5M": "Failure-mechanism diagnosis", "US5S": "Synthetic calibration and closure",
         }
         parts.append('<p class="citation">Research evidence: ' + " · ".join(
             source("docs/evidence.md#" + evidence.lower(), readable_sources[evidence])
@@ -199,12 +225,14 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
                       for paragraph in study.get("verification", []))
     appendix = (" · " + source(study["appendix"], "Technical appendix")
                 if "appendix" in study else "")
+    extension_data = (" · " + source(study["extension_data"], "US500 timing aggregate data")
+                      if "extension_data" in study else "")
     verification = (
         '<section id="verification"><h2>Data and verification</h2>'
         '<p>The public figures can be rebuilt from released aggregates. The original '
         'market backtests require private quotes and implementations, so they cannot '
         'be independently rerun from this website.</p>'
-        f'{details}<p>{technical}{appendix} · {source(data, "Published aggregate data")} · '
+        f'{details}<p>{technical}{appendix} · {source(data, "Published aggregate data")}{extension_data} · '
         f'{source("docs/security.md#reproduce-the-checks", "Reproduce the figures")}</p>'
         '</section>'
     )
@@ -214,14 +242,30 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
         for other_slug, other in STUDIES.items() if other_slug != slug
     )
     article_class = ' class="study-expanded"' if study.get("expanded", False) else ""
+    reading_paths = "".join(
+        f'<a class="reading-path" href="#section-{route["section"]}">'
+        f'<strong>{public_text(route["title"], values)}</strong>'
+        f'<span>{public_text(route["description"], values)}</span></a>'
+        for route in study.get("reading_paths", [])
+    )
+    if reading_paths:
+        reading_paths = '<nav class="reading-paths" aria-label="Choose a research study">' + reading_paths + '</nav>'
+    summary_title = "In 60 seconds" if study.get("quick_read") else "Decision."
+    summary_paragraphs = "\n".join(
+        f'<p>{public_text(paragraph, values)}</p>'
+        for paragraph in study.get("quick_read", [study["decision"]])
+    )
     html = f"""<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#research">Studies</a>
 <span aria-hidden="true"> / </span><span aria-current="page">{label}</span></nav>
 <article{article_class}><div class="article-head">
+<p class="kicker">Rules, results and research decisions</p>
 <h1>{public_text(study["title"], values)}</h1>
 <p class="lead">{public_text(study["subtitle"], values)}</p>
-<p><strong>Decision.</strong> {public_text(study["decision"], values)}</p>
-<p><strong>Main limitation.</strong> {public_text(study["caveat"], values)}</p>
-</div><div class="article-layout">
+<div class="study-summary"><div class="decision-panel"><p><strong>{summary_title}</strong></p>
+{summary_paragraphs}</div>
+<div class="limitation-panel"><p><strong>Main limitation.</strong></p>
+<p>{public_text(study["caveat"], values)}</p></div></div>
+{reading_paths}</div><div class="article-layout">
 <nav class="contents" aria-label="Article contents"><strong>In this study</strong>
 <ul>{"".join(links)}</ul></nav>
 <div class="reading">{"".join(sections)}{verification}</div>

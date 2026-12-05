@@ -19,6 +19,7 @@
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="shell nav">
+<a class="wordmark" href="index.html">Andrew Vu <span>Research</span></a>
 <nav aria-label="Main navigation"><a href="index.html#research">Studies</a>
 <a href="index.html#method">Methods</a>
 <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md">Evidence</a> <a href="https://github.com/vda93/systematic-research-lab">GitHub</a></nav>
@@ -27,45 +28,70 @@
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#research">Studies</a>
 <span aria-hidden="true"> / </span><span aria-current="page">ORBINDEX</span></nav>
 <article><div class="article-head">
+<p class="kicker">Rules, results and research decisions</p>
 <h1>ORBINDEX: promising timings, later losses</h1>
 <p class="lead">An opening-range timing search tested neighbouring configurations, cross-market robustness and portfolio interactions before a later economic comparison.</p>
-<p><strong>Decision.</strong> None of the frozen portfolios was promoted. Each lost fixed-volume EUR in the later historical comparison before additional commission or financing.</p>
-<p><strong>Main limitation.</strong> The later period may already have been inspected in other German-index research, so it cannot be treated as a completely fresh independent test. Broker-net returns also remain unverified.</p>
+<div class="study-summary"><div class="decision-panel"><p><strong>Decision.</strong></p>
+<p>None of the frozen portfolios was promoted. Each lost fixed-volume EUR in the later historical comparison before additional commission or financing.</p></div>
+<div class="limitation-panel"><p><strong>Main limitation.</strong></p>
+<p>The later period may already have been inspected in other German-index research, so it cannot be treated as a completely fresh independent test. Broker-net returns also remain unverified.</p></div></div>
 </div><div class="article-layout">
 <nav class="contents" aria-label="Article contents"><strong>In this study</strong>
 <ul><li><a href="#section-1">Where the candidates came from</a></li><li><a href="#section-2">Did the pattern hold across markets?</a></li><li><a href="#section-3">From individual trades to portfolios</a></li><li><a href="#section-4">Discovery versus later performance</a></li><li><a href="#section-5">What happened later</a></li><li><a href="#section-6">What the result means</a></li><li><a href="#verification">Data and verification</a></li></ul></nav>
-<div class="reading"><section id="section-1"><h2>Where the candidates came from</h2>
+<div class="reading"><section id="section-1">
+<h2>Where the candidates came from</h2>
 <p>The discovery searched 3,456 opening-range configurations across German, Japanese and UK index CFDs. Different start times, range lengths and trade directions overlapped, so the strongest result was not automatically the most convincing.</p>
 <p>On the German index, some favourable timings had nearby settings that also looked promising. That mattered more than a single isolated peak, but the evidence was sensitive to even modest additional costs.</p>
+<figure class="figure-block">
+<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Where the candidates came from">
 <a class="chart" href="plots/orbindex-search.svg"><img src="plots/orbindex-search.svg" width="965" height="436" alt="German-index timing heatmap showing results across the local trading day" loading="lazy"></a>
-<p class="citation">The verified German-index heatmap shows one slice of the discovery search, not net broker profit. · <a href="plots/orbindex-search.svg">Open figure</a></p>
+</section>
+<figcaption>The verified German-index heatmap shows one slice of the discovery search, not net broker profit. <a href="plots/orbindex-search.svg">Open full-size figure</a></figcaption></figure>
 <p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#ix1">Timing search</a></p>
-</section><section id="section-2"><h2>Did the pattern hold across markets?</h2>
+</section><section id="section-2">
+<h2>Did the pattern hold across markets?</h2>
 <p>Japan and the UK produced occasional positive configurations, but neither supplied a neighbourhood that passed the same robustness screen. The result applies to this particular rule and search, not to those markets generally.</p>
+<figure class="figure-block">
+<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Did the pattern hold across markets?">
 <a class="chart" href="plots/orbindex-jp-uk-heatmaps.svg"><img src="plots/orbindex-jp-uk-heatmaps.svg" width="1022" height="605" alt="Japanese and UK index opening-range timing heatmaps across directions and range lengths" loading="lazy"></a>
-<p class="citation">The original cross-market heatmaps help distinguish isolated peaks from a supported region. · <a href="plots/orbindex-jp-uk-heatmaps.svg">Open figure</a></p>
+</section>
+<figcaption>The original cross-market heatmaps help distinguish isolated peaks from a supported region. <a href="plots/orbindex-jp-uk-heatmaps.svg">Open full-size figure</a></figcaption></figure>
 <p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#ix1">Timing search</a></p>
-</section><section id="section-3"><h2>From individual trades to portfolios</h2>
+</section><section id="section-3">
+<h2>From individual trades to portfolios</h2>
 <p>The German candidates were combined into three frozen portfolios. A shared pending-order or position slot mattered: an earlier order could block a later opportunity, so simply adding standalone backtest returns would have been misleading.</p>
 <p>Each portfolio was evaluated under those same order-ownership rules before being carried into the later historical comparison.</p>
 <p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#ix2">Portfolio simulation</a></p>
-</section><section id="section-4"><h2>Discovery versus later performance</h2>
+</section><section id="section-4">
+<h2>Discovery versus later performance</h2>
 <p>The discovery portfolios accumulated positive gross price R, but their later-period trajectories weakened considerably. Each sample restarts at zero, so these are not continuous account equity curves.</p>
+<figure class="figure-block">
+<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Discovery versus later performance">
 <a class="chart" href="plots/orbindex-curves.svg"><img src="plots/orbindex-curves.svg" width="979" height="468" alt="Cumulative gross price R lines for frozen German-index portfolios in discovery and the later historical test" loading="lazy"></a>
-<p class="citation">Quarter-end cumulative gross price R snapshots are connected by straight segments. They do not show intraperiod drawdowns, and the periods differ in length. This is not an annualized or broker-net comparison. · <a href="plots/orbindex-curves.svg">Open figure</a></p>
+</section>
+<figcaption>Quarter-end cumulative gross price R snapshots are connected by straight segments. They do not show intraperiod drawdowns, and the periods differ in length. This is not an annualized or broker-net comparison. <a href="plots/orbindex-curves.svg">Open full-size figure</a></figcaption></figure>
 <p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#ix3">Later-period results</a></p>
-</section><section id="section-5"><h2>What happened later</h2>
+</section><section id="section-5">
+<h2>What happened later</h2>
 <p>Across the 2024–July 2026 historical scenario, all three portfolios lost money in fixed-volume euros with Bid/Ask spread already included. The comparison below is gross of additional commission and financing; it is not verified historical broker-net profit.</p>
-<section class="table-scroll" tabindex="0" aria-label="Historical results comparison"><table>
+<section class="table-scroll" tabindex="0" aria-label="What happened later"><table>
 <thead><tr><th scope="col">Frozen portfolio</th><th scope="col">Later gross EUR</th></tr></thead><tbody>
 <tr><td>A</td><td>−€18.73</td></tr>
 <tr><td>B</td><td>−€15.34</td></tr>
 <tr><td>C</td><td>−€159.73</td></tr>
 </tbody></table></section>
+<figure class="figure-block">
+<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: What happened later">
 <a class="chart" href="plots/orbindex-economics.svg"><img src="plots/orbindex-economics.svg" width="965" height="461" alt="Discovery and later-period fixed-volume EUR results for three frozen German-index portfolios" loading="lazy"></a>
-<p class="citation">All three later monetary outcomes were negative before additional commission or financing. · <a href="plots/orbindex-economics.svg">Open figure</a></p>
+</section>
+<figcaption>All three later monetary outcomes were negative before additional commission or financing. <a href="plots/orbindex-economics.svg">Open full-size figure</a></figcaption></figure>
 <p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#ix3">Later-period results</a></p>
-</section><section id="section-6"><h2>What the result means</h2>
+</section><section id="section-6">
+<h2>What the result means</h2>
 <p>The subsequent review found that spread costs contributed to weaker results, but unfavourable midquote movement mattered too. Breakouts could briefly move in the expected direction and still fail to finish as winners.</p>
 <p>The frozen portfolios were closed, not retuned using already-seen history. The finding is about these specific portfolios, not proof that opening-range strategies cannot work elsewhere.</p>
 <p>The later test is informative but not a pristine independent holdout, because some of its history may have been inspected in earlier research.</p>

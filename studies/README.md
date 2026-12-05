@@ -12,6 +12,8 @@ Another ORB study starts with the exact cash-open range, candle confirmation, en
 
 [Short research article](https://vda93.github.io/systematic-research-lab/orb-setup-filters.html) · [Research case study](orb-setup-filters.md) · [Technical appendix](orb-setup-filters-appendix.md) · [Public aggregate table](../data/orb-setup-filters-public.json) · [Discovery evidence](../docs/evidence.md#orbf1) / [Later evidence](../docs/evidence.md#orbf2)
 
+A separate US500 timing-search extension follows 1,152 discovery settings through 93 frozen later evaluations and a post-hoc failure investigation. The primary failed; the cause remains unresolved and the prospective programme was withdrawn before release. [Extension](orb-setup-filters.md#us500-timing-search-extension) · [Data](../data/us500-timing-public.json).
+
 ## News-Release Trading
 
 A news-trigger strategy looked encouraging on historical quotes, but the available live spreads, fills and slippage across brokers made it impractical to trade. This is a practical execution decision, not a measured broker-cost comparison.
