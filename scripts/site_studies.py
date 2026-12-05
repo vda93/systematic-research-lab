@@ -597,18 +597,6 @@ STUDIES = json.loads(r"""{
         "value": "+2.22R",
         "source": "ORBF2"
       },
-      "scorecard_j": {
-        "value": "+63.74R",
-        "source": "ORBF1"
-      },
-      "scorecard_k": {
-        "value": "+3.54R",
-        "source": "ORBF2"
-      },
-      "scorecard_l": {
-        "value": "+1.78R",
-        "source": "ORBF2"
-      },
       "scorecard_m": {
         "value": "1.348",
         "source": "ORBF1"
@@ -619,18 +607,6 @@ STUDIES = json.loads(r"""{
       },
       "scorecard_o": {
         "value": "1.095",
-        "source": "ORBF2"
-      },
-      "scorecard_p": {
-        "value": "+0.187 / +0.169R",
-        "source": "ORBF1"
-      },
-      "scorecard_q": {
-        "value": "+0.063 / +0.048R",
-        "source": "ORBF2"
-      },
-      "scorecard_r": {
-        "value": "+0.056 / +0.044R",
         "source": "ORBF2"
       },
       "scorecard_s": {
@@ -644,54 +620,6 @@ STUDIES = json.loads(r"""{
       "scorecard_u": {
         "value": "7.07R",
         "source": "ORBF2"
-      },
-      "scorecard_v": {
-        "value": "24.46R",
-        "source": "ORBF1"
-      },
-      "scorecard_w": {
-        "value": "9.76R",
-        "source": "ORBF2"
-      },
-      "scorecard_x": {
-        "value": "7.65R",
-        "source": "ORBF2"
-      },
-      "scorecard_y": {
-        "value": "1.135",
-        "source": "ORBF1"
-      },
-      "scorecard_z": {
-        "value": "0.283",
-        "source": "ORBF2"
-      },
-      "scorecard_aa": {
-        "value": "2.952",
-        "source": "ORBF1"
-      },
-      "scorecard_ab": {
-        "value": "0.514",
-        "source": "ORBF2"
-      },
-      "scorecard_ac": {
-        "value": "0.314",
-        "source": "ORBF2"
-      },
-      "scorecard_ad": {
-        "value": "1.50:1",
-        "source": "ORBF1"
-      },
-      "scorecard_ae": {
-        "value": "1.50:1",
-        "source": "ORBF2"
-      },
-      "scorecard_af": {
-        "value": "1.50:1",
-        "source": "ORBF2"
-      },
-      "scorecard_ag": {
-        "value": "1.507:1",
-        "source": "ORBF1"
       },
       "scorecard_ah": {
         "value": "418",
@@ -717,88 +645,40 @@ STUDIES = json.loads(r"""{
         "value": "+12.49R",
         "source": "US5O"
       },
-      "scorecard_an": {
-        "value": "After 0.05R per trade",
+      "headline_cash_payoff_d": {
+        "value": "+0.187",
+        "source": "ORBF1"
+      },
+      "headline_cash_payoff_a": {
+        "value": "+0.063",
+        "source": "ORBF2"
+      },
+      "headline_cash_payoff_b": {
+        "value": "+0.056",
+        "source": "ORBF2"
+      },
+      "headline_timing_pf_d": {
+        "value": "1.301",
         "source": "US5D"
       },
-      "scorecard_ao": {
-        "value": "+49.67R",
-        "source": "US5D"
-      },
-      "scorecard_ap": {
-        "value": "-3.51R",
+      "headline_timing_pf_o": {
+        "value": "1.064",
         "source": "US5O"
       },
-      "scorecard_aq": {
-        "value": "1.301 / 1.202",
+      "headline_timing_payoff_d": {
+        "value": "+0.169",
         "source": "US5D"
       },
-      "scorecard_ar": {
-        "value": "1.064 / 0.983",
+      "headline_timing_payoff_o": {
+        "value": "+0.039",
         "source": "US5O"
       },
-      "scorecard_as": {
-        "value": "+0.169 / +0.119R",
+      "headline_timing_dd_d": {
+        "value": "15.56",
         "source": "US5D"
       },
-      "scorecard_at": {
-        "value": "+0.039 / -0.011R",
-        "source": "US5O"
-      },
-      "scorecard_au": {
-        "value": "15.56 / 18.68R",
-        "source": "US5D"
-      },
-      "scorecard_av": {
-        "value": "12.22 / 16.11R",
-        "source": "US5O"
-      },
-      "scorecard_aw": {
-        "value": "1.317 / 0.930",
-        "source": "US5D"
-      },
-      "scorecard_ax": {
-        "value": "0.321 / -0.090",
-        "source": "US5O"
-      },
-      "scorecard_ay": {
-        "value": "4.537 / 2.659",
-        "source": "US5D"
-      },
-      "scorecard_az": {
-        "value": "1.022 / -0.218",
-        "source": "US5O"
-      },
-      "scorecard_ba": {
-        "value": "1.616R",
-        "source": "US5D"
-      },
-      "scorecard_bb": {
-        "value": "1.626R",
-        "source": "US5O"
-      },
-      "scorecard_bc": {
-        "value": "1.025R",
-        "source": "US5D"
-      },
-      "scorecard_bd": {
-        "value": "1.019R",
-        "source": "US5O"
-      },
-      "scorecard_be": {
-        "value": "1.576:1",
-        "source": "US5D"
-      },
-      "scorecard_bf": {
-        "value": "1.596:1",
-        "source": "US5O"
-      },
-      "scorecard_bg": {
-        "value": "1.612:1",
-        "source": "US5D"
-      },
-      "scorecard_bh": {
-        "value": "1.619:1",
+      "headline_timing_dd_o": {
+        "value": "12.22",
         "source": "US5O"
       }
     },
@@ -1010,7 +890,7 @@ STUDIES = json.loads(r"""{
           "The long-and-short ATR setup earned about {scenario_total}R across {closes} later closes under the published commission assumption, or {scenario_mean}R per close.",
           "Adding a hypothetical {extra_cost}R on each fill side changes the total to {stressed_total}R. Financing and actual execution costs are still unknown.",
           "Cohort B's daily mean was {daily_mean}R, with a {interval_level} block-bootstrap interval from {daily_lower} to {daily_upper}. Missing data in A prevented a complete primary test.",
-          "The table compares the same primary setup in each separately run period. It reports closed-trade and quote-marked drawdown in R. Actual account balance, equity drawdown and historical broker-net profit are unknown. The Sharpe proxy uses commission-scenario R per eligible session; incomplete cohort A has no full daily estimate."
+          "The same setup is compared across the three separate runs. These metrics use observed natural closes and raw price R, which includes quoted spread but excludes other charges. The cost scenarios are discussed above; the complete metrics are in the research record."
         ],
         "figure": "orb-setup-filters-cost-sensitivity.svg",
         "alt": "The positive observed closed-trade scenario total disappears as hypothetical extra cost per fill side increases",
@@ -1029,7 +909,7 @@ STUDIES = json.loads(r"""{
           ],
           "rows": [
             [
-              "Natural closes",
+              "Trade count",
               "{scorecard_a}",
               "{scorecard_b}",
               "{scorecard_c}"
@@ -1047,58 +927,22 @@ STUDIES = json.loads(r"""{
               "{scorecard_i}"
             ],
             [
-              "Commission-scenario total",
-              "{scorecard_j}",
-              "{scorecard_k}",
-              "{scorecard_l}"
-            ],
-            [
-              "Profit factor, raw",
+              "Profit factor",
               "{scorecard_m}",
               "{scorecard_n}",
               "{scorecard_o}"
             ],
             [
-              "Expected payoff, raw / commission scenario",
-              "{scorecard_p}",
-              "{scorecard_q}",
-              "{scorecard_r}"
+              "Expected payoff (R/trade)",
+              "{headline_cash_payoff_d}",
+              "{headline_cash_payoff_a}",
+              "{headline_cash_payoff_b}"
             ],
             [
-              "Closed-trade drawdown, raw",
+              "Max closed-trade drawdown",
               "{scorecard_s}",
               "{scorecard_t}",
               "{scorecard_u}"
-            ],
-            [
-              "Quote-marked drawdown, raw",
-              "{scorecard_v}",
-              "{scorecard_w}",
-              "{scorecard_x}"
-            ],
-            [
-              "Daily R Sharpe proxy, commission scenario",
-              "{scorecard_y}",
-              "Not available",
-              "{scorecard_z}"
-            ],
-            [
-              "Recovery, raw",
-              "{scorecard_aa}",
-              "{scorecard_ab}",
-              "{scorecard_ac}"
-            ],
-            [
-              "Planned reward/risk",
-              "{scorecard_ad}",
-              "{scorecard_ae}",
-              "{scorecard_af}"
-            ],
-            [
-              "Realised average win/loss",
-              "{scorecard_ag}",
-              "Not available",
-              "Not available"
             ]
           ],
           "compact": false
@@ -1192,7 +1036,7 @@ STUDIES = json.loads(r"""{
         "paragraphs": [
           "The primary went from {plain_ax} after the cost debit to {plain_ay} in later history. Both baskets also lost after the debit ({plain_az} and {plain_ba}). Their totals combine weighted standalone results, with no shared-account replay.",
           "The primary's later mean was {plain_bb} per nominal origin date. The reported {plain_bc} interval was {plain_bd}. It includes both positive and negative means, so the strategy did not qualify; its true expectancy remains uncertain.",
-          "The table reports price-risk performance rather than account returns. The debit is hypothetical. The daily R Sharpe proxy uses nominal origin dates; recovery divides total R by closed-trade drawdown. The payoff ratio compares realised winners and losers. Historical broker net and account balance and equity drawdowns remain unknown."
+          "The table uses raw price R, before the extra debit. The cost-adjusted totals above show why the candidate did not qualify. Full payoff, recovery and other diagnostics are in the research record; broker-net returns and account equity drawdown remain unknown."
         ],
         "table": {
           "label": "Full-day timing primary performance by period",
@@ -1203,7 +1047,7 @@ STUDIES = json.loads(r"""{
           ],
           "rows": [
             [
-              "Natural closes",
+              "Trade count",
               "{scorecard_ah}",
               "{scorecard_ai}"
             ],
@@ -1218,59 +1062,19 @@ STUDIES = json.loads(r"""{
               "{scorecard_am}"
             ],
             [
-              "{scorecard_an}",
-              "{scorecard_ao}",
-              "{scorecard_ap}"
+              "Profit factor",
+              "{headline_timing_pf_d}",
+              "{headline_timing_pf_o}"
             ],
             [
-              "Profit factor, raw / after debit",
-              "{scorecard_aq}",
-              "{scorecard_ar}"
+              "Expected payoff (R/trade)",
+              "{headline_timing_payoff_d}",
+              "{headline_timing_payoff_o}"
             ],
             [
-              "Expected payoff, raw / after debit",
-              "{scorecard_as}",
-              "{scorecard_at}"
-            ],
-            [
-              "Closed-trade drawdown, raw / after debit",
-              "{scorecard_au}",
-              "{scorecard_av}"
-            ],
-            [
-              "Daily R Sharpe proxy, raw / after debit",
-              "{scorecard_aw}",
-              "{scorecard_ax}"
-            ],
-            [
-              "Recovery, raw / after debit",
-              "{scorecard_ay}",
-              "{scorecard_az}"
-            ],
-            [
-              "Average winning trade, raw",
-              "{scorecard_ba}",
-              "{scorecard_bb}"
-            ],
-            [
-              "Average losing trade magnitude, raw",
-              "{scorecard_bc}",
-              "{scorecard_bd}"
-            ],
-            [
-              "Realised average win/loss",
-              "{scorecard_be}",
-              "{scorecard_bf}"
-            ],
-            [
-              "Mean entry reward/risk geometry",
-              "{scorecard_bg}",
-              "{scorecard_bh}"
-            ],
-            [
-              "Quote-marked drawdown",
-              "Not available",
-              "Not available"
+              "Max closed-trade drawdown (R)",
+              "{headline_timing_dd_d}",
+              "{headline_timing_dd_o}"
             ]
           ],
           "compact": false

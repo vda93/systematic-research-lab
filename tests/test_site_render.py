@@ -58,7 +58,7 @@ class SiteRenderingTests(unittest.TestCase):
         filters = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
         # The ORB setup article includes full rules and matched results at the
         # author's request. Other studies retain their concise reading editions.
-        for html, word_limit in ((orb, 1000), (news, 1000), (filters, 3100)):
+        for html, word_limit in ((orb, 1000), (news, 1000), (filters, 2800)):
             self.assertNotIn("OOS_EXPLORATORY", html)
             self.assertNotIn("POSSIBLE_PRIOR_EXPOSURE", html)
             self.assertIn("Data and verification", html)
@@ -198,6 +198,11 @@ class SiteRenderingTests(unittest.TestCase):
         page = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
         self.assertIn('aria-label="Cash-open primary performance by period"', page)
         self.assertIn('aria-label="Full-day timing primary performance by period"', page)
+        for index in (5, 10):
+            scorecard = STUDIES["orb-setup-filters"]["sections"][index]["table"]
+            self.assertEqual(len(scorecard["rows"]), 6)
+            self.assertFalse(any("Sharpe" in row[0] or "Recovery" in row[0]
+                                 for row in scorecard["rows"]))
         for group in ("cash_open", "timing"):
             for row in data[group]["periods"]:
                 self.assertAlmostEqual(row["mean"], row["total"] / row["n"])
