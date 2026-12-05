@@ -36,6 +36,8 @@ PRE_REVIEW_SITE_BLOBS = {
     'docs/site.css': 'f2bc55d8df49faa2ad603e404bdb78b40b1c8370',
     'docs/plots/us500-timing-calibration.svg': '8a8152845dafa3b86e98d5179f13381172094c93',
 }
+LAST_PRE_QUESTION_CARDS_HEAD = '4c74e0e6dd55db4e3488e11718bc9ac2b0f885f8'
+PRE_QUESTION_CARDS_STYLESHEET_BLOB = '91a20c6f6c8c0b0a40a82c6f07d49ea0f32ce6cd'
 TEXT_TYPES = {'.py', '.json', '.md', '.toml', '.svg', '.yml', '.yaml', '.txt'}
 SOCIAL_PNG_FILE = 'docs/social-preview.png'
 SOCIAL_PNG_BLOB = '22e0a624e4fa0f72f70c9a6c73c97f38e08fb643'
@@ -88,7 +90,11 @@ def is_archived_site_blob(name: str, oid: str, revision: str, *,
                           prior_style_revisions: set[str] | None = None,
                           pre_expansion_style_revisions: set[str] | None = None,
                           pre_review_site_revisions: set[str] | None = None,
-                          pre_responsive_style_revisions: set[str] | None = None) -> bool:
+                          pre_responsive_style_revisions: set[str] | None = None,
+                          pre_question_cards_revisions: set[str] | None = None) -> bool:
+    if (name == 'docs/site.css' and oid == PRE_QUESTION_CARDS_STYLESHEET_BLOB
+            and pre_question_cards_revisions is not None and revision in pre_question_cards_revisions):
+        return True
     if (name == 'docs/site.css' and oid == PRE_RESPONSIVE_STYLESHEET_BLOB
             and pre_responsive_style_revisions is not None and revision in pre_responsive_style_revisions):
         return True
@@ -291,6 +297,8 @@ def audit_git(root: Path) -> dict:
             git('rev-list', LAST_PRE_REVIEW_SITE_HEAD).decode().splitlines())
         pre_responsive_style_revisions = set(
             git('rev-list', LAST_PRE_RESPONSIVE_STYLE_HEAD).decode().splitlines())
+        pre_question_cards_revisions = set(
+            git('rev-list', LAST_PRE_QUESTION_CARDS_HEAD).decode().splitlines())
         original_retired_names = archived_names - {'docs/ownership.md'}
         if set(git('ls-files').decode().splitlines()) != approved_names:
             findings.append('tracked files differ from the exact public inventory')
@@ -315,7 +323,8 @@ def audit_git(root: Path) -> dict:
                                                prior_style_revisions=style_revisions,
                                                pre_expansion_style_revisions=pre_expansion_style_revisions,
                                                pre_review_site_revisions=pre_review_site_revisions,
-                                               pre_responsive_style_revisions=pre_responsive_style_revisions)
+                                               pre_responsive_style_revisions=pre_responsive_style_revisions,
+                                               pre_question_cards_revisions=pre_question_cards_revisions)
                 # Path-specific rules must still run when a blob appears at a new path.
                 key = (name, oid, legacy)
                 if key not in checked_blobs:

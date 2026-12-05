@@ -180,3 +180,28 @@ code { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Question-led research index. Verdicts use text as well as color. */
+.cards { display: block; }
+.card {
+  display: grid; grid-template-columns: minmax(12rem, 26%) minmax(0, 1fr);
+  align-items: center; gap: clamp(1.2rem, 3vw, 2.1rem);
+  padding: 1.65rem 0; border: 0; border-top: 1px solid var(--hair);
+  border-radius: 0; box-shadow: none; background: transparent;
+}
+.card:last-child { border-bottom: 1px solid var(--hair); }
+.card:hover { border-color: var(--hair); box-shadow: none; }
+.card .plot { height: auto; aspect-ratio: 16 / 10; padding: .5rem; border: 1px solid var(--hair); border-radius: .55rem; background: white; }
+.card-body { padding: 0; min-width: 0; align-items: flex-start; }
+.card h3 { font-family: inherit; font-weight: 750; font-size: clamp(1.25rem, 2.4vw, 1.65rem); letter-spacing: -.025em; margin: .45rem 0 .55rem; }
+.card-body p { margin-bottom: .5rem; }
+.card-body p.verdict { display: inline-block; padding: .2rem .7rem; border-radius: 999px; font-size: .85rem; font-weight: 700; margin: 0; }
+.verdict-positive { background: #e8f4ec; color: #166534; }
+.verdict-negative { background: #fbecec; color: #a51e24; }
+.verdict-mixed { background: #fff3d5; color: #805200; }
+.card-body p.card-meta { color: var(--secondary); font-size: .85rem; margin-top: .35rem; }
+.card .read { margin-top: .1rem; }
+@media (max-width: 40rem) {
+  .card { grid-template-columns: minmax(0, 1fr); gap: .9rem; padding: 1.35rem 0; }
+  .card .plot { width: min(100%, 22rem); }
+}

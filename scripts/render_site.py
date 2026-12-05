@@ -274,17 +274,42 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
     return shell(study["name"], html, page=slug)
 
 
+CARD_EDITORIAL = {
+    "orb-setup-filters": {
+        "tone": "negative",
+        "verdict": "Did not hold up",
+        "question": "Can opening-range breakout filters survive later testing?"
+    },
+    "orbindex": {
+        "tone": "negative",
+        "verdict": "Later losses",
+        "question": "Can optimized breakout timings generalize across index markets?"
+    },
+    "macroimpulse": {
+        "tone": "negative",
+        "verdict": "Execution blocked viability",
+        "question": "Can news-release momentum survive real execution costs?"
+    }
+}
+
 def landing(root: Path, studies: dict[str, dict[str, str]]) -> bytes:
     cards = []
     for slug, study in STUDIES.items():
         values = studies[slug]
         cover = figure(root, study["cover"], study["cover_alt"], linked=False)
+        editorial = CARD_EDITORIAL[slug]
+        tone = editorial["tone"]
+        if tone not in {"positive", "negative", "mixed"}:
+            raise ValueError("Invalid research verdict tone")
         cards.append(
             f'<article class="card"><div class="plot">{cover}</div>'
-            f'<div class="card-body"><h3><a href="{slug}.html">'
-            f'{public_text(study["name"], values)}</a></h3>'
+            f'<div class="card-body"><p class="verdict verdict-{tone}">'
+            f'{public_text(editorial["verdict"], values)}</p>'
+            f'<h3><a href="{slug}.html">'
+            f'{public_text(editorial["question"], values)}</a></h3>'
             f'<p>{public_text(study["subtitle"], values)}</p>'
             f'<p>{public_text(study["decision"], values)}</p>'
+            f'<p class="card-meta">{public_text(study["name"], values)}</p>'
             f'<a class="read" href="{slug}.html">Read the study '
             f'<span aria-hidden="true">→</span></a></div></article>'
         )
