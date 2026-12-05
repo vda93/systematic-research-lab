@@ -45,7 +45,7 @@ PLOT_HASHES = {
 }
 # Review the complete local CSS before authorizing its bytes. This also covers
 # resource-bearing CSS syntax without maintaining a partial CSS parser.
-CSS_SHA256 = 'ad3258ebfe314e20c47a89414602bfc1b21cb080783190c64ca4e86735c00360'
+CSS_SHA256 = 'bf10a37f49d34aea8037e6cd013ca792640ebaab392215f5ceb96ab3fc6ca131'
 
 TAGS = set('html head body title meta link header div span nav main section article h1 h2 h3 '
            'p strong em code aside figure img figcaption footer ul li a table thead tbody tr th td'.split())

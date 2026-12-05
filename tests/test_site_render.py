@@ -178,6 +178,7 @@ class SiteRenderingTests(unittest.TestCase):
         values = render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
         summary = " ".join(render_site.public_text(p, values) for p in study["quick_read"])
         self.assertLessEqual(len(summary.split()), 140)
+        self.assertIn("R measures returns in units of a trade", summary)
         page = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
         self.assertEqual(page.count("In 60 seconds"), 1)
         self.assertLess(page.index("In 60 seconds"), page.index('class="reading-paths"'))

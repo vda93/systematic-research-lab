@@ -10,7 +10,7 @@ The ORB setup and filter study also links to a [technical appendix](../studies/o
 
 The expanded article has a separate, explicit length budget in the rendering tests. Other studies keep their concise budgets. Its mobile contents remain visible, compact rule and sample tables fit the viewport, and wider numerical tables scroll within their own labeled regions. Preserve the existing source checks and exact asset hashes when revising layout or copy.
 
-The reading edition groups its distinct studies in the contents and offers direct routes from the opening summary. Figures retain readable dimensions inside named, keyboard-focusable scrolling regions, with captions and links to the original SVGs. Keep decision summaries and limitations equally visible. Layout changes must preserve the article's research conclusions and distinguish a failed promotion criterion from evidence of negative expectancy.
+The reading edition groups its distinct studies in the contents and offers direct routes from the opening summary. Figures fit the desktop reading column and retain readable dimensions on narrow screens inside named, keyboard-focusable scrolling regions, with captions and links to the original SVGs. Keep decision summaries and limitations equally visible. Layout changes must preserve the article's research conclusions and distinguish a failed promotion criterion from evidence of negative expectancy.
 
 The original ORBINDEX figures, tables and technical classifications remain in its complete record. The public page should explain potential prior exposure of the later period in ordinary language, not print internal status flags.
 
