@@ -185,6 +185,13 @@ class SiteRenderingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
 
+    def test_orb_attribution_remains_in_repository_provenance(self):
+        page = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
+        provenance = (ROOT / "docs/provenance.md").read_text(encoding="utf-8")
+        self.assertNotIn("AI-assisted", page)
+        self.assertIn("Implementation, analysis and test automation were AI-assisted.", provenance)
+        self.assertIn("docs/provenance.md", page)
+
     def test_dense_figures_have_keyboard_accessible_scroll_regions(self):
         for slug in STUDIES:
             with self.subTest(study=slug):

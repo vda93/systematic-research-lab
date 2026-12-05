@@ -27,3 +27,5 @@ Public code and original writing are under [MIT](../LICENSE). External strategy 
 ## US500 timing extension
 
 The [separate timing-search study](../studies/orb-setup-filters.md#us500-timing-search-extension) is presented within the existing US-index ORB article without pooling its outcomes with the cash-open filter experiment or ORBINDEX. The complete timing grid and frozen later join were extracted at disclosed precision from retained reports; the [evidence register](evidence.md#us5d) identifies source hashes. Public aggregates and figure code do not release vendor quotes, account records, proprietary strategy implementations or private paths. Prospective synthetic calibration remains distinct from historical results and failed joint qualification. The owner closed the branch before prospective release.
+
+For the ORB setup and timing studies, the author chose the research questions and made the final decisions. Implementation, analysis and test automation were AI-assisted.

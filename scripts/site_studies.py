@@ -983,7 +983,7 @@ STUDIES = json.loads(r"""{
     ],
     "verification": [
       "Both datasets reproduce the charts and the displayed return calculations. The private quotes and daily return series are needed to rerun the original backtests and statistical tests.",
-      "I chose the research questions and made the final decisions. Implementation, analysis and test automation were AI-assisted. ORBINDEX is a separate study."
+      "ORBINDEX is a separate study."
     ],
     "expanded": true,
     "reading_paths": [
