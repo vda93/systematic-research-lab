@@ -58,7 +58,7 @@ class SiteRenderingTests(unittest.TestCase):
         filters = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
         # The ORB setup article includes full rules and matched results at the
         # author's request. Other studies retain their concise reading editions.
-        for html, word_limit in ((orb, 1000), (news, 1000), (filters, 3900)):
+        for html, word_limit in ((orb, 1000), (news, 1000), (filters, 2600)):
             self.assertNotIn("OOS_EXPLORATORY", html)
             self.assertNotIn("POSSIBLE_PRIOR_EXPOSURE", html)
             self.assertIn("Data and verification", html)
