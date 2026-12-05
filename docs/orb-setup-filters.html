@@ -123,13 +123,24 @@
 <p>The long-and-short ATR setup earned about +5.32R across 114 later closes under the published commission assumption, or +0.047R per close.</p>
 <p>Adding a hypothetical 0.025R on each fill side changes the total to -0.38R. Financing and actual execution costs are still unknown.</p>
 <p>Cohort B&#x27;s daily mean was +0.0120R, with a 95% block-bootstrap interval from -0.0573 to +0.0870. Missing data in A prevented a complete primary test.</p>
+<p>The same setup is compared across the three separate runs. These metrics use observed natural closes and raw price R, which includes quoted spread but excludes other charges. The cost scenarios are discussed above; the complete metrics are in the research record.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="Cash-open primary performance by period"><table>
+<thead><tr><th scope="col">Primary metric</th><th scope="col">Discovery</th><th scope="col">Later A</th><th scope="col">Later B</th></tr></thead><tbody>
+<tr><td>Trade count</td><td>377</td><td>74</td><td>40</td></tr>
+<tr><td>Win rate</td><td>47.21%</td><td>43.24%</td><td>42.50%</td></tr>
+<tr><td>Raw total R</td><td>+70.55R</td><td>+4.69R</td><td>+2.22R</td></tr>
+<tr><td>Profit factor</td><td>1.348</td><td>1.101</td><td>1.095</td></tr>
+<tr><td>Expected payoff (R/trade)</td><td>+0.187</td><td>+0.063</td><td>+0.056</td></tr>
+<tr><td>Max closed-trade drawdown</td><td>23.90R</td><td>9.13R</td><td>7.07R</td></tr>
+</tbody></table></section>
 <figure class="figure-block">
 <p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
 <section class="figure-scroll" tabindex="0" aria-label="Figure: How much profit survived costs?">
 <a class="chart" href="plots/orb-setup-filters-cost-sensitivity.svg"><img src="plots/orb-setup-filters-cost-sensitivity.svg" width="1120" height="700" alt="The positive observed closed-trade scenario total disappears as hypothetical extra cost per fill side increases" loading="lazy"></a>
 </section>
 <figcaption>Break-even extra cost was about 0.0233R per fill side. The calculation holds the observed trades fixed. <a href="plots/orb-setup-filters-cost-sensitivity.svg">Open full-size figure</a></figcaption></figure>
-<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#orbf2">Later historical evaluation</a></p>
+<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#orbf1">Discovery and filter comparisons</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#orbf2">Later historical evaluation</a></p>
 </section><section id="section-7">
 <h2>Why I stopped the first study</h2>
 <p>I kept the rules fixed and did not promote any setup. The remaining positive result had too little margin for costs.</p>
@@ -177,12 +188,16 @@
 <h2>The primary did not hold up</h2>
 <p>The primary went from +49.67R after the cost debit to -3.51R in later history. Both baskets also lost after the debit (-25.82R and -45.00R). Their totals combine weighted standalone results, with no shared-account replay.</p>
 <p>The primary&#x27;s later mean was -0.00350R per nominal origin date. The reported 95% interval was [-0.04048, +0.03384]. It includes both positive and negative means, so the strategy did not qualify; its true expectancy remains uncertain.</p>
-<section class="table-scroll" tabindex="0" aria-label="Primary timing strategy results"><table class="compact-table">
+<p>The table uses raw price R, before the extra debit. The cost-adjusted totals above show why the candidate did not qualify. Full payoff, recovery and other diagnostics are in the research record; broker-net returns and account equity drawdown remain unknown.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="Full-day timing primary performance by period"><table>
 <thead><tr><th scope="col">Primary metric</th><th scope="col">Discovery</th><th scope="col">Historical OOS</th></tr></thead><tbody>
-<tr><td>Natural closes</td><td>418</td><td>320</td></tr>
-<tr><td>Raw total R</td><td>+70.57R</td><td>+12.49R</td></tr>
-<tr><td>After 0.05R per trade</td><td>+49.67R</td><td>-3.51R</td></tr>
+<tr><td>Trade count</td><td>418</td><td>320</td></tr>
 <tr><td>Win rate</td><td>45.22%</td><td>40.00%</td></tr>
+<tr><td>Raw total R</td><td>+70.57R</td><td>+12.49R</td></tr>
+<tr><td>Profit factor</td><td>1.301</td><td>1.064</td></tr>
+<tr><td>Expected payoff (R/trade)</td><td>+0.169</td><td>+0.039</td></tr>
+<tr><td>Max closed-trade drawdown (R)</td><td>15.56</td><td>12.22</td></tr>
 </tbody></table></section>
 <figure class="figure-block">
 <p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
@@ -190,7 +205,7 @@
 <a class="chart" href="plots/us500-timing-annual.svg"><img src="plots/us500-timing-annual.svg" width="1120" height="720" alt="Annual raw and extra-debit price-risk totals for the unchanged primary candidate" loading="lazy"></a>
 </section>
 <figcaption>Annual totals by signal-origin year. Boundary years are partial. The cost debit is hypothetical. <a href="plots/us500-timing-annual.svg">Open full-size figure</a></figcaption></figure>
-<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#us5o">Frozen later evaluation</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#us5m">Failure-mechanism diagnosis</a></p>
+<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#us5d">US500 timing discovery</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#us5o">Frozen later evaluation</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#us5m">Failure-mechanism diagnosis</a></p>
 </section><section id="section-12">
 <h2>Why did returns fall?</h2>
 <p>I checked the original trades. The win rate dropped from 45.22% to 40.00%. Signals and fills per calendar date had actually increased, and average winning and losing trade sizes changed very little.</p>

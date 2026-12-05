@@ -58,7 +58,7 @@ class SiteRenderingTests(unittest.TestCase):
         filters = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
         # The ORB setup article includes full rules and matched results at the
         # author's request. Other studies retain their concise reading editions.
-        for html, word_limit in ((orb, 1000), (news, 1000), (filters, 2600)):
+        for html, word_limit in ((orb, 1000), (news, 1000), (filters, 2800)):
             self.assertNotIn("OOS_EXPLORATORY", html)
             self.assertNotIn("POSSIBLE_PRIOR_EXPOSURE", html)
             self.assertIn("Data and verification", html)
@@ -192,6 +192,40 @@ class SiteRenderingTests(unittest.TestCase):
         self.assertNotIn("AI-assisted", page)
         self.assertIn("Implementation, analysis and test automation were AI-assisted.", provenance)
         self.assertIn("docs/provenance.md", page)
+
+    def test_primary_scorecards_preserve_missingness_and_reconcile(self):
+        data = json.loads((ROOT / "data/orb-primary-scorecards.json").read_text(encoding="utf-8"))
+        page = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
+        self.assertIn('aria-label="Cash-open primary performance by period"', page)
+        self.assertIn('aria-label="Full-day timing primary performance by period"', page)
+        for index in (5, 10):
+            scorecard = STUDIES["orb-setup-filters"]["sections"][index]["table"]
+            self.assertEqual(len(scorecard["rows"]), 6)
+            self.assertFalse(any("Sharpe" in row[0] or "Recovery" in row[0]
+                                 for row in scorecard["rows"]))
+        for group in ("cash_open", "timing"):
+            for row in data[group]["periods"]:
+                self.assertAlmostEqual(row["mean"], row["total"] / row["n"])
+                self.assertAlmostEqual(row["cost_mean"], row["cost_total"] / row["n"])
+                self.assertAlmostEqual(row["win_rate_pct"], 100 * row["wins"] / row["n"])
+                self.assertAlmostEqual(row["recovery"], row["total"] / row["dd"])
+                self.assertIsNone(row["broker_net_profit"])
+                self.assertIsNone(row["account_equity_drawdown"])
+                self.assertIsNone(row["account_balance_drawdown"])
+                if row["cost_daily_sd"] is not None:
+                    self.assertAlmostEqual(row["cost_daily_r_sharpe"],
+                        data[group]["periods_per_year"] ** 0.5 *
+                        row["cost_daily_mean"] / row["cost_daily_sd"])
+                else:
+                    self.assertIsNone(row["cost_daily_r_sharpe"])
+        for row in data["timing"]["periods"]:
+            self.assertAlmostEqual(row["cost_total"], row["total"] - 0.05 * row["n"])
+            self.assertAlmostEqual(row["pf"],
+                row["wins"] * row["avg_win"] / (row["losses"] * row["avg_loss"]))
+            self.assertAlmostEqual(row["cost_recovery"], row["cost_total"] / row["cost_dd"])
+            self.assertIsNone(row["quote_dd"])
+        self.assertIsNone(data["cash_open"]["periods"][1]["cost_daily_r_sharpe"])
+        self.assertIsNone(data["cash_open"]["periods"][2]["payoff_ratio"])
 
     def test_dense_figures_have_keyboard_accessible_scroll_regions(self):
         for slug in STUDIES:

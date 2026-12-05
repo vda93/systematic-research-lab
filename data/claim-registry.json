@@ -1457,6 +1457,45 @@
         ]
       },
       {
+        "sha256": "9e77115edf330805a26b01987be122e2172fca3dcc3c3b2080f73dbe55e6323e",
+        "kind": "historical_report",
+        "source_ids": [
+          "ORBF1",
+          "ORBF2"
+        ]
+      },
+      {
+        "sha256": "7f277efaf7e44cb88568d3bd77cc6fe05383ca9671d6b792abbc670c1e130d1b",
+        "kind": "historical_report",
+        "source_ids": [
+          "ORBF1",
+          "ORBF2",
+          "US5D",
+          "US5O",
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "c7c195de2b4acbaea435a3ef1be664c4bb0a5079f2e953845f242d2e2fd78da2",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O",
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "fe5948f2971198194aa363f186b2f4092ab469a2a29fc1d8b990193b28a99a50",
+        "kind": "historical_report",
+        "source_ids": [
+          "ORBF1",
+          "ORBF2",
+          "US5D",
+          "US5O",
+          "US5M"
+        ]
+      },
+      {
         "sha256": "d4aed854ee33a6726294197e1822b1f35e2f331ea46dea525b900754caf45172",
         "kind": "documentation",
         "source_ids": [
@@ -1883,6 +1922,34 @@
           "US5O",
           "US5M",
           "US5S"
+        ]
+      },
+      {
+        "sha256": "c2b68e9d8d0ea93a863404c5b10cef2c49b44ff9ca5a64c01855fab68824e77a",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O",
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "5829d30e0a0d7e10ff3d00ec2bf6932b44a9438c43412582208def4df1dfcf85",
+        "kind": "historical_report",
+        "source_ids": [
+          "ORBF1",
+          "ORBF2"
+        ]
+      },
+      {
+        "sha256": "495ff901327fe264900f018dab409b2a24403d59352d074403822c3040f61369",
+        "kind": "historical_report",
+        "source_ids": [
+          "ORBF1",
+          "ORBF2",
+          "US5D",
+          "US5O",
+          "US5M"
         ]
       }
     ]

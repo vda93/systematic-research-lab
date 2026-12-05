@@ -560,6 +560,126 @@ STUDIES = json.loads(r"""{
       "plain_bz": {
         "value": "4 December 2026",
         "source": "US5S"
+      },
+      "scorecard_a": {
+        "value": "377",
+        "source": "ORBF1"
+      },
+      "scorecard_b": {
+        "value": "74",
+        "source": "ORBF2"
+      },
+      "scorecard_c": {
+        "value": "40",
+        "source": "ORBF2"
+      },
+      "scorecard_d": {
+        "value": "47.21%",
+        "source": "ORBF1"
+      },
+      "scorecard_e": {
+        "value": "43.24%",
+        "source": "ORBF2"
+      },
+      "scorecard_f": {
+        "value": "42.50%",
+        "source": "ORBF2"
+      },
+      "scorecard_g": {
+        "value": "+70.55R",
+        "source": "ORBF1"
+      },
+      "scorecard_h": {
+        "value": "+4.69R",
+        "source": "ORBF2"
+      },
+      "scorecard_i": {
+        "value": "+2.22R",
+        "source": "ORBF2"
+      },
+      "scorecard_m": {
+        "value": "1.348",
+        "source": "ORBF1"
+      },
+      "scorecard_n": {
+        "value": "1.101",
+        "source": "ORBF2"
+      },
+      "scorecard_o": {
+        "value": "1.095",
+        "source": "ORBF2"
+      },
+      "scorecard_s": {
+        "value": "23.90R",
+        "source": "ORBF1"
+      },
+      "scorecard_t": {
+        "value": "9.13R",
+        "source": "ORBF2"
+      },
+      "scorecard_u": {
+        "value": "7.07R",
+        "source": "ORBF2"
+      },
+      "scorecard_ah": {
+        "value": "418",
+        "source": "US5D"
+      },
+      "scorecard_ai": {
+        "value": "320",
+        "source": "US5O"
+      },
+      "scorecard_aj": {
+        "value": "45.22%",
+        "source": "US5D"
+      },
+      "scorecard_ak": {
+        "value": "40.00%",
+        "source": "US5O"
+      },
+      "scorecard_al": {
+        "value": "+70.57R",
+        "source": "US5D"
+      },
+      "scorecard_am": {
+        "value": "+12.49R",
+        "source": "US5O"
+      },
+      "headline_cash_payoff_d": {
+        "value": "+0.187",
+        "source": "ORBF1"
+      },
+      "headline_cash_payoff_a": {
+        "value": "+0.063",
+        "source": "ORBF2"
+      },
+      "headline_cash_payoff_b": {
+        "value": "+0.056",
+        "source": "ORBF2"
+      },
+      "headline_timing_pf_d": {
+        "value": "1.301",
+        "source": "US5D"
+      },
+      "headline_timing_pf_o": {
+        "value": "1.064",
+        "source": "US5O"
+      },
+      "headline_timing_payoff_d": {
+        "value": "+0.169",
+        "source": "US5D"
+      },
+      "headline_timing_payoff_o": {
+        "value": "+0.039",
+        "source": "US5O"
+      },
+      "headline_timing_dd_d": {
+        "value": "15.56",
+        "source": "US5D"
+      },
+      "headline_timing_dd_o": {
+        "value": "12.22",
+        "source": "US5O"
       }
     },
     "sections": [
@@ -769,14 +889,64 @@ STUDIES = json.loads(r"""{
         "paragraphs": [
           "The long-and-short ATR setup earned about {scenario_total}R across {closes} later closes under the published commission assumption, or {scenario_mean}R per close.",
           "Adding a hypothetical {extra_cost}R on each fill side changes the total to {stressed_total}R. Financing and actual execution costs are still unknown.",
-          "Cohort B's daily mean was {daily_mean}R, with a {interval_level} block-bootstrap interval from {daily_lower} to {daily_upper}. Missing data in A prevented a complete primary test."
+          "Cohort B's daily mean was {daily_mean}R, with a {interval_level} block-bootstrap interval from {daily_lower} to {daily_upper}. Missing data in A prevented a complete primary test.",
+          "The same setup is compared across the three separate runs. These metrics use observed natural closes and raw price R, which includes quoted spread but excludes other charges. The cost scenarios are discussed above; the complete metrics are in the research record."
         ],
         "figure": "orb-setup-filters-cost-sensitivity.svg",
         "alt": "The positive observed closed-trade scenario total disappears as hypothetical extra cost per fill side increases",
         "caption": "Break-even extra cost was about {break_even}R per fill side. The calculation holds the observed trades fixed.",
         "sources": [
+          "ORBF1",
           "ORBF2"
-        ]
+        ],
+        "table": {
+          "label": "Cash-open primary performance by period",
+          "heading": [
+            "Primary metric",
+            "Discovery",
+            "Later A",
+            "Later B"
+          ],
+          "rows": [
+            [
+              "Trade count",
+              "{scorecard_a}",
+              "{scorecard_b}",
+              "{scorecard_c}"
+            ],
+            [
+              "Win rate",
+              "{scorecard_d}",
+              "{scorecard_e}",
+              "{scorecard_f}"
+            ],
+            [
+              "Raw total R",
+              "{scorecard_g}",
+              "{scorecard_h}",
+              "{scorecard_i}"
+            ],
+            [
+              "Profit factor",
+              "{scorecard_m}",
+              "{scorecard_n}",
+              "{scorecard_o}"
+            ],
+            [
+              "Expected payoff (R/trade)",
+              "{headline_cash_payoff_d}",
+              "{headline_cash_payoff_a}",
+              "{headline_cash_payoff_b}"
+            ],
+            [
+              "Max closed-trade drawdown",
+              "{scorecard_s}",
+              "{scorecard_t}",
+              "{scorecard_u}"
+            ]
+          ],
+          "compact": false
+        }
       },
       {
         "heading": "Why I stopped the first study",
@@ -865,9 +1035,11 @@ STUDIES = json.loads(r"""{
         "heading": "The primary did not hold up",
         "paragraphs": [
           "The primary went from {plain_ax} after the cost debit to {plain_ay} in later history. Both baskets also lost after the debit ({plain_az} and {plain_ba}). Their totals combine weighted standalone results, with no shared-account replay.",
-          "The primary's later mean was {plain_bb} per nominal origin date. The reported {plain_bc} interval was {plain_bd}. It includes both positive and negative means, so the strategy did not qualify; its true expectancy remains uncertain."
+          "The primary's later mean was {plain_bb} per nominal origin date. The reported {plain_bc} interval was {plain_bd}. It includes both positive and negative means, so the strategy did not qualify; its true expectancy remains uncertain.",
+          "The table uses raw price R, before the extra debit. The cost-adjusted totals above show why the candidate did not qualify. Full payoff, recovery and other diagnostics are in the research record; broker-net returns and account equity drawdown remain unknown."
         ],
         "table": {
+          "label": "Full-day timing primary performance by period",
           "heading": [
             "Primary metric",
             "Discovery",
@@ -875,33 +1047,43 @@ STUDIES = json.loads(r"""{
           ],
           "rows": [
             [
-              "Natural closes",
-              "{timing_claim_l}",
-              "{timing_claim_m}"
-            ],
-            [
-              "Raw total R",
-              "{timing_claim_n}",
-              "{timing_claim_o}"
-            ],
-            [
-              "{timing_claim_p}",
-              "{timing_claim_q}",
-              "{timing_claim_r}"
+              "Trade count",
+              "{scorecard_ah}",
+              "{scorecard_ai}"
             ],
             [
               "Win rate",
-              "{timing_claim_s}",
-              "{timing_claim_t}"
+              "{scorecard_aj}",
+              "{scorecard_ak}"
+            ],
+            [
+              "Raw total R",
+              "{scorecard_al}",
+              "{scorecard_am}"
+            ],
+            [
+              "Profit factor",
+              "{headline_timing_pf_d}",
+              "{headline_timing_pf_o}"
+            ],
+            [
+              "Expected payoff (R/trade)",
+              "{headline_timing_payoff_d}",
+              "{headline_timing_payoff_o}"
+            ],
+            [
+              "Max closed-trade drawdown (R)",
+              "{headline_timing_dd_d}",
+              "{headline_timing_dd_o}"
             ]
           ],
-          "compact": true,
-          "label": "Primary timing strategy results"
+          "compact": false
         },
         "figure": "us500-timing-annual.svg",
         "alt": "Annual raw and extra-debit price-risk totals for the unchanged primary candidate",
         "caption": "Annual totals by signal-origin year. Boundary years are partial. The cost debit is hypothetical.",
         "sources": [
+          "US5D",
           "US5O",
           "US5M"
         ]

@@ -228,6 +228,52 @@ After reviewing these results, I closed the US500 timing branch on 4 December 20
 
 [US5S](../docs/evidence.md#us5s)
 
+## Primary strategy performance scorecards
+
+The two primary configurations retain their original definitions and cost assumptions. [Machine-readable scorecards](../data/orb-primary-scorecards.json) · [Metric definitions and source checks](orb-setup-filters-appendix.md#primary-scorecard-methods).
+
+### Cash-open primary
+
+| Primary metric | Discovery | Later A | Later B |
+| --- | --- | --- | --- |
+| Natural closes | 377 | 74 | 40 |
+| Win rate | 47.21% | 43.24% | 42.50% |
+| Raw total R | +70.55R | +4.69R | +2.22R |
+| Commission-scenario total | +63.74R | +3.54R | +1.78R |
+| Profit factor, raw | 1.348 | 1.101 | 1.095 |
+| Expected payoff, raw / commission scenario | +0.187 / +0.169R | +0.063 / +0.048R | +0.056 / +0.044R |
+| Closed-trade drawdown, raw | 23.90R | 9.13R | 7.07R |
+| Quote-marked drawdown, raw | 24.46R | 9.76R | 7.65R |
+| Daily R Sharpe proxy, commission scenario | 1.135 | Not available | 0.283 |
+| Recovery, raw | 2.952 | 0.514 | 0.314 |
+| Planned reward/risk | 1.50:1 | 1.50:1 | 1.50:1 |
+| Realised average win/loss | 1.507:1 | Not available | Not available |
+
+The cash-open primary uses the original observed natural closes. Its gross closed-trade and source-quote-marked drawdowns are measured in R, not account balance or equity. The cost scenario uses the published commission assumption. Later A has incomplete daily coverage, and the later compact receipts do not establish individual losing-trade counts or realised average payoff ratios. The cohorts remain separate. Historical broker net is unknown. [ORBF1](../docs/evidence.md#orbf1) · [ORBF2](../docs/evidence.md#orbf2)
+
+### Full-day timing primary
+
+| Primary metric | Discovery | Historical OOS |
+| --- | --- | --- |
+| Natural closes | 418 | 320 |
+| Win rate | 45.22% | 40.00% |
+| Raw total R | +70.57R | +12.49R |
+| After 0.05R per trade | +49.67R | -3.51R |
+| Profit factor, raw / after debit | 1.301 / 1.202 | 1.064 / 0.983 |
+| Expected payoff, raw / after debit | +0.169 / +0.119R | +0.039 / -0.011R |
+| Closed-trade drawdown, raw / after debit | 15.56 / 18.68R | 12.22 / 16.11R |
+| Daily R Sharpe proxy, raw / after debit | 1.317 / 0.930 | 0.321 / -0.090 |
+| Recovery, raw / after debit | 4.537 / 2.659 | 1.022 / -0.218 |
+| Average winning trade, raw | 1.616R | 1.626R |
+| Average losing trade magnitude, raw | 1.025R | 1.019R |
+| Realised average win/loss | 1.576:1 | 1.596:1 |
+| Mean entry reward/risk geometry | 1.612:1 | 1.619:1 |
+| Quote-marked drawdown | Not available | Not available |
+
+The timing primary uses raw price R and the illustrative per-trade cost debit. Drawdown follows the exit-ordered closed-trade series. No quote-marked account equity curve or historical broker-net result is established. The payoff ratio is the observed average winner divided by the average losing magnitude; entry geometry measures the target relative to the actual initial risk. [US5D](../docs/evidence.md#us5d) · [US5O](../docs/evidence.md#us5o) · [US5M](../docs/evidence.md#us5m)
+
+The daily R Sharpe proxy uses calendar-date outcomes for the timing study and eligible-session outcomes for the cash-open study. It assumes a zero benchmark and annualises the mean divided by sample standard deviation, without adjusting for serial dependence. It is descriptive, not an account-return Sharpe or an additional promotion test.
+
 ## What readers can reproduce
 
 The [released aggregates](../data/orb-setup-filters-public.json) and [renderer](../scripts/render_orb_setup_filters.py) rebuild the charts, paired summaries, and displayed cost arithmetic. They do **not** reproduce the reported bootstrap inference without the private daily series, or the market experiments without private quote, trade, and implementation records. [Reproducibility boundary](orb-setup-filters-appendix.md#evidence-and-reproducibility).
