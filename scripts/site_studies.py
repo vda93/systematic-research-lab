@@ -7,14 +7,14 @@ import json
 STUDIES = json.loads(r"""{
   "orb-setup-filters": {
     "name": "ORB Setup and Filters",
-    "title": "Opening-range breakouts: filters, timing and the limits of historical edges",
+    "title": "Opening-range breakouts, tested beyond discovery",
     "technical": "studies/orb-setup-filters.md",
     "appendix": "studies/orb-setup-filters-appendix.md",
     "data": "data/orb-setup-filters-public.json",
     "cover": "orb-setup-filters-comparison.svg",
     "cover_alt": "The same four opening-range setups compared on average gross risk units per close in discovery and two later historical cohorts",
-    "subtitle": "Two distinct US index breakout investigations: cash-open filter comparisons, followed by a full-day timing search and a study of why its apparent edge did not survive.",
-    "decision": "No candidate promoted. Cash-open tests weakened in later history; the separate timing-search branch failed its frozen evaluation and was closed after an inconclusive failure investigation.",
+    "subtitle": "Two US index breakout studies: cash-open filters and a full-day timing search. What the historical results showed, what the follow-up could establish, and why no candidate was promoted.",
+    "decision": "No candidate promoted. Cash-open tests weakened in later history. The separate timing study did not meet its promotion criterion and was closed with the cause of its deterioration still unresolved.",
     "caveat": "Both studies use retrospective historical samples with coverage or prior-exposure limitations, not live forward tests. The EMA extension has no qualified later result; the timing replay does not establish broker-net performance.",
     "facts": {
       "range": {
@@ -326,7 +326,7 @@ STUDIES = json.loads(r"""{
         "source": "US5D"
       },
       "timing_claim_f": {
-        "value": "All 1,152 cells reached a terminal disposition: 1,137 valid and 15 scientific-invalid. Within the valid group, 36 had no completed trades or opening quotes. There were 171 positive raw total price-R cells and only 54 remained positive after an illustrative 0.05R extra debit per trade.",
+        "value": "All 1,152 cells reached a terminal disposition: 1,137 valid and 15 scientific-invalid. Valid means the result passed the recorded replay checks; it does not establish complete historical quotes or qualified native execution. Within the valid group, 36 had no completed trades or opening quotes. There were 171 positive raw total price-R cells and only 54 remained positive after an illustrative 0.05R extra debit per trade.",
         "source": "US5D"
       },
       "timing_claim_g": {
@@ -342,7 +342,7 @@ STUDIES = json.loads(r"""{
         "source": "US5O"
       },
       "timing_claim_j": {
-        "value": "The primary fell from +70.57R on 418 discovery closes to +12.49R on 320 later closes. After the illustrative 0.05R debit, the total moved from +49.67R to -3.51R. The primary endpoint was the later mean per nominal New York origin date, not per executed trade: -0.00350R, with reported block-bootstrap interval [-0.04048, +0.03384] R per origin and Holm p equal to one.",
+        "value": "The primary fell from +70.57R on 418 discovery closes to +12.49R on 320 later closes. After the illustrative 0.05R debit, the total moved from +49.67R to -3.51R. The primary endpoint was the later mean per nominal New York origin date, not per executed trade: -0.00350R, with reported 95% block-bootstrap interval [-0.04048, +0.03384] R per origin and Holm p equal to one. The interval spans gains and losses; it does not establish negative expectancy.",
         "source": "US5O"
       },
       "timing_claim_k": {
@@ -422,20 +422,21 @@ STUDIES = json.loads(r"""{
         "source": "US5M"
       },
       "timing_claim_ad": {
-        "value": "A separate prospective study was proposed with unchanged rules and a frozen future calendar. The initial synthetic calibration passed its written permissive gate but did not establish its advertised error rate. A revised fixed-calendar studentized method was tested on 500,000 fresh synthetic paths; 9 of 10 families met both the 1% false-positive and 95% interval-coverage gates.",
+        "value": "A separate prospective study was proposed with unchanged rules and a frozen future calendar. The initial synthetic calibration passed its written permissive gate but did not establish its nominal error-rate target. A revised fixed-calendar studentized method was tested on 500,000 fresh synthetic paths; 9 of 10 families met both the 1% false-positive and 95% interval-coverage gates. Qualification required every family to pass both gates.",
         "source": "US5S"
       },
       "timing_claim_ae": {
-        "value": "The prespecified long-regime challenge failed: 13.186% false positives and 62.718% coverage. These are synthetic calibration results, not evidence of an actual US500 regime. The method also had low simulated power at modest positive means. No prospective evaluation was released.",
+        "value": "The prespecified long-regime challenge failed: 13.186% false positives and 62.718% coverage. The method therefore remained unqualified. Coverage is the share of supported paths whose intervals covered all three prespecified shifted truths. These are synthetic calibration results, not evidence of an actual US500 regime. The method also had low simulated power at modest positive means.",
         "source": "US5S"
       },
       "timing_claim_af": {
-        "value": "I closed the US500 timing branch on 4 December 2026. The frozen historical test failed, the cause remained unresolved, and the proposed 2027–2028 acquisition and inference programme had low expected informational value relative to its cost. Closure preserves the negative evidence instead of manufacturing another winner.",
+        "value": "After reviewing these results, I closed the US500 timing branch on 4 December 2026 and withdrew the proposed 2027 to 2028 programme before release. This was my subsequent research decision; the calibration archives record the preflight results, not the later withdrawal. The primary did not meet its frozen promotion criterion, the cause of its observed deterioration remained unresolved, and further acquisition and inference had low expected informational value relative to cost.",
         "source": "US5S"
       }
     },
     "sections": [
       {
+        "chapter": "Cash-open filters",
         "heading": "The idea, shown in candles",
         "paragraphs": [
           "Can a confirmed move beyond the opening range capture continuation after the New York cash open? I tested that idea on historical Exness {us} and {tech} CFD Bid/Ask quotes, compared range lengths and directions, then added an exponential moving average (EMA) trend filter during discovery.",
@@ -663,6 +664,7 @@ STUDIES = json.loads(r"""{
         ]
       },
       {
+        "chapter": "{us} timing search",
         "heading": "{timing_claim_a}",
         "paragraphs": [
           "{timing_claim_b}",
@@ -698,8 +700,8 @@ STUDIES = json.loads(r"""{
               "Per-cell occupancy; natural exits or explicit censor at tape fence"
             ],
             [
-              "Risk",
-              "Signed quote-side exit minus entry divided by absolute actual entry-to-stop distance"
+              "Outcome in R",
+              "side × (exit price − entry price) / absolute(entry price − initial stop), where side is plus one for long and minus one for short"
             ]
           ],
           "compact": true
@@ -733,7 +735,7 @@ STUDIES = json.loads(r"""{
         ]
       },
       {
-        "heading": "The primary and both baskets failed",
+        "heading": "The primary did not qualify; both baskets lost",
         "paragraphs": [
           "{timing_claim_j}",
           "{timing_claim_k}"
@@ -834,7 +836,7 @@ STUDIES = json.loads(r"""{
         ]
       },
       {
-        "heading": "When a better test costs more than the hypothesis is worth",
+        "heading": "Why I stopped the prospective study",
         "paragraphs": [
           "{timing_claim_ad}",
           "{timing_claim_ae}",
@@ -842,7 +844,7 @@ STUDIES = json.loads(r"""{
         ],
         "figure": "us500-timing-calibration.svg",
         "alt": "Synthetic false-positive and interval-coverage results across ten predeclared validation families with long-regime failure highlighted",
-        "caption": "Synthetic validation, not market data. Lines show nominal targets; the qualification decision uses simultaneous exact binomial bounds. No prospective evaluation or trading occurred.",
+        "caption": "Synthetic validation, not market data. Rates condition on supported paths. A false positive is any rejection across the registered null shifts; coverage requires all shifted interval truths to be covered. Lines show nominal targets; qualification uses simultaneous exact binomial bounds. No prospective evaluation or trading occurred.",
         "sources": [
           "US5S"
         ]
@@ -854,6 +856,18 @@ STUDIES = json.loads(r"""{
       "The timing-search aggregates include the complete discovery grid, all frozen later identities, original-ledger diagnostics and synthetic calibration summaries. Public figures reproduce the disclosed values, not original quote replay or calibration simulations."
     ],
     "expanded": true,
+    "reading_paths": [
+      {
+        "section": 1,
+        "title": "Cash-open filters",
+        "description": "The trading rules, matched filters and later historical results."
+      },
+      {
+        "section": 8,
+        "title": "{us} timing search",
+        "description": "The full timing surface, frozen evaluation, decay and closure."
+      }
+    ],
     "extension_data": "data/us500-timing-public.json"
   },
   "orbindex": {

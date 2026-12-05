@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" role="img" font-family="Arial, sans-serif">
-<title>A stricter method still failed a stress test</title>
+<title>The prospective method did not qualify</title>
 <rect x="0" y="0" width="1120" height="760" fill="#ffffff" stroke="none"/>
-<text x="34" y="44" font-size="31" fill="#182737" font-weight="700" text-anchor="start">A stricter method still failed a stress test</text>
-<text x="34" y="76" font-size="19" fill="#455b69" font-weight="400" text-anchor="start">V002 synthetic validation only | fresh paths | worst event across fixed shift grid</text>
+<text x="34" y="44" font-size="31" fill="#182737" font-weight="700" text-anchor="start">The prospective method did not qualify</text>
+<text x="34" y="76" font-size="19" fill="#455b69" font-weight="400" text-anchor="start">V002 synthetic validation only | supported paths | joint events across registered shifts</text>
 <text x="320" y="110" font-size="19" fill="#182737" font-weight="600" text-anchor="start">False positives (%)</text>
-<text x="820" y="110" font-size="19" fill="#182737" font-weight="600" text-anchor="start">Interval coverage (%)</text>
+<text x="820" y="110" font-size="19" fill="#182737" font-weight="600" text-anchor="start">All-shift coverage (%)</text>
 <line x1="320" y1="135" x2="320" y2="674" stroke="#d7e1e7" stroke-width="1"/>
 <text x="320" y="130" font-size="16" fill="#455b69" font-weight="400" text-anchor="middle">0.000</text>
 <line x1="458" y1="135" x2="458" y2="674" stroke="#d7e1e7" stroke-width="1"/>
@@ -71,6 +71,6 @@
 <text x="785" y="637" font-size="17" fill="#182737" font-weight="500" text-anchor="end">13.186</text>
 <circle cx="836" cy="631" r="7" fill="#b75c47" stroke="none" stroke-width="1"/>
 <text x="1085" y="656" font-size="16" fill="#455b69" font-weight="400" text-anchor="end">62.718</text>
-<text x="34" y="716" font-size="18" fill="#455b69" font-weight="400" text-anchor="start">Orange reference lines: 1% maximum false positives; 95% minimum interval coverage.</text>
+<text x="34" y="716" font-size="18" fill="#455b69" font-weight="400" text-anchor="start">Reference lines: 1% maximum false positives; 95% minimum all-shift interval coverage.</text>
 <text x="34" y="742" font-size="17" fill="#455b69" font-weight="400" text-anchor="start">The long-regime challenge fails both. These are synthetic errors, not US500 market evidence.</text>
 </svg>

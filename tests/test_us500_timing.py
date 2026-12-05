@@ -87,6 +87,17 @@ class US500TimingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(d)
 
+    def test_clock_and_anchor_identity_fail_closed(self):
+        for field, value in (
+            ("clock", "UTC"),
+            ("grid_anchor_minutes", [minute + 15 for minute in range(0, 1440, 15)]),
+        ):
+            with self.subTest(field=field):
+                d = deepcopy(self.data)
+                d[field] = value
+                with self.assertRaisesRegex(ValueError, "clock or anchor identity"):
+                    build(d)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -56,6 +56,9 @@ def round_div(v, d):
 
 
 def validate(data):
+    if (data.get("clock") != "America/New_York"
+            or data.get("grid_anchor_minutes") != list(range(0, 1440, 15))):
+        raise ValueError("Discovery clock or anchor identity mismatch")
     rows = data["grid"]
     values = [v for row in rows for v in row["mean_milli_R"]]
     pairs = data["oos"]["pairs"]
@@ -197,7 +200,7 @@ def forest(d):
 
 
 def cal(d):
-    a=start(760,"A stricter method still failed a stress test","V002 synthetic validation only | fresh paths | worst event across fixed shift grid")
+    a=start(760,"The prospective method did not qualify","V002 synthetic validation only | supported paths | joint events across registered shifts")
 
     def x_pos(v):
         return scale(v,0,15000,320,735)
@@ -205,7 +208,7 @@ def cal(d):
     def c_pos(v):
         return scale(v,60000,100000,820,1060)
 
-    a.extend([text_el(320,110,"False positives (%)",19,INK,600),text_el(820,110,"Interval coverage (%)",19,INK,600)])
+    a.extend([text_el(320,110,"False positives (%)",19,INK,600),text_el(820,110,"All-shift coverage (%)",19,INK,600)])
     for v in [0,5000,10000,15000]:
         a.extend([line(x_pos(v),135,x_pos(v),674),text_el(x_pos(v),130,fmt(v,3),16,SUB,400,"middle")])
     for v in [60000,80000,100000]:
@@ -219,7 +222,7 @@ def cal(d):
                   rect(x_pos(0),y+3,max(1,x_pos(fp)-x_pos(0)),21,c),
                   text_el(785,y+20,fmt(fp,3),17,INK,500,"end"),
                   circle(c_pos(cover),y+14,7,c),text_el(1085,y+39,fmt(cover,3),16,SUB,400,"end")])
-    a.extend([text_el(34,716,"Orange reference lines: 1% maximum false positives; 95% minimum interval coverage.",18,SUB),
+    a.extend([text_el(34,716,"Reference lines: 1% maximum false positives; 95% minimum all-shift interval coverage.",18,SUB),
               text_el(34,742,"The long-regime challenge fails both. These are synthetic errors, not US500 market evidence.",17,SUB)])
     return end(a)
 

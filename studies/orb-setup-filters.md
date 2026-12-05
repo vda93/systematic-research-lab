@@ -126,13 +126,13 @@ The fixed design was 96 New York quarter-hour anchors, opening ranges of 5, 15, 
 | Entry | Frozen first-bar and completed M5 logic; market or boundary retest |
 | Exit | Midpoint stop; target one range width beyond the break |
 | State | Per-cell occupancy; natural exits or explicit censor at tape fence |
-| Risk | Signed quote-side exit minus entry divided by absolute actual entry-to-stop distance |
+| Outcome in R | side × (exit price − entry price) / absolute(entry price − initial stop), where side is plus one for long and minus one for short |
 
 [US5D](../docs/evidence.md#us5d)
 
 ### Search the whole clock before selecting
 
-All 1,152 cells reached a terminal disposition: 1,137 valid and 15 scientific-invalid. Within the valid group, 36 had no completed trades or opening quotes. There were 171 positive raw total price-R cells and only 54 remained positive after an illustrative 0.05R extra debit per trade.
+All 1,152 cells reached a terminal disposition: 1,137 valid and 15 scientific-invalid. Valid means the result passed the recorded replay checks; it does not establish complete historical quotes or qualified native execution. Within the valid group, 36 had no completed trades or opening quotes. There were 171 positive raw total price-R cells and only 54 remained positive after an illustrative 0.05R extra debit per trade.
 
 I looked for neighbouring settings, not a single attractive peak. Each rectangle consisted of three consecutive clock anchors and two adjacent range lengths in the same direction. All members had to meet the trade-count, profit-factor and annual-stability screen. There were 82 individually passing cells, but none of the 846 rectangles passed in full.
 
@@ -154,9 +154,9 @@ All 93 completed. Raw mean R/trade declined in 86; 23 retained positive raw tota
 
 [US5O](../docs/evidence.md#us5o) · [US5D](../docs/evidence.md#us5d)
 
-### The primary and both baskets failed
+### The primary did not qualify; both baskets lost
 
-The primary fell from +70.57R on 418 discovery closes to +12.49R on 320 later closes. After the illustrative 0.05R debit, the total moved from +49.67R to -3.51R. The primary endpoint was the later mean per nominal New York origin date, not per executed trade: -0.00350R, with reported block-bootstrap interval [-0.04048, +0.03384] R per origin and Holm p equal to one.
+The primary fell from +70.57R on 418 discovery closes to +12.49R on 320 later closes. After the illustrative 0.05R debit, the total moved from +49.67R to -3.51R. The primary endpoint was the later mean per nominal New York origin date, not per executed trade: -0.00350R, with reported 95% block-bootstrap interval [-0.04048, +0.03384] R per origin and Holm p equal to one. The interval spans gains and losses; it does not establish negative expectancy.
 
 Both fixed-weight baskets lost after the debit (-25.82R and -45.00R). These are weighted sums of standalone ledgers, not shared-account execution. No exploratory survivor was promoted.
 
@@ -214,17 +214,17 @@ The paired dates condition on fills, actual fill times differ from the clock, an
 
 [US5M](../docs/evidence.md#us5m)
 
-### When a better test costs more than the hypothesis is worth
+### Why I stopped the prospective study
 
-A separate prospective study was proposed with unchanged rules and a frozen future calendar. The initial synthetic calibration passed its written permissive gate but did not establish its advertised error rate. A revised fixed-calendar studentized method was tested on 500,000 fresh synthetic paths; 9 of 10 families met both the 1% false-positive and 95% interval-coverage gates.
+A separate prospective study was proposed with unchanged rules and a frozen future calendar. The initial synthetic calibration passed its written permissive gate but did not establish its nominal error-rate target. A revised fixed-calendar studentized method was tested on 500,000 fresh synthetic paths; 9 of 10 families met both the 1% false-positive and 95% interval-coverage gates. Qualification required every family to pass both gates.
 
-The prespecified long-regime challenge failed: 13.186% false positives and 62.718% coverage. These are synthetic calibration results, not evidence of an actual US500 regime. The method also had low simulated power at modest positive means. No prospective evaluation was released.
+The prespecified long-regime challenge failed: 13.186% false positives and 62.718% coverage. The method therefore remained unqualified. Coverage is the share of supported paths whose intervals covered all three prespecified shifted truths. These are synthetic calibration results, not evidence of an actual US500 regime. The method also had low simulated power at modest positive means.
 
-I closed the US500 timing branch on 4 December 2026. The frozen historical test failed, the cause remained unresolved, and the proposed 2027–2028 acquisition and inference programme had low expected informational value relative to its cost. Closure preserves the negative evidence instead of manufacturing another winner.
+After reviewing these results, I closed the US500 timing branch on 4 December 2026 and withdrew the proposed 2027 to 2028 programme before release. This was my subsequent research decision; the calibration archives record the preflight results, not the later withdrawal. The primary did not meet its frozen promotion criterion, the cause of its observed deterioration remained unresolved, and further acquisition and inference had low expected informational value relative to cost.
 
 ![Synthetic false-positive and interval-coverage results across ten predeclared validation families with long-regime failure highlighted](../figures/us500-timing-calibration.svg)
 
-*Synthetic validation, not market data. Lines show nominal targets; the qualification decision uses simultaneous exact binomial bounds. No prospective evaluation or trading occurred.*
+*Synthetic validation, not market data. Rates condition on supported paths. A false positive is any rejection across the registered null shifts; coverage requires all shifted interval truths to be covered. Lines show nominal targets; qualification uses simultaneous exact binomial bounds. No prospective evaluation or trading occurred.*
 
 [US5S](../docs/evidence.md#us5s)
 

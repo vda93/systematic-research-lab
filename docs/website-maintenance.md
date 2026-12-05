@@ -10,6 +10,8 @@ The ORB setup and filter study also links to a [technical appendix](../studies/o
 
 The expanded article has a separate, explicit length budget in the rendering tests. Other studies keep their concise budgets. Its mobile contents remain visible, compact rule and sample tables fit the viewport, and wider numerical tables scroll within their own labeled regions. Preserve the existing source checks and exact asset hashes when revising layout or copy.
 
+The reading edition groups its distinct studies in the contents and offers direct routes from the opening summary. Figures retain readable dimensions inside named, keyboard-focusable scrolling regions, with captions and links to the original SVGs. Keep decision summaries and limitations equally visible. Layout changes must preserve the article's research conclusions and distinguish a failed promotion criterion from evidence of negative expectancy.
+
 The original ORBINDEX figures, tables and technical classifications remain in its complete record. The public page should explain potential prior exposure of the later period in ordinary language, not print internal status flags.
 
 Regenerate and verify from the repository root using the pinned environment:
@@ -23,6 +25,12 @@ python scripts/audit_public.py --history
 ```
 
 Review the generated HTML changes, claim bindings, exact release inventory, Git history audit, figures and source links before opening a PR. Check all pages on desktop and mobile, with network resources blocked to verify that the approved SVG figures remain usable offline. The website articles explain the study; the canonical records and appendix retain the complete audit trail.
+
+The Linux browser check also runs tablet and narrow-phone viewports, verifies local navigation and figure loading, and tests keyboard access to overflowing tables and charts. Its review artifact includes a machine-readable report and overlapping screenshots covering the entire expanded article. To run the same check when Chrome is installed:
+
+```sh
+python scripts/check_site_layout.py --output .pytest_cache/site-review --capture
+```
 
 ## Publishing
 

@@ -26,7 +26,7 @@ PLOT_HASHES = {
     'docs/plots/us500-timing-decomposition.svg': '5b859d8368849d20b5c16575aacce427261b2c7125a813abcd68faf80dac1f5f',
     'docs/plots/us500-timing-passage.svg': '9b5a70f919c27c9843f22e8ddcca0b5658439b2d77b9ad2b44dc3624333cdb4d',
     'docs/plots/us500-timing-benchmark.svg': '965c212970b13dbe15e2f79b29fc2783364abe8ccce748a315fd8b7e6e961c06',
-    'docs/plots/us500-timing-calibration.svg': 'e6d486eaa879af46c0a12dcf5604af3e558e7efff8b56617af7b26d6d2a7991e',
+    'docs/plots/us500-timing-calibration.svg': '5a1a6e95647f95deaca89fdb95c3d15f7e1b70187c0c9e7d0c336582d41392a0',
     'docs/plots/orb-setup-filters-comparison.svg': '3224f2f1854558fb270f8a7918fe1c3a6a887c4fb6462d6504e67d0c827fa328',
     'docs/plots/orb-setup-filters-setup.svg': 'c8870abf3ba6e9791b5a1ebf60bbcada92b66da45a91ef736163ad255db9bc10',
     'docs/plots/orb-setup-filters-setup-candles.svg': '4296ced159263fb4e3adab629531dfbaff5c4a6da38db8875af59132cb8498af',
@@ -45,7 +45,7 @@ PLOT_HASHES = {
 }
 # Review the complete local CSS before authorizing its bytes. This also covers
 # resource-bearing CSS syntax without maintaining a partial CSS parser.
-CSS_SHA256 = '6a9f957f5b6229f40377fa8507fbb74ca617667a0032f4e6d1267682d220ecbd'
+CSS_SHA256 = 'ad3258ebfe314e20c47a89414602bfc1b21cb080783190c64ca4e86735c00360'
 
 TAGS = set('html head body title meta link header div span nav main section article h1 h2 h3 '
            'p strong em code aside figure img figcaption footer ul li a table thead tbody tr th td'.split())

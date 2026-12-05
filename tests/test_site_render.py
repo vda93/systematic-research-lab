@@ -161,6 +161,27 @@ class SiteRenderingTests(unittest.TestCase):
         for panel in ("surface", "transfer", "annual", "decomposition", "passage", "benchmark", "calibration"):
             self.assertEqual(filters.count(f'src="plots/us500-timing-{panel}.svg"'), 1)
 
+    def test_reading_paths_reject_bad_targets_and_unbound_claims(self):
+        ledger = json.loads((ROOT / "data/claim-registry.json").read_text(encoding="utf-8"))
+        original = STUDIES["orb-setup-filters"]
+        for change in ({"section": 0}, {"section": 99}, {"section": True},
+                       {"title": "Unreviewed profit 100%"}):
+            with self.subTest(change=change):
+                study = deepcopy(original)
+                study["reading_paths"][0].update(change)
+                with self.assertRaises(ValueError):
+                    render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
+
+    def test_dense_figures_have_keyboard_accessible_scroll_regions(self):
+        for slug in STUDIES:
+            with self.subTest(study=slug):
+                page = (ROOT / "docs" / f"{slug}.html").read_text(encoding="utf-8")
+                figures = page.count('<figure class="figure-block">')
+                self.assertGreater(figures, 0)
+                self.assertEqual(page.count('class="figure-scroll" tabindex="0" aria-label="Figure: '), figures)
+                self.assertEqual(page.count('<figcaption>'), figures)
+                self.assertEqual(page.count('Open full-size figure</a>'), figures)
+
 
 if __name__ == "__main__":
     unittest.main()

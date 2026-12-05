@@ -97,6 +97,7 @@
   "scripts/__init__.py",
   "scripts/audit_public.py",
   "scripts/benchmark_block_means.py",
+  "scripts/check_site_layout.py",
   "scripts/render_macro.py",
   "scripts/render_orb_setup_filters.py",
   "scripts/render_orbindex.py",
