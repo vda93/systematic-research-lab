@@ -15,7 +15,7 @@ STUDIES = json.loads(r"""{
     "cover_alt": "The same four opening-range setups compared on average gross risk units per close in discovery and two later historical cohorts",
     "subtitle": "I tested filters around the New York open, then looked for breakout opportunities throughout the day.",
     "decision": "Both studies looked better in discovery than in later tests. I decided against trading the selected setups.",
-    "caveat": "These are historical CFD tests. Some data was incomplete or had been examined in other research. Actual broker costs remain uncertain.",
+    "caveat": "These are historical CFD tests. Some data was incomplete or had been examined in other research. The timing study uses Python quote replay without qualified native execution; historical broker net is unknown.",
     "facts": {
       "range": {
         "value": "15",
@@ -828,7 +828,7 @@ STUDIES = json.loads(r"""{
             ],
             [
               "Outcome in R",
-              "Signed exit minus entry price, divided by the absolute distance from entry to the initial stop."
+              "Long: exit minus entry. Short: entry minus exit. Divide by the absolute distance from entry to the initial stop."
             ]
           ],
           "compact": true
@@ -975,7 +975,7 @@ STUDIES = json.loads(r"""{
         ],
         "figure": "us500-timing-calibration.svg",
         "alt": "Synthetic false-positive and interval-coverage results across ten predeclared validation families with long-regime failure highlighted",
-        "caption": "Synthetic stress tests. A path counts as a false positive if any registered null shift rejects; coverage requires every registered shifted truth to be covered. The lines show the targets. Exact simultaneous bounds determined qualification.",
+        "caption": "Synthetic stress tests on supported paths. A false positive means any registered null shift rejects; coverage requires all registered shifted truths to be covered. Exact simultaneous bounds determined qualification.",
         "sources": [
           "US5S"
         ]
