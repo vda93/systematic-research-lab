@@ -33,13 +33,13 @@
 <p class="lead">I tested filters around the New York open, then looked for breakout opportunities throughout the day.</p>
 <div class="study-summary"><div class="decision-panel"><p><strong>In 60 seconds</strong></p>
 <p>The cash-open filters looked promising in discovery, but their later returns weakened. The small remaining profit was sensitive to costs.</p>
-<p>In the separate US500 timing study, I tested 1,152 configurations and froze 93 for later evaluation. None qualified. The primary returned +49.67R in discovery and -3.51R later, after a hypothetical 0.05R cost per trade.</p>
+<p>In the separate US500 timing study, I tested 1,152 configurations and froze 93 for later evaluation. None passed my statistical screen. Here, R measures returns in units of a trade&#x27;s initial price risk. After a hypothetical 0.05R cost per trade, the primary&#x27;s total went from +49.67R in discovery to -3.51R later.</p>
 <p>The win rate fell from 45.22% to 40.00%, but I couldn&#x27;t establish why. The proposed future statistical test also failed a synthetic stress test. I closed the study rather than spend another two years collecting data.</p></div>
 <div class="limitation-panel"><p><strong>Main limitation.</strong></p>
 <p>These are historical CFD tests. Some data was incomplete or had been examined in other research. The timing study uses Python quote replay without qualified native execution; historical broker net is unknown.</p></div></div>
 <nav class="reading-paths" aria-label="Choose a research study"><a class="reading-path" href="#section-1"><strong>Cash-open filters</strong><span>The original setup, ATR and EMA filters, and the cost of trading.</span></a><a class="reading-path" href="#section-8"><strong>US500 timing search</strong><span>Which opening times worked in discovery, and what happened later.</span></a></nav></div><div class="article-layout">
 <nav class="contents" aria-label="Article contents"><strong>In this study</strong>
-<ul><li class="contents-group"><span>Cash-open filters</span></li><li><a href="#section-1">The original idea</a></li><li><a href="#section-2">How the strategy works</a></li><li><a href="#section-3">The test periods</a></li><li><a href="#section-4">How the same setups performed later</a></li><li><a href="#section-5">Did EMA help?</a></li><li><a href="#section-6">A small edge after costs</a></li><li><a href="#section-7">Why I stopped the first study</a></li><li class="contents-group"><span>US500 timing search</span></li><li><a href="#section-8">Part II: a separate US500 timing study</a></li><li><a href="#section-9">Looking for a stable region</a></li><li><a href="#section-10">Testing the shortlist</a></li><li><a href="#section-11">The primary did not hold up</a></li><li><a href="#section-12">Why did returns fall?</a></li><li><a href="#section-13">What happened after entry?</a></li><li><a href="#section-14">Was the market changing?</a></li><li><a href="#section-15">Why I ended the research</a></li><li><a href="#verification">Data and verification</a></li></ul></nav>
+<ul><li class="contents-group"><span>Cash-open filters</span></li><li><a href="#section-1">The original idea</a></li><li><a href="#section-2">How the strategy works</a></li><li><a href="#section-3">The test periods</a></li><li><a href="#section-4">How the same setups performed later</a></li><li><a href="#section-5">Did EMA help?</a></li><li><a href="#section-6">How much profit survived costs?</a></li><li><a href="#section-7">Why I stopped the first study</a></li><li class="contents-group"><span>US500 timing search</span></li><li><a href="#section-8">Part II: a separate US500 timing study</a></li><li><a href="#section-9">Looking for a stable region</a></li><li><a href="#section-10">Testing the shortlist</a></li><li><a href="#section-11">The primary did not hold up</a></li><li><a href="#section-12">Why did returns fall?</a></li><li><a href="#section-13">What happened after entry?</a></li><li><a href="#section-14">Was the market changing?</a></li><li><a href="#section-15">Why I ended the research</a></li><li><a href="#verification">Data and verification</a></li></ul></nav>
 <div class="reading"><section id="section-1" class="chapter-start">
 <p class="chapter-label">Cash-open filters</p>
 <h2>The original idea</h2>
@@ -119,13 +119,13 @@
 <figcaption>Positive differences favour EMA. These overlapping configurations share dates and trades. Daily R includes the assumed commission; drawdown uses gross R. <a href="plots/orb-setup-filters-ema.svg">Open full-size figure</a></figcaption></figure>
 <p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#orbf1">Discovery and filter comparisons</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#orbf2">Later historical evaluation</a></p>
 </section><section id="section-6">
-<h2>A small edge after costs</h2>
+<h2>How much profit survived costs?</h2>
 <p>The long-and-short ATR setup earned about +5.32R across 114 later closes under the published commission assumption, or +0.047R per close.</p>
 <p>Adding a hypothetical 0.025R on each fill side changes the total to -0.38R. Financing and actual execution costs are still unknown.</p>
 <p>Cohort B&#x27;s daily mean was +0.0120R, with a 95% block-bootstrap interval from -0.0573 to +0.0870. Missing data in A prevented a complete primary test.</p>
 <figure class="figure-block">
 <p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
-<section class="figure-scroll" tabindex="0" aria-label="Figure: A small edge after costs">
+<section class="figure-scroll" tabindex="0" aria-label="Figure: How much profit survived costs?">
 <a class="chart" href="plots/orb-setup-filters-cost-sensitivity.svg"><img src="plots/orb-setup-filters-cost-sensitivity.svg" width="1120" height="700" alt="The positive observed closed-trade scenario total disappears as hypothetical extra cost per fill side increases" loading="lazy"></a>
 </section>
 <figcaption>Break-even extra cost was about 0.0233R per fill side. The calculation holds the observed trades fixed. <a href="plots/orb-setup-filters-cost-sensitivity.svg">Open full-size figure</a></figcaption></figure>
@@ -139,7 +139,7 @@
 </section><section id="section-8" class="chapter-start">
 <p class="chapter-label">US500 timing search</p>
 <h2>Part II: a separate US500 timing study</h2>
-<p>I then ran a different breakout strategy to see whether other times of day worked better. It uses Bid prices for the range, a completed M5 breakout, a midpoint stop and a target one range width beyond the break. Entry closes two hours after the range ends. Positions can carry into the next day.</p>
+<p>I then ran a different breakout strategy to see whether other times of day worked better. It uses Bid prices for the range, a completed M5 breakout, a midpoint stop and a target one range width beyond the break. New entries are allowed for up to two hours after the range ends. Positions can carry into the next day.</p>
 <p>I tested 96 quarter-hour start times, 5, 15, 30 and 60 minute ranges, and long, short or both directions. That gives 1,152 configurations. Discovery covered 1 February 2020 to 30 November 2023, with December for existing positions. The Python replay used 32,405,629 ordered Exness quotes.</p>
 <section class="table-scroll" tabindex="0" aria-label="Part II: a separate US500 timing study"><table class="compact-table">
 <thead><tr><th scope="col">Property</th><th scope="col">Separate timing-search rule</th></tr></thead><tbody>
@@ -164,8 +164,8 @@
 <p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#us5d">US500 timing discovery</a></p>
 </section><section id="section-10">
 <h2>Testing the shortlist</h2>
-<p>I froze 93 configurations, including a comparison control. The primary was 09:45 NY OR60 LONG (a long-only breakout of the hour starting at that time). Later origins ran from 1 January 2024 to 30 September 2026, with October for existing exposure. Some of this history had been used in related studies.</p>
-<p>All completed. 86 had lower mean R per trade. Only 23 had positive raw totals, and 3 survived the extra 0.05R per trade. None of the 76 eligible configurations passed even the unadjusted positive-mean test at five percent, and none passed Holm correction.</p>
+<p>I froze 93 configurations, including a comparison control. My main candidate was 09:45 NY OR60 LONG (a long-only breakout of the hour starting at that time). The later test covered 1 January 2024 to 30 September 2026, with October for positions that were still open. Some of this history had been used in related studies.</p>
+<p>All completed. 86 had lower mean R per trade. Only 23 had positive raw totals, and 3 survived the extra 0.05R per trade. None of the 76 configurations with sufficient data passed even the unadjusted positive-mean test at five percent. None passed after Holm&#x27;s correction for testing multiple configurations.</p>
 <figure class="figure-block">
 <p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
 <section class="figure-scroll" tabindex="0" aria-label="Figure: Testing the shortlist">
@@ -205,7 +205,7 @@
 </section><section id="section-13">
 <h2>What happened after entry?</h2>
 <p>I grouped trades by whether price first moved 0.25R in their favour or against them. In later history, both groups hit their targets less often.</p>
-<p>Changes in the first move explain -0.65 percentage points of the win-rate shift. Changes in how often trades eventually reached the target explain -4.56 points. Retests were rare, and neither the denser quote subset nor the alternative risk denominator restored a positive result.</p>
+<p>The first-move mix contributed -0.65 percentage points to the win-rate change; lower target-hit rates within the groups contributed -4.56 points. Retests were rare. The later result remained negative when I restricted the analysis to trades with better quote coverage or changed how initial risk was measured. The coverage check uses information from the completed trades.</p>
 <section class="table-scroll" tabindex="0" aria-label="Target hit rates by first price move"><table class="compact-table">
 <thead><tr><th scope="col">First move</th><th scope="col">Discovery</th><th scope="col">Later history</th></tr></thead><tbody>
 <tr><td>Favourable</td><td>109/189 (57.67%)</td><td>70/135 (51.85%)</td></tr>
@@ -220,14 +220,14 @@
 <p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#us5m">Failure-mechanism diagnosis</a></p>
 </section><section id="section-14">
 <h2>Was the market changing?</h2>
-<p>I compared price moves after each actual fill with moves from 10:45 New York time. On matched trade dates, the market&#x27;s ordinary hour-ahead move weakened by 0.09758 opening widths; the fill-relative move weakened by 0.05297. The relative change was +0.04461, with an interval of [-0.01154, +0.09857].</p>
-<p>The dates were selected by the strategy, and the actual fills came at different times. Neither this comparison nor the market-state analysis established a cause. Dropping the strong discovery year 2021 reduced the decline to -0.0774R/trade. The original edge may have been partly selection luck.</p>
+<p>I compared the next-hour move after each actual fill with the next-hour move starting at 10:45 New York time. On matched trade dates, both measures weakened in later history. The clock-based move weakened more, but the uncertainty interval for the difference between their declines includes zero.</p>
+<p>The strategy selected these dates, and fills occurred at different times from the clock benchmark. Neither the comparison nor the market-state analysis established why returns fell. Dropping 2021, an unusually strong discovery year, reduced the decline without removing it. Some of the original edge may have been selection luck.</p>
 <figure class="figure-block">
 <p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
 <section class="figure-scroll" tabindex="0" aria-label="Figure: Was the market changing?">
 <a class="chart" href="plots/us500-timing-benchmark.svg"><img src="plots/us500-timing-benchmark.svg" width="1120" height="596" alt="Five exploratory 60-minute period-change estimates and date-block intervals for clock, fill and paired difference" loading="lazy"></a>
 </section>
-<figcaption>Changes in forward Bid/Ask moves, scaled by the opening width. Some observations extend beyond trade exit; they are price comparisons, not realised returns. <a href="plots/us500-timing-benchmark.svg">Open full-size figure</a></figcaption></figure>
+<figcaption>Changes in hour-ahead Bid/Ask moves, measured in opening-range widths, with exploratory uncertainty intervals. Some observations extend beyond trade exit; they compare price movement, not realised profit. <a href="plots/us500-timing-benchmark.svg">Open full-size figure</a></figcaption></figure>
 <p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#us5m">Failure-mechanism diagnosis</a></p>
 </section><section id="section-15">
 <h2>Why I ended the research</h2>
@@ -241,7 +241,7 @@
 </section>
 <figcaption>Synthetic stress tests on supported paths. A false positive means any registered null shift rejects; coverage requires all registered shifted truths to be covered. Exact simultaneous bounds determined qualification. <a href="plots/us500-timing-calibration.svg">Open full-size figure</a></figcaption></figure>
 <p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#us5s">Synthetic calibration and closure</a></p>
-</section><section id="verification"><h2>Data and verification</h2><p>The public figures can be rebuilt from released aggregates. The original market backtests require private quotes and implementations, so they cannot be independently rerun from this website.</p><p>Both datasets reproduce the charts and the displayed return calculations. The private quotes and daily return series are needed to rerun the original backtests and statistical tests.</p><p>I chose the research questions and made the final decisions. Implementation, analysis and test automation were AI-assisted. ORBINDEX is a separate study.</p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/orb-setup-filters.md">Complete research record</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/orb-setup-filters-appendix.md">Technical appendix</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/orb-setup-filters-public.json">Published aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/us500-timing-public.json">US500 timing aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/security.md#reproduce-the-checks">Reproduce the figures</a></p></section></div>
+</section><section id="verification"><h2>Data and verification</h2><p>The public figures can be rebuilt from released aggregates. The original market backtests require private quotes and implementations, so they cannot be independently rerun from this website.</p><p>Both datasets reproduce the charts and the displayed return calculations. The private quotes and daily return series are needed to rerun the original backtests and statistical tests.</p><p>ORBINDEX is a separate study.</p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/orb-setup-filters.md">Complete research record</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/orb-setup-filters-appendix.md">Technical appendix</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/orb-setup-filters-public.json">Published aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/us500-timing-public.json">US500 timing aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/security.md#reproduce-the-checks">Reproduce the figures</a></p></section></div>
 </div></article>
 <nav class="related" aria-label="Study navigation"><a href="orbindex.html">ORBINDEX</a> · <a href="macroimpulse.html">News-Release Trading</a></nav>
 </main>

@@ -219,6 +219,8 @@ PROBE = r"""(async () => {
       issues.push(`Overflow region is not named, focusable and scrollable: ${label || region.className}`);
     if (region.matches('.figure-scroll') && (!keyboard || !focused || !label))
       issues.push('Figure region lacks keyboard access or a name');
+    if (innerWidth > 768 && region.matches('.figure-scroll') && overflowing)
+      issues.push(`Desktop chart must fit its column: ${label}`);
     const original = region.scrollLeft;
     if (overflowing) {
       region.scrollLeft = 10;

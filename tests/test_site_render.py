@@ -178,12 +178,20 @@ class SiteRenderingTests(unittest.TestCase):
         values = render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
         summary = " ".join(render_site.public_text(p, values) for p in study["quick_read"])
         self.assertLessEqual(len(summary.split()), 140)
+        self.assertIn("R measures returns in units of a trade", summary)
         page = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
         self.assertEqual(page.count("In 60 seconds"), 1)
         self.assertLess(page.index("In 60 seconds"), page.index('class="reading-paths"'))
         study["quick_read"].append("Unreviewed return 999.9%")
         with self.assertRaises(ValueError):
             render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
+
+    def test_orb_attribution_remains_in_repository_provenance(self):
+        page = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
+        provenance = (ROOT / "docs/provenance.md").read_text(encoding="utf-8")
+        self.assertNotIn("AI-assisted", page)
+        self.assertIn("Implementation, analysis and test automation were AI-assisted.", provenance)
+        self.assertIn("docs/provenance.md", page)
 
     def test_dense_figures_have_keyboard_accessible_scroll_regions(self):
         for slug in STUDIES:

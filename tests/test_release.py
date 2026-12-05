@@ -254,6 +254,21 @@ class PublicationAuditTests(unittest.TestCase):
                         name, oid, revision, pre_review_site_revisions=old))
                 self.assertFalse(is_archived_site_blob(path, blob, 'reviewed-ancestor'))
 
+    def test_pre_responsive_stylesheet_is_bound_to_its_ancestry(self):
+        from scripts.audit_public import is_archived_site_blob, PRE_RESPONSIVE_STYLESHEET_BLOB
+
+        old = {'reviewed-ancestor'}
+        blob = PRE_RESPONSIVE_STYLESHEET_BLOB
+        self.assertTrue(is_archived_site_blob(
+            'docs/site.css', blob, 'reviewed-ancestor', pre_responsive_style_revisions=old))
+        for name, oid, revision in (
+                ('docs/site.css', blob, 'new-commit'),
+                ('docs/other.css', blob, 'reviewed-ancestor'),
+                ('docs/site.css', '0' * 40, 'reviewed-ancestor')):
+            self.assertFalse(is_archived_site_blob(
+                name, oid, revision, pre_responsive_style_revisions=old))
+        self.assertFalse(is_archived_site_blob('docs/site.css', blob, 'reviewed-ancestor'))
+
     def test_retired_inventory_rejects_path_substitution_and_overlap(self):
         from scripts.audit_public import valid_archive
 

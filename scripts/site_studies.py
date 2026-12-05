@@ -765,7 +765,7 @@ STUDIES = json.loads(r"""{
         ]
       },
       {
-        "heading": "A small edge after costs",
+        "heading": "How much profit survived costs?",
         "paragraphs": [
           "The long-and-short ATR setup earned about {scenario_total}R across {closes} later closes under the published commission assumption, or {scenario_mean}R per close.",
           "Adding a hypothetical {extra_cost}R on each fill side changes the total to {stressed_total}R. Financing and actual execution costs are still unknown.",
@@ -794,7 +794,7 @@ STUDIES = json.loads(r"""{
         "chapter": "{us} timing search",
         "heading": "{timing_claim_a}",
         "paragraphs": [
-          "I then ran a different breakout strategy to see whether other times of day worked better. It uses Bid prices for the range, a completed {plain_aa} breakout, a midpoint stop and a target one range width beyond the break. Entry closes two hours after the range ends. Positions can carry into the next day.",
+          "I then ran a different breakout strategy to see whether other times of day worked better. It uses Bid prices for the range, a completed {plain_aa} breakout, a midpoint stop and a target one range width beyond the break. New entries are allowed for up to two hours after the range ends. Positions can carry into the next day.",
           "I tested {plain_ab} quarter-hour start times, {plain_ac} minute ranges, and long, short or both directions. That gives {plain_ad} configurations. Discovery covered {plain_ae}, with December for existing positions. The Python replay used {plain_af} ordered Exness quotes."
         ],
         "sources": [
@@ -850,8 +850,8 @@ STUDIES = json.loads(r"""{
       {
         "heading": "Testing the shortlist",
         "paragraphs": [
-          "I froze {plain_ap} configurations, including a comparison control. The primary was {plain_aq} (a long-only breakout of the hour starting at that time). Later origins ran from {plain_ar}, with October for existing exposure. Some of this history had been used in related studies.",
-          "All completed. {plain_as} had lower mean R per trade. Only {plain_at} had positive raw totals, and {plain_au} survived the extra {plain_av} per trade. None of the {plain_aw} eligible configurations passed even the unadjusted positive-mean test at five percent, and none passed Holm correction."
+          "I froze {plain_ap} configurations, including a comparison control. My main candidate was {plain_aq} (a long-only breakout of the hour starting at that time). The later test covered {plain_ar}, with October for positions that were still open. Some of this history had been used in related studies.",
+          "All completed. {plain_as} had lower mean R per trade. Only {plain_at} had positive raw totals, and {plain_au} survived the extra {plain_av} per trade. None of the {plain_aw} configurations with sufficient data passed even the unadjusted positive-mean test at five percent. None passed after Holm's correction for testing multiple configurations."
         ],
         "figure": "us500-timing-transfer.svg",
         "alt": "All frozen candidates and the control plotted on their discovery and later mean R per trade; primary and stressed survivors highlighted",
@@ -923,7 +923,7 @@ STUDIES = json.loads(r"""{
         "heading": "What happened after entry?",
         "paragraphs": [
           "I grouped trades by whether price first moved {plain_bj} in their favour or against them. In later history, both groups hit their targets less often.",
-          "Changes in the first move explain {plain_bk} percentage points of the win-rate shift. Changes in how often trades eventually reached the target explain {plain_bl} points. Retests were rare, and neither the denser quote subset nor the alternative risk denominator restored a positive result."
+          "The first-move mix contributed {plain_bk} percentage points to the win-rate change; lower target-hit rates within the groups contributed {plain_bl} points. Retests were rare. The later result remained negative when I restricted the analysis to trades with better quote coverage or changed how initial risk was measured. The coverage check uses information from the completed trades."
         ],
         "table": {
           "heading": [
@@ -956,12 +956,12 @@ STUDIES = json.loads(r"""{
       {
         "heading": "Was the market changing?",
         "paragraphs": [
-          "I compared price moves after each actual fill with moves from {plain_bm} New York time. On matched trade dates, the market's ordinary hour-ahead move weakened by {plain_bn} opening widths; the fill-relative move weakened by {plain_bo}. The relative change was +{plain_bp}, with an interval of {plain_bq}.",
-          "The dates were selected by the strategy, and the actual fills came at different times. Neither this comparison nor the market-state analysis established a cause. Dropping the strong discovery year {plain_br} reduced the decline to {plain_bs}. The original edge may have been partly selection luck."
+          "I compared the next-hour move after each actual fill with the next-hour move starting at {plain_bm} New York time. On matched trade dates, both measures weakened in later history. The clock-based move weakened more, but the uncertainty interval for the difference between their declines includes zero.",
+          "The strategy selected these dates, and fills occurred at different times from the clock benchmark. Neither the comparison nor the market-state analysis established why returns fell. Dropping {plain_br}, an unusually strong discovery year, reduced the decline without removing it. Some of the original edge may have been selection luck."
         ],
         "figure": "us500-timing-benchmark.svg",
         "alt": "Five exploratory 60-minute period-change estimates and date-block intervals for clock, fill and paired difference",
-        "caption": "Changes in forward Bid/Ask moves, scaled by the opening width. Some observations extend beyond trade exit; they are price comparisons, not realised returns.",
+        "caption": "Changes in hour-ahead Bid/Ask moves, measured in opening-range widths, with exploratory uncertainty intervals. Some observations extend beyond trade exit; they compare price movement, not realised profit.",
         "sources": [
           "US5M"
         ]
@@ -983,7 +983,7 @@ STUDIES = json.loads(r"""{
     ],
     "verification": [
       "Both datasets reproduce the charts and the displayed return calculations. The private quotes and daily return series are needed to rerun the original backtests and statistical tests.",
-      "I chose the research questions and made the final decisions. Implementation, analysis and test automation were AI-assisted. ORBINDEX is a separate study."
+      "ORBINDEX is a separate study."
     ],
     "expanded": true,
     "reading_paths": [
@@ -1001,7 +1001,7 @@ STUDIES = json.loads(r"""{
     "extension_data": "data/us500-timing-public.json",
     "quick_read": [
       "The cash-open filters looked promising in discovery, but their later returns weakened. The small remaining profit was sensitive to costs.",
-      "In the separate {us} timing study, I tested {plain_ad} configurations and froze {plain_ap} for later evaluation. None qualified. The primary returned {plain_ax} in discovery and {plain_ay} later, after a hypothetical {plain_av} cost per trade.",
+      "In the separate {us} timing study, I tested {plain_ad} configurations and froze {plain_ap} for later evaluation. None passed my statistical screen. Here, R measures returns in units of a trade's initial price risk. After a hypothetical {plain_av} cost per trade, the primary's total went from {plain_ax} in discovery to {plain_ay} later.",
       "The win rate fell from {plain_be} to {plain_bf}, but I couldn't establish why. The proposed future statistical test also failed a synthetic stress test. I closed the study rather than spend another two years collecting data."
     ]
   },
