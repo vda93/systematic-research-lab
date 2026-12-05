@@ -998,7 +998,12 @@ STUDIES = json.loads(r"""{
         "description": "Which opening times worked in discovery, and what happened later."
       }
     ],
-    "extension_data": "data/us500-timing-public.json"
+    "extension_data": "data/us500-timing-public.json",
+    "quick_read": [
+      "The cash-open filters looked promising in discovery, but their later returns weakened. The small remaining profit was sensitive to costs.",
+      "In the separate {us} timing study, I tested {plain_ad} configurations and froze {plain_ap} for later evaluation. None qualified. The primary returned {plain_ax} in discovery and {plain_ay} later, after a hypothetical {plain_av} cost per trade.",
+      "The win rate fell from {plain_be} to {plain_bf}, but I couldn't establish why. The proposed future statistical test also failed a synthetic stress test. I closed the study rather than spend another two years collecting data."
+    ]
   },
   "orbindex": {
     "name": "ORBINDEX",

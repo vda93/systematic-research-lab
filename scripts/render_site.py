@@ -101,6 +101,8 @@ def validate_study(root: Path, slug: str, study: dict, ledger: dict) -> dict[str
         public_text(study[key], values)
     for paragraph in study.get("verification", []):
         public_text(paragraph, values)
+    for paragraph in study.get("quick_read", []):
+        public_text(paragraph, values)
     route_starts = set()
     for route in study.get("reading_paths", []):
         start = route["section"]
@@ -248,14 +250,19 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
     )
     if reading_paths:
         reading_paths = '<nav class="reading-paths" aria-label="Choose a research study">' + reading_paths + '</nav>'
+    summary_title = "In 60 seconds" if study.get("quick_read") else "Decision."
+    summary_paragraphs = "\n".join(
+        f'<p>{public_text(paragraph, values)}</p>'
+        for paragraph in study.get("quick_read", [study["decision"]])
+    )
     html = f"""<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#research">Studies</a>
 <span aria-hidden="true"> / </span><span aria-current="page">{label}</span></nav>
 <article{article_class}><div class="article-head">
 <p class="kicker">Rules, results and research decisions</p>
 <h1>{public_text(study["title"], values)}</h1>
 <p class="lead">{public_text(study["subtitle"], values)}</p>
-<div class="study-summary"><div class="decision-panel"><p><strong>Decision.</strong></p>
-<p>{public_text(study["decision"], values)}</p></div>
+<div class="study-summary"><div class="decision-panel"><p><strong>{summary_title}</strong></p>
+{summary_paragraphs}</div>
 <div class="limitation-panel"><p><strong>Main limitation.</strong></p>
 <p>{public_text(study["caveat"], values)}</p></div></div>
 {reading_paths}</div><div class="article-layout">

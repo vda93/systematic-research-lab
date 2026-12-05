@@ -172,6 +172,19 @@ class SiteRenderingTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
 
+    def test_orb_quick_read_is_short_and_source_bound(self):
+        ledger = json.loads((ROOT / "data/claim-registry.json").read_text(encoding="utf-8"))
+        study = deepcopy(STUDIES["orb-setup-filters"])
+        values = render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
+        summary = " ".join(render_site.public_text(p, values) for p in study["quick_read"])
+        self.assertLessEqual(len(summary.split()), 140)
+        page = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
+        self.assertEqual(page.count("In 60 seconds"), 1)
+        self.assertLess(page.index("In 60 seconds"), page.index('class="reading-paths"'))
+        study["quick_read"].append("Unreviewed return 999.9%")
+        with self.assertRaises(ValueError):
+            render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
+
     def test_dense_figures_have_keyboard_accessible_scroll_regions(self):
         for slug in STUDIES:
             with self.subTest(study=slug):
