@@ -613,6 +613,14 @@ STUDIES = json.loads(r"""{
         "value": "MT5",
         "source": "ORBN1"
       },
+      "native_opening_balance": {
+        "value": "$100,000",
+        "source": "ORBN1"
+      },
+      "native_position_size": {
+        "value": "0.10",
+        "source": "ORBN1"
+      },
       "native_incomplete_date": {
         "value": "October 16, 2025",
         "source": "ORBN1"
@@ -1043,7 +1051,7 @@ STUDIES = json.loads(r"""{
             ]
           ],
           "compact": false,
-          "intro": "{native_tester_name} account results use USD and the tester’s recorded charges. Each run started with a fresh account. OOS A still has an incomplete confirmation window on {native_incomplete_date}. Historical broker net remains unknown."
+          "intro": "{native_tester_name} account results use USD and the tester’s recorded charges. Each run started with {native_opening_balance} and used a fixed position size of {native_position_size} lots. OOS A still has an incomplete confirmation window on {native_incomplete_date}. Historical broker net remains unknown."
         }
       },
       {

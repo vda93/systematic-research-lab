@@ -247,7 +247,7 @@ The cash-open scorecard uses observed natural closes in raw price R. Quoted spre
 
 #### Cash-open MT5 account performance
 
-MT5 account results use USD and the tester’s recorded charges. Each run started with a fresh account. OOS A still has an incomplete confirmation window on October 16, 2025. Historical broker net remains unknown. [ORBN1](../docs/evidence.md#orbn1)
+MT5 account results use USD and the tester’s recorded charges. Each run started with $100,000 and used a fixed position size of 0.10 lots. OOS A still has an incomplete confirmation window on October 16, 2025. Historical broker net remains unknown. [ORBN1](../docs/evidence.md#orbn1)
 
 | Tester account metric | Discovery | OOS A | OOS B |
 | --- | --- | --- | --- |
