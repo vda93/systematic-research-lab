@@ -134,13 +134,23 @@
 <tr><td>Expected payoff (R/trade)</td><td>+0.187</td><td>+0.063</td><td>+0.056</td></tr>
 <tr><td>Max closed-trade drawdown</td><td>23.90R</td><td>9.13R</td><td>7.07R</td></tr>
 </tbody></table></section>
+<h3>Cash-open MT5 account performance</h3>
+<p>MT5 account results use USD and the tester’s recorded charges. Each run started with a fresh account. OOS A still has an incomplete confirmation window on October 16, 2025. Historical broker net remains unknown.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="Cash-open MT5 account performance"><table>
+<thead><tr><th scope="col">Tester account metric</th><th scope="col">Discovery</th><th scope="col">OOS A</th><th scope="col">OOS B</th></tr></thead><tbody>
+<tr><td>Simulated net profit</td><td>$118.77</td><td>$1.51</td><td>$13.38</td></tr>
+<tr><td>Profit factor</td><td>1.35</td><td>1.02</td><td>1.24</td></tr>
+<tr><td>Expected payoff per trade</td><td>$0.32</td><td>$0.02</td><td>$0.33</td></tr>
+<tr><td>Max equity drawdown</td><td>$49.66 (0.05%)</td><td>$21.61 (0.02%)</td><td>$18.56 (0.02%)</td></tr>
+</tbody></table></section>
 <figure class="figure-block">
 <p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
 <section class="figure-scroll" tabindex="0" aria-label="Figure: How much profit survived costs?">
 <a class="chart" href="plots/orb-setup-filters-cost-sensitivity.svg"><img src="plots/orb-setup-filters-cost-sensitivity.svg" width="1120" height="700" alt="The positive observed closed-trade scenario total disappears as hypothetical extra cost per fill side increases" loading="lazy"></a>
 </section>
 <figcaption>Break-even extra cost was about 0.0233R per fill side. The calculation holds the observed trades fixed. <a href="plots/orb-setup-filters-cost-sensitivity.svg">Open full-size figure</a></figcaption></figure>
-<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#orbf1">Discovery and filter comparisons</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#orbf2">Later historical evaluation</a></p>
+<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#orbf1">Discovery and filter comparisons</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#orbf2">Later historical evaluation</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#orbn1">MT5 report recovery</a></p>
 </section><section id="section-7">
 <h2>Why I stopped the first study</h2>
 <p>I kept the rules fixed and did not promote any setup. The remaining positive result had too little margin for costs.</p>
@@ -188,7 +198,7 @@
 <h2>The primary did not hold up</h2>
 <p>The primary went from +49.67R after the cost debit to -3.51R in later history. Both baskets also lost after the debit (-25.82R and -45.00R). Their totals combine weighted standalone results, with no shared-account replay.</p>
 <p>The primary&#x27;s later mean was -0.00350R per nominal origin date. The reported 95% interval was [-0.04048, +0.03384]. It includes both positive and negative means, so the strategy did not qualify; its true expectancy remains uncertain.</p>
-<p>The table uses raw price R, before the extra debit. The cost-adjusted totals above show why the candidate did not qualify. Full payoff, recovery and other diagnostics are in the research record; broker-net returns and account equity drawdown remain unknown.</p>
+<p>The table uses raw price R, before the extra debit. The cost-adjusted totals above show why the candidate did not qualify. Comparable MT5 account metrics are unavailable because native parity with the frozen R1 strategy was never established.</p>
 <p class="table-note">On small screens, scroll sideways to see every column.</p>
 <section class="table-scroll" tabindex="0" aria-label="Full-day timing primary performance by period"><table>
 <thead><tr><th scope="col">Primary metric</th><th scope="col">Discovery</th><th scope="col">Historical OOS</th></tr></thead><tbody>
@@ -205,7 +215,7 @@
 <a class="chart" href="plots/us500-timing-annual.svg"><img src="plots/us500-timing-annual.svg" width="1120" height="720" alt="Annual raw and extra-debit price-risk totals for the unchanged primary candidate" loading="lazy"></a>
 </section>
 <figcaption>Annual totals by signal-origin year. Boundary years are partial. The cost debit is hypothetical. <a href="plots/us500-timing-annual.svg">Open full-size figure</a></figcaption></figure>
-<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#us5d">US500 timing discovery</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#us5o">Frozen later evaluation</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#us5m">Failure-mechanism diagnosis</a></p>
+<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#us5d">US500 timing discovery</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#us5o">Frozen later evaluation</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#orbn1">MT5 report recovery</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#us5m">Failure-mechanism diagnosis</a></p>
 </section><section id="section-12">
 <h2>Why did returns fall?</h2>
 <p>I checked the original trades. The win rate dropped from 45.22% to 40.00%. Signals and fills per calendar date had actually increased, and average winning and losing trade sizes changed very little.</p>

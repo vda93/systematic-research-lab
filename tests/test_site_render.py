@@ -227,6 +227,48 @@ class SiteRenderingTests(unittest.TestCase):
         self.assertIsNone(data["cash_open"]["periods"][1]["cost_daily_r_sharpe"])
         self.assertIsNone(data["cash_open"]["periods"][2]["payoff_ratio"])
 
+    def test_native_account_scorecard_matches_recovered_aggregates(self):
+        data = json.loads((ROOT / "data/orb-primary-scorecards.json").read_text(encoding="utf-8"))
+        page = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
+        native = data["native_mt5"]
+        self.assertIsNone(native["historical_broker_net_usd"])
+        self.assertEqual(native["timing"]["status"], "BLOCKED_NATIVE_R1_PARITY")
+        self.assertEqual([row["account_metrics"] for row in native["timing"]["periods"]], [None, None])
+        cohorts = native["cash_open"]["periods"]
+        self.assertEqual([cohort["period"] for cohort in cohorts], ["Discovery", "OOS A", "OOS B"])
+        self.assertTrue(native["cash_open"]["independent_account_initialization"])
+        self.assertEqual(cohorts[1]["incomplete_confirmation_dates"], ["2025-10-16"])
+        self.assertEqual((cohorts[1]["supported_days"], cohorts[1]["eligible_days"]), (186, 187))
+        table_start = page.index('aria-label="Cash-open MT5 account performance"')
+        table = page[table_start:page.index("</table>", table_start)]
+        self.assertEqual(table.count("<tbody>"), 1)
+        self.assertEqual(table.split("<tbody>")[1].count("<tr>"), 4)
+        for cohort, price_r in zip(cohorts, data["cash_open"]["periods"], strict=True):
+            row = cohort["account_metrics"]
+            trades = row["total_trades"]
+            net = row["total_net_profit_usd"]
+            gross_win, gross_loss = row["gross_profit_usd"], abs(row["gross_loss_usd"])
+            self.assertEqual(trades, price_r["n"])
+            self.assertEqual(row["total_trading_deals"], 2 * trades)
+            self.assertEqual(row["winning_trades"] + row["losing_trades"], trades)
+            self.assertAlmostEqual(net, gross_win - gross_loss, places=2)
+            self.assertAlmostEqual(net, sum(row[f"recorded_{key}_usd"]
+                for key in ("profit", "commission", "swap", "fee")), places=2)
+            self.assertAlmostEqual(row["profit_factor"], gross_win / gross_loss, places=2)
+            self.assertAlmostEqual(row["expected_payoff_usd"], net / trades, places=2)
+            self.assertAlmostEqual(row["mt5_recovery_factor"], net / row["equity_dd_maximal_usd"], places=2)
+            self.assertAlmostEqual(row["realised_cash_reward_risk"],
+                (gross_win / row["winning_trades"]) / (gross_loss / row["losing_trades"]), places=4)
+        rows = table.split("<tbody>")[1].split("</tr>")[:4]
+        for i, cohort in enumerate(cohorts, start=2):
+            row = cohort["account_metrics"]
+            expected = (
+                f'${row["total_net_profit_usd"]:.2f}', f'{row["profit_factor"]:.2f}',
+                f'${row["expected_payoff_usd"]:.2f}',
+                f'${row["equity_dd_maximal_usd"]:.2f} ({row["equity_dd_at_maximal_pct"]:.2f}%)',
+            )
+            self.assertEqual(tuple(item.split("<td>")[i].split("</td>")[0] for item in rows), expected)
+
     def test_dense_figures_have_keyboard_accessible_scroll_regions(self):
         for slug in STUDIES:
             with self.subTest(study=slug):

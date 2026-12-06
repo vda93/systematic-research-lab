@@ -236,43 +236,38 @@ The two primary configurations retain their original definitions and cost assump
 
 | Primary metric | Discovery | Later A | Later B |
 | --- | --- | --- | --- |
-| Natural closes | 377 | 74 | 40 |
+| Trade count | 377 | 74 | 40 |
 | Win rate | 47.21% | 43.24% | 42.50% |
 | Raw total R | +70.55R | +4.69R | +2.22R |
-| Commission-scenario total | +63.74R | +3.54R | +1.78R |
-| Profit factor, raw | 1.348 | 1.101 | 1.095 |
-| Expected payoff, raw / commission scenario | +0.187 / +0.169R | +0.063 / +0.048R | +0.056 / +0.044R |
-| Closed-trade drawdown, raw | 23.90R | 9.13R | 7.07R |
-| Quote-marked drawdown, raw | 24.46R | 9.76R | 7.65R |
-| Daily R Sharpe proxy, commission scenario | 1.135 | Not available | 0.283 |
-| Recovery, raw | 2.952 | 0.514 | 0.314 |
-| Planned reward/risk | 1.50:1 | 1.50:1 | 1.50:1 |
-| Realised average win/loss | 1.507:1 | Not available | Not available |
+| Profit factor | 1.348 | 1.101 | 1.095 |
+| Expected payoff (R/trade) | +0.187 | +0.063 | +0.056 |
+| Max closed-trade drawdown | 23.90R | 9.13R | 7.07R |
 
-The cash-open primary uses the original observed natural closes. Its gross closed-trade and source-quote-marked drawdowns are measured in R, not account balance or equity. The cost scenario uses the published commission assumption. Later A has incomplete daily coverage, and the later compact receipts do not establish individual losing-trade counts or realised average payoff ratios. The cohorts remain separate. Historical broker net is unknown. [ORBF1](../docs/evidence.md#orbf1) · [ORBF2](../docs/evidence.md#orbf2)
+The cash-open scorecard uses observed natural closes in raw price R. Quoted spread is reflected in these returns. The published commission scenario, quote-marked drawdown and daily R Sharpe proxy are available in the appendix and dataset. [ORBF1](../docs/evidence.md#orbf1) · [ORBF2](../docs/evidence.md#orbf2)
+
+#### Cash-open MT5 account performance
+
+MT5 account results use USD and the tester’s recorded charges. Each run started with a fresh account. OOS A still has an incomplete confirmation window on October 16, 2025. Historical broker net remains unknown. [ORBN1](../docs/evidence.md#orbn1)
+
+| Tester account metric | Discovery | OOS A | OOS B |
+| --- | --- | --- | --- |
+| Simulated net profit | $118.77 | $1.51 | $13.38 |
+| Profit factor | 1.35 | 1.02 | 1.24 |
+| Expected payoff per trade | $0.32 | $0.02 | $0.33 |
+| Max equity drawdown | $49.66 (0.05%) | $21.61 (0.02%) | $18.56 (0.02%) |
 
 ### Full-day timing primary
 
 | Primary metric | Discovery | Historical OOS |
 | --- | --- | --- |
-| Natural closes | 418 | 320 |
+| Trade count | 418 | 320 |
 | Win rate | 45.22% | 40.00% |
 | Raw total R | +70.57R | +12.49R |
-| After 0.05R per trade | +49.67R | -3.51R |
-| Profit factor, raw / after debit | 1.301 / 1.202 | 1.064 / 0.983 |
-| Expected payoff, raw / after debit | +0.169 / +0.119R | +0.039 / -0.011R |
-| Closed-trade drawdown, raw / after debit | 15.56 / 18.68R | 12.22 / 16.11R |
-| Daily R Sharpe proxy, raw / after debit | 1.317 / 0.930 | 0.321 / -0.090 |
-| Recovery, raw / after debit | 4.537 / 2.659 | 1.022 / -0.218 |
-| Average winning trade, raw | 1.616R | 1.626R |
-| Average losing trade magnitude, raw | 1.025R | 1.019R |
-| Realised average win/loss | 1.576:1 | 1.596:1 |
-| Mean entry reward/risk geometry | 1.612:1 | 1.619:1 |
-| Quote-marked drawdown | Not available | Not available |
+| Profit factor | 1.301 | 1.064 |
+| Expected payoff (R/trade) | +0.169 | +0.039 |
+| Max closed-trade drawdown | 15.56R | 12.22R |
 
-The timing primary uses raw price R and the illustrative per-trade cost debit. Drawdown follows the exit-ordered closed-trade series. No quote-marked account equity curve or historical broker-net result is established. The payoff ratio is the observed average winner divided by the average losing magnitude; entry geometry measures the target relative to the actual initial risk. [US5D](../docs/evidence.md#us5d) · [US5O](../docs/evidence.md#us5o) · [US5M](../docs/evidence.md#us5m)
-
-The daily R Sharpe proxy uses calendar-date outcomes for the timing study and eligible-session outcomes for the cash-open study. It assumes a zero benchmark and annualises the mean divided by sample standard deviation, without adjusting for serial dependence. It is descriptive, not an account-return Sharpe or an additional promotion test.
+The timing scorecard uses the original Python quote replay. The separate per-trade cost scenario and other price-R diagnostics remain in the dataset. Comparable MT5 account metrics are unavailable because native parity with the frozen timing R1 strategy was never established. [US5D](../docs/evidence.md#us5d) · [US5O](../docs/evidence.md#us5o) · [US5M](../docs/evidence.md#us5m) · [ORBN1](../docs/evidence.md#orbn1)
 
 ## What readers can reproduce
 
@@ -282,4 +277,4 @@ This is a separate study from [ORBINDEX](orbindex.md). I directed the research q
 
 The [timing-search aggregate](../data/us500-timing-public.json) and [renderer](../scripts/render_us500_timing.py) reproduce the extension's figures. Original strategy replay, date-block inference and Monte Carlo calibration require retained private evidence.
 
-*Presentation revised 4 December 2026; all original research outcomes unchanged.*
+*Presentation revised 6 December 2026. The original research conclusions stand.*

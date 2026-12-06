@@ -229,16 +229,95 @@ Public JSON preserves the rounded discovery surface (milli-R), the complete froz
 
 ## Primary scorecard methods
 
-The [scorecards](../data/orb-primary-scorecards.json) contain aggregate inputs and derived statistics for the previously frozen cash-open primary and timing primary. All five source archive SHA-256 digests and eleven selected member hashes were checked against the retained original packages and their manifests; exact member pins are in the scorecard file. The extraction reconciled 738 timing trade outcomes and 2,403 nominal origin-date outcomes to the discovery and later reports. Both timing periods' raw profit factors and exit-ordered closed-trade drawdowns matched the report; the later 0.05R-debit profit factor and drawdown matched as well. The discovery debit metrics were calculated from its original closes with the same deduction, without changing entry or exit rules. The later outcome history is spent. [US5D](../docs/evidence.md#us5d) · [US5O](../docs/evidence.md#us5o) · [US5M](../docs/evidence.md#us5m).
+The [scorecards](../data/orb-primary-scorecards.json) contain aggregate inputs and derived statistics for the previously frozen cash-open primary and timing primary. The price-R verification checked all five source archive SHA-256 digests and eleven selected member hashes against the retained original packages and their manifests; exact member pins are in the scorecard file. The extraction reconciled 738 timing trade outcomes and 2,403 nominal origin-date outcomes to the discovery and later reports. Both timing periods' raw profit factors and exit-ordered closed-trade drawdowns matched the report; the later 0.05R-debit profit factor and drawdown matched as well. The discovery debit metrics were calculated from its original closes with the same deduction, without changing entry or exit rules. The later outcome history is spent. [US5D](../docs/evidence.md#us5d) · [US5O](../docs/evidence.md#us5o) · [US5M](../docs/evidence.md#us5m).
 
-For the cash-open primary, the 377 native discovery closes reconcile to the original summary. The eligible calendar of 1,278 dates includes the flagged zero recorded execution convention; the full-calendar daily series was rebuilt from the qualified commission scenario trade ledger and checked against every row of the 1,257-date common-calendar subset. The later receipt reports 74 and 40 natural closes for A and B, with 186/187 and 148/148 known daily outcomes. Only B supports a complete later daily Sharpe proxy. The compact later receipt lacks individual losing-trade counts and payoff magnitudes, so the realised average win/loss ratios remain null. The fixed planned target remains 1.5R. Observed natural-close totals from A are not a full-cohort result. [ORBF1](../docs/evidence.md#orbf1) · [ORBF2](../docs/evidence.md#orbf2).
+For the cash-open primary, the 377 native discovery closes reconcile to the original summary. The eligible calendar of 1,278 dates includes the flagged zero recorded execution convention; the full-calendar daily series was rebuilt from the qualified commission scenario trade ledger and checked against every row of the 1,257-date common-calendar subset. The later receipt reports 74 and 40 natural closes for A and B, with 186/187 and 148/148 known daily outcomes. Only B supports a complete later daily Sharpe proxy. The original compact later receipt lacked individual losing-trade counts and payoff magnitudes, so later realised average win/loss ratios remain null in the price-R scorecard. The fixed planned target remains 1.5R. Observed natural-close totals from A are not a full-cohort result. [ORBF1](../docs/evidence.md#orbf1) · [ORBF2](../docs/evidence.md#orbf2).
 
 ### Definitions and comparability
 
 - Raw total price R is the sum of the signed, initial-risk-normalised outcomes of natural closes. Expected payoff is total R divided by the number of closes, and win rate is strictly positive outcomes divided by all closes. Profit factor is positive R divided by absolute negative R.
 - Cost-adjusted total and expected payoff use the original commission scenario for cash-open and the hypothetical 0.05R deduction per close for timing. The two cost models are distinct. Neither is historical all-in broker net.
-- Closed-trade drawdown starts at zero and is the largest peak-to-trough decline in cumulative R ordered by exit. Recovery is total R divided by drawdown on the same basis. Negative recovery is possible. The quote-marked cash-open series includes open positions valued at source quotes and excludes fees and financing. It is not an account equity curve. No corresponding exact quote-marked timing drawdown is available; extrema alone cannot recover it. Balance and equity drawdowns in currency or percentage, and actual broker-net P&L, remain unknown.
+- Closed-trade drawdown starts at zero and is the largest peak-to-trough decline in cumulative R ordered by exit. Recovery is total R divided by drawdown on the same basis. Negative recovery is possible. The quote-marked cash-open series includes open positions valued at source quotes and excludes fees and financing. It is not an account equity curve. No corresponding exact quote-marked timing drawdown is available; extrema alone cannot recover it. The cash-open simulator’s balance and equity drawdowns use a separate USD account basis. Historical broker-net P&L remains unknown.
 - The realised average win/loss ratio divides mean positive R by absolute mean negative R; the timing entry-geometry ratio averages actual entry-to-target distance relative to initial risk before execution effects. These differ from one another and from the fixed cash-open planned target.
-- Daily R Sharpe proxy = mean daily R / sample standard deviation times the square root of the annualisation factor. Timing uses 365 civil origin dates per year, including known zero-action dates. Cash-open uses 252 eligible sessions per year and the original entry-date attribution. Cash-open discovery keeps flagged no-data dates as zero recorded contribution; later incomplete data are not imputed. The zero benchmark and square-root scaling are descriptive conventions, without serial-dependence correction. The full account-return Sharpe is unavailable; the proxy is not a new significance test. Do not compare the two studies' proxies as if they shared identical risk or calendar assumptions.
+- Daily R Sharpe proxy = mean daily R / sample standard deviation times the square root of the annualisation factor. Timing uses 365 civil origin dates per year, including known zero-action dates. Cash-open uses 252 eligible sessions per year and the original entry-date attribution. Cash-open discovery keeps flagged no-data dates as zero recorded contribution; later incomplete data are not imputed. The zero benchmark and square-root scaling are descriptive conventions, without serial-dependence correction. The cash-open MT5 Sharpe is a separate report statistic, and the timing strategy has no qualified MT5 Sharpe. Do not compare the two studies' proxies as if they shared identical risk or calendar assumptions.
 
-The scorecards expose sample means, sample deviations, counts, total R, reported drawdowns and payoff summaries so arithmetic ratios can be checked from public aggregates. Reproducing the drawdown path, daily moments, and trade signs from original events still requires retained private records. No new strategy replay was performed. All original strategy outcomes, figures and conclusions are unchanged.
+The scorecards expose sample means, sample deviations, counts, total R, reported drawdowns and payoff summaries so arithmetic ratios can be checked from public aggregates. Reproducing the drawdown path, daily moments, and trade signs from original events still requires retained private records. The publication update used recovered reports and the original price-R records.
+
+
+### Recovered cash-open MT5 accounts
+
+Three authenticated Strategy Tester reports cover the frozen cash-open primary, each independently initialized in USD with $100,000, a fixed 0.10 lots, 1:100 leverage and Model 4 real ticks. Their trade lifecycles reconcile with the corresponding original natural-close ledgers. OOS A retains incomplete confirmation coverage on 16 October 2025 (186 of 187 eligible dates). OOS B covers 148 of 148 eligible dates. Drawdowns and Sharpe ratios describe each account separately. Historical broker net remains unknown for both strategies. [Original later observation](../docs/evidence.md#orbf2) · [Report recovery](../docs/evidence.md#orbn1).
+
+| Tester account metric | Discovery | OOS A | OOS B |
+| --- | --- | --- | --- |
+| Initial balance (USD) | 100000.00 | 100000.00 | 100000.00 |
+| Simulated net profit (USD) | 118.77 | 1.51 | 13.38 |
+| Gross profit (USD) | 459.96 | 89.84 | 69.25 |
+| Gross loss (USD) | -341.19 | -88.33 | -55.87 |
+| Profit factor | 1.35 | 1.02 | 1.24 |
+| Expected payoff (USD/trade) | 0.32 | 0.02 | 0.33 |
+| MT5 Sharpe ratio | 4.18 | 0.26 | 2.18 |
+| MT5 recovery factor | 2.39 | 0.07 | 0.72 |
+| Closed trades | 377 | 74 | 40 |
+| Trading deals | 754 | 148 | 80 |
+| Winning trades | 178 | 32 | 17 |
+| Losing trades | 199 | 42 | 23 |
+| Win rate (%) | 47.21 | 43.24 | 42.50 |
+| Average winner (USD) | 2.58 | 2.81 | 4.07 |
+| Average loser (USD) | -1.71 | -2.10 | -2.43 |
+| Maximal balance drawdown (USD) | 48.18 | 20.06 | 15.69 |
+| Balance drawdown at USD maximum (%) | 0.05 | 0.02 | 0.02 |
+| Relative balance drawdown (%) | 0.05 | 0.02 | 0.02 |
+| Balance drawdown at percentage maximum (USD) | 48.18 | 20.06 | 15.69 |
+| Maximal equity drawdown (USD) | 49.66 | 21.61 | 18.56 |
+| Equity drawdown at USD maximum (%) | 0.05 | 0.02 | 0.02 |
+| Relative equity drawdown (%) | 0.05 | 0.02 | 0.02 |
+| Equity drawdown at percentage maximum (USD) | 49.66 | 21.61 | 18.56 |
+| Deal profit before charges (USD) | 138.44 | 4.40 | 17.22 |
+| Recorded commission (USD) | 0.00 | 0.00 | 0.00 |
+| Recorded swap (USD) | -19.67 | -2.89 | -3.84 |
+| Recorded fee (USD) | 0.00 | 0.00 | 0.00 |
+| Realised cash reward/risk | 1.507151 | 1.334937 | 1.676950 |
+
+The net result reconciles to deal profit plus recorded commission, swap and fees. The tester recorded swaps and zero commission and fees. Profit factor divides profitable position cash by the magnitude of losing position cash. Expected payoff divides net profit by reported trades. Realised cash reward/risk divides the mean winning cash result by the magnitude of the mean losing cash result before rounding the two means. These are separate from the price-R measures and the hypothetical commission scenario. [Report recovery](../docs/evidence.md#orbn1).
+
+The maximal drawdown gives the largest peak-to-trough drop in dollars and the percentage at that event. Relative drawdown gives the largest percentage drop and the dollar amount at that event. Absolute drawdown measures decline below the opening deposit. The HTML recovery factors in these three reports match net profit divided by maximal equity drawdown at display precision. The MQL5 API’s similarly named statistic uses maximal balance drawdown. Sharpe and equity drawdown are values emitted by the tester. The closed-deal ledger lacks the intratrade observations needed to reconstruct them. [MetaTrader 5 testing report](https://www.metatrader5.com/en/terminal/help/algotrading/testing_report) · [MQL5 testing statistics](https://www.mql5.com/en/docs/constants/environment_state/statistics) · [Report recovery](../docs/evidence.md#orbn1).
+
+#### Additional report diagnostics
+
+The tester labels below are transcribed at reported precision. MFE and MAE are maximum favourable and adverse excursion. The history-quality label describes the tester’s input classification. The original source coverage remains governed by the separate qualification and missing-data records. [MetaTrader 5 testing report](https://www.metatrader5.com/en/terminal/help/algotrading/testing_report) · [Report recovery](../docs/evidence.md#orbn1).
+
+| Tester account metric | Discovery | OOS A | OOS B |
+| --- | --- | --- | --- |
+| Arithmetic holding-period return | 1.0000 (0.00%) | 1.0000 (0.00%) | 1.0000 (0.00%) |
+| Geometric holding-period return | 1.0000 (0.00%) | 1.0000 (0.00%) | 1.0000 (0.00%) |
+| Absolute balance drawdown (USD) | 17.22 | 20.06 | 3.42 |
+| Absolute equity drawdown (USD) | 18.11 | 20.11 | 4.82 |
+| Largest winner (USD) | 7.16 | 6.39 | 6.89 |
+| Largest loser (USD) | -4.87 | -7.49 | -5.30 |
+| Long trades (win rate) | 211 (49.29%) | 41 (41.46%) | 26 (38.46%) |
+| Short trades (win rate) | 166 (44.58%) | 33 (45.45%) | 14 (50.00%) |
+| Losing trades (share) | 199 (52.79%) | 42 (56.76%) | 23 (57.50%) |
+| Longest win streak (USD) | 8 (23.44) | 4 (9.95) | 3 (11.73) |
+| Longest loss streak (USD) | 10 (-20.37) | 7 (-20.06) | 6 (-11.37) |
+| Largest streak profit (trades) | 24.40 (6) | 9.95 (4) | 11.73 (3) |
+| Largest streak loss (trades) | -20.37 (10) | -20.06 (7) | -15.69 (5) |
+| Average win streak | 2 | 2 | 2 |
+| Average loss streak | 2 | 2 | 3 |
+| Shortest holding time | 0:01:04 | 0:02:29 | 0:12:01 |
+| Longest holding time | 70:45:00 | 49:00:23 | 94:42:53 |
+| Average holding time | 7:06:40 | 6:21:24 | 11:18:00 |
+| Correlation (profit, MFE) | 0.72 | 0.73 | 0.75 |
+| Correlation (profit, MAE) | 0.59 | 0.76 | 0.71 |
+| Correlation (MFE, MAE) | 0.0280 | 0.2461 | 0.2853 |
+| Linear regression correlation | 0.83 | 0.38 | 0.58 |
+| Linear regression standard error | 18.37 | 5.19 | 4.35 |
+| Minimum margin level | 1735235.88% | 1519699.85% | 1314068.46% |
+| Z-score (reported probability) | -1.39 (83.55%) | -0.20 (15.85%) | -0.67 (49.71%) |
+| OnTester result | 0 | 0 | 0 |
+| Tester bars | 116387 | 19373 | 16004 |
+| Tester ticks | 53926382 | 27239432 | 32209594 |
+| Tester symbols | 1 | 1 | 1 |
+| Tester history quality label | 100% real ticks | 100% real ticks | 100% real ticks |
+
+Public aggregates support arithmetic checks and reproduction of the displayed scorecards. The original HTML, deal ledgers, tester settings and quote archives stay private. Native parity with the frozen full-day timing R1 implementation was unresolved in both periods, so all timing MT5 account metrics remain unavailable. The existing timing price-R figures still come from the original Python replay. [Machine-readable scorecards](../data/orb-primary-scorecards.json) · [Report recovery](../docs/evidence.md#orbn1).

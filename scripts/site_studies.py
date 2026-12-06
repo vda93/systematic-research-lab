@@ -561,6 +561,66 @@ STUDIES = json.loads(r"""{
         "value": "4 December 2026",
         "source": "US5S"
       },
+      "native_net_discovery": {
+        "value": "$118.77",
+        "source": "ORBN1"
+      },
+      "native_net_oos_a": {
+        "value": "$1.51",
+        "source": "ORBN1"
+      },
+      "native_net_oos_b": {
+        "value": "$13.38",
+        "source": "ORBN1"
+      },
+      "native_pf_discovery": {
+        "value": "1.35",
+        "source": "ORBN1"
+      },
+      "native_pf_oos_a": {
+        "value": "1.02",
+        "source": "ORBN1"
+      },
+      "native_pf_oos_b": {
+        "value": "1.24",
+        "source": "ORBN1"
+      },
+      "native_payoff_discovery": {
+        "value": "$0.32",
+        "source": "ORBN1"
+      },
+      "native_payoff_oos_a": {
+        "value": "$0.02",
+        "source": "ORBN1"
+      },
+      "native_payoff_oos_b": {
+        "value": "$0.33",
+        "source": "ORBN1"
+      },
+      "native_equity_dd_discovery": {
+        "value": "$49.66 (0.05%)",
+        "source": "ORBN1"
+      },
+      "native_equity_dd_oos_a": {
+        "value": "$21.61 (0.02%)",
+        "source": "ORBN1"
+      },
+      "native_equity_dd_oos_b": {
+        "value": "$18.56 (0.02%)",
+        "source": "ORBN1"
+      },
+      "native_tester_name": {
+        "value": "MT5",
+        "source": "ORBN1"
+      },
+      "native_incomplete_date": {
+        "value": "October 16, 2025",
+        "source": "ORBN1"
+      },
+      "timing_revision": {
+        "value": "R1",
+        "source": "ORBN1"
+      },
       "scorecard_a": {
         "value": "377",
         "source": "ORBF1"
@@ -897,7 +957,8 @@ STUDIES = json.loads(r"""{
         "caption": "Break-even extra cost was about {break_even}R per fill side. The calculation holds the observed trades fixed.",
         "sources": [
           "ORBF1",
-          "ORBF2"
+          "ORBF2",
+          "ORBN1"
         ],
         "table": {
           "label": "Cash-open primary performance by period",
@@ -946,6 +1007,43 @@ STUDIES = json.loads(r"""{
             ]
           ],
           "compact": false
+        },
+        "supplemental_table": {
+          "label": "Cash-open {native_tester_name} account performance",
+          "heading": [
+            "Tester account metric",
+            "Discovery",
+            "OOS A",
+            "OOS B"
+          ],
+          "rows": [
+            [
+              "Simulated net profit",
+              "{native_net_discovery}",
+              "{native_net_oos_a}",
+              "{native_net_oos_b}"
+            ],
+            [
+              "Profit factor",
+              "{native_pf_discovery}",
+              "{native_pf_oos_a}",
+              "{native_pf_oos_b}"
+            ],
+            [
+              "Expected payoff per trade",
+              "{native_payoff_discovery}",
+              "{native_payoff_oos_a}",
+              "{native_payoff_oos_b}"
+            ],
+            [
+              "Max equity drawdown",
+              "{native_equity_dd_discovery}",
+              "{native_equity_dd_oos_a}",
+              "{native_equity_dd_oos_b}"
+            ]
+          ],
+          "compact": false,
+          "intro": "{native_tester_name} account results use USD and the tester’s recorded charges. Each run started with a fresh account. OOS A still has an incomplete confirmation window on {native_incomplete_date}. Historical broker net remains unknown."
         }
       },
       {
@@ -1036,7 +1134,7 @@ STUDIES = json.loads(r"""{
         "paragraphs": [
           "The primary went from {plain_ax} after the cost debit to {plain_ay} in later history. Both baskets also lost after the debit ({plain_az} and {plain_ba}). Their totals combine weighted standalone results, with no shared-account replay.",
           "The primary's later mean was {plain_bb} per nominal origin date. The reported {plain_bc} interval was {plain_bd}. It includes both positive and negative means, so the strategy did not qualify; its true expectancy remains uncertain.",
-          "The table uses raw price R, before the extra debit. The cost-adjusted totals above show why the candidate did not qualify. Full payoff, recovery and other diagnostics are in the research record; broker-net returns and account equity drawdown remain unknown."
+          "The table uses raw price R, before the extra debit. The cost-adjusted totals above show why the candidate did not qualify. Comparable {native_tester_name} account metrics are unavailable because native parity with the frozen {timing_revision} strategy was never established."
         ],
         "table": {
           "label": "Full-day timing primary performance by period",
@@ -1085,6 +1183,7 @@ STUDIES = json.loads(r"""{
         "sources": [
           "US5D",
           "US5O",
+          "ORBN1",
           "US5M"
         ]
       },

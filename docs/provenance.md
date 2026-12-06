@@ -18,6 +18,8 @@ The [ORB setup and filter study](../studies/orb-setup-filters.md) is another inv
 
 The [technical appendix](../studies/orb-setup-filters-appendix.md) records the execution admission rule, frozen shortlist, differing missing-data conventions, and statistical specification. Public code reproduces the figures and selected aggregate arithmetic. The reported confidence intervals and adjusted significance tests require the private daily inputs and are not independently reproduced from the released summaries.
 
+The cash-open scorecard supplement transcribes aggregate results from three authenticated MT5 reports. Readers can verify the display and selected account arithmetic from the released dataset. Reconstructing the deal sequence, tester equity path or tester Sharpe requires private source records. The full-day timing scorecard remains based on the original Python quote replay. [Report recovery](evidence.md#orbn1)
+
 ## Publication history and rights
 
 The portfolio includes ORBINDEX, MacroImpulse, and the later ORB setup and filter study. Earlier Git commits preserve the ordinary opening-range, Engulfing Bar Play and NOWICK publications and their research decisions. The [depublication inventory](../archived-public-paths.json) records the retired paths so the [history audit](../scripts/audit_public.py) can still check them.
