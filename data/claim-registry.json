@@ -40,6 +40,17 @@
           "US5M",
           "US5S"
         ]
+      },
+      {
+        "sha256": "4e6b55d01e1de61ca09c0d0f2b4eb7a7f85dd7b788d5a008f737fc86623bfe1c",
+        "kind": "documentation",
+        "source_ids": [
+          "ORBF1",
+          "ORBF2",
+          "US5D",
+          "US5O",
+          "ORBN1"
+        ]
       }
     ],
     "docs/empirical-methods.md": [],
@@ -86,6 +97,28 @@
         "sha256": "434b6a2806c5ad55fc995d82956c2fd57541b583d16e82ba859e1189263ce81f",
         "kind": "historical_report",
         "source_ids": [
+          "ORBF2"
+        ]
+      },
+      {
+        "sha256": "652c66444e7f3561aea51f38155cbf6771d04c88cc5df2b9ba86c6c9934030ea",
+        "kind": "documentation",
+        "source_ids": [
+          "ORBN1"
+        ]
+      },
+      {
+        "sha256": "2ff491880a871245e298472446f1f2e643ed8bd6dfdfa07b0b394dd85d6b3378",
+        "kind": "historical_report",
+        "source_ids": [
+          "ORBN1"
+        ]
+      },
+      {
+        "sha256": "86aaa32fa6ce1c3654cbd633831a92ea2f65c40acfcc7c37e083ad457b978846",
+        "kind": "historical_report",
+        "source_ids": [
+          "ORBN1",
           "ORBF2"
         ]
       },
@@ -428,6 +461,15 @@
         "sha256": "7fe7b63fee74e74a89ffd6b196610e18b5645030bdbb2348d526cc112b0eb836",
         "kind": "documentation",
         "source_ids": []
+      },
+      {
+        "sha256": "f720ff5f12eb437810777f3b97a44069387426d6536c1329de785e1f49d31554",
+        "kind": "documentation",
+        "source_ids": [
+          "ORBN1",
+          "US5D",
+          "US5O"
+        ]
       },
       {
         "sha256": "ee2624cbb4e5a05581e047179f62b3285c42908565fd7b981e29775820058458",
@@ -1457,11 +1499,66 @@
         ]
       },
       {
-        "sha256": "d4aed854ee33a6726294197e1822b1f35e2f331ea46dea525b900754caf45172",
+        "sha256": "34a629cd12a006a9f129173e7497137ea3f8ee8269defde2bfc39eb4ba4c5e2b",
+        "kind": "historical_report",
+        "source_ids": [
+          "ORBF1",
+          "ORBF2"
+        ]
+      },
+      {
+        "sha256": "582dd3fca4bf0e27f9474100cc16ce906da167086b3728e1c7ff779c87050e47",
+        "kind": "methods",
+        "source_ids": [
+          "ORBF1",
+          "ORBF2"
+        ]
+      },
+      {
+        "sha256": "e946c069603bc7407ad9b5901a7daa741ae41bd0bdac9d9a2afae09b7fbabac0",
         "kind": "documentation",
         "source_ids": [
-          "US5S"
+          "ORBN1"
         ]
+      },
+      {
+        "sha256": "af62c3202d2040e2ea51216faeedc06d67f59252a284f6ad548aa4cac7ebd2f1",
+        "kind": "historical_report",
+        "source_ids": [
+          "ORBN1",
+          "ORBF2"
+        ]
+      },
+      {
+        "sha256": "232c46688951284934f139d88609f8612b7aa9298b4c2191aa3641708ed47804",
+        "kind": "historical_report",
+        "source_ids": [
+          "ORBN1"
+        ]
+      },
+      {
+        "sha256": "1fe6fa316bd4da6ec416c8ded3ad9be113dc95aa8b6150b04f5f51ec0520b8d0",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O",
+          "US5M"
+        ]
+      },
+      {
+        "sha256": "66f137164d1f8fe732a9fa077f11eeeb204db589b9d2af55ee0ab6d168dcb248",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O",
+          "US5M",
+          "ORBN1"
+        ]
+      },
+      {
+        "sha256": "3659b6e7c9756d3f31c0cb1e80e013e313494cc52e3cec057e97e5375e0af09d",
+        "kind": "documentation",
+        "source_ids": []
       }
     ],
     "studies/orb-setup-filters-appendix.md": [
@@ -1883,6 +1980,89 @@
           "US5O",
           "US5M",
           "US5S"
+        ]
+      },
+      {
+        "sha256": "7c39e6d2b67de5db50b5457ad3fe1b58779c6314996d88c32982ab98a3e42b08",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O",
+          "US5M",
+          "ORBF1",
+          "ORBF2"
+        ]
+      },
+      {
+        "sha256": "e95e45bca832d2523512b10371bc8f1195f3496a1906ceb23bbaf11d63fd9c15",
+        "kind": "historical_report",
+        "source_ids": [
+          "ORBF1",
+          "ORBF2"
+        ]
+      },
+      {
+        "sha256": "f0c6c946a9da0a0aaa7414ff33dc86e74fd21f09c3ba0c4eef9531266df9437c",
+        "kind": "methods",
+        "source_ids": [
+          "ORBF1",
+          "ORBF2",
+          "US5D",
+          "US5O",
+          "US5M",
+          "ORBN1"
+        ]
+      },
+      {
+        "sha256": "321cb3102ff6c5caa27b69c02bbe28373fd01cd57c4c0118907846cd67aca4e6",
+        "kind": "documentation",
+        "source_ids": [
+          "ORBN1"
+        ]
+      },
+      {
+        "sha256": "9e208d27076a461ce5013528a240c88680ba84abd564e761480a06f8bfe4aff1",
+        "kind": "historical_report",
+        "source_ids": [
+          "ORBN1",
+          "ORBF2"
+        ]
+      },
+      {
+        "sha256": "482628bb4b74a898fef37fbadd2956efc5f6dee7ed8801980e330d89728585f5",
+        "kind": "historical_report",
+        "source_ids": [
+          "ORBN1"
+        ]
+      },
+      {
+        "sha256": "2e7ecab0ac8faebd122914e793c8ad7412126d36e42c6d8701a28fc841a29ff2",
+        "kind": "methods",
+        "source_ids": [
+          "ORBN1"
+        ]
+      },
+      {
+        "sha256": "85cd307a5a9e8e2894e4bbf1d98e50655900cb1ecf4bc79bab0523615347a4ff",
+        "kind": "methods",
+        "source_ids": [
+          "ORBN1"
+        ]
+      },
+      {
+        "sha256": "e0e2695314ad64702c59785792e1686190bb788f129d1bc7d3c6db6abbbc897b",
+        "kind": "historical_report",
+        "source_ids": [
+          "ORBN1"
+        ]
+      },
+      {
+        "sha256": "24c07fc4be409a580f4af6d80908de0f9733c6f8cc66f1fe6e26dfae0f823870",
+        "kind": "documentation",
+        "source_ids": [
+          "ORBN1",
+          "US5D",
+          "US5O"
         ]
       }
     ]
@@ -2358,6 +2538,13 @@
       "disclosure": "approved",
       "evidence_kind": "historical",
       "sample_role": "later_partial_and_missing"
+    },
+    {
+      "id": "ORBN1",
+      "kind": "retained_private_report",
+      "disclosure": "approved",
+      "evidence_kind": "historical",
+      "sample_role": "retrospective_spent"
     },
     {
       "id": "US5D",

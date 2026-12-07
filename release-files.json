@@ -12,6 +12,7 @@
   "data/block-means-benchmark.json",
   "data/claim-registry.json",
   "data/macro-public.json",
+  "data/orb-primary-scorecards.json",
   "data/orb-setup-filters-public.json",
   "data/orbindex-public.json",
   "data/us500-timing-public.json",

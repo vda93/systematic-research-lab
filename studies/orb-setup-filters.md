@@ -228,6 +228,47 @@ After reviewing these results, I closed the US500 timing branch on 4 December 20
 
 [US5S](../docs/evidence.md#us5s)
 
+## Primary strategy performance scorecards
+
+The two primary configurations retain their original definitions and cost assumptions. [Machine-readable scorecards](../data/orb-primary-scorecards.json) · [Metric definitions and source checks](orb-setup-filters-appendix.md#primary-scorecard-methods).
+
+### Cash-open primary
+
+| Primary metric | Discovery | Later A | Later B |
+| --- | --- | --- | --- |
+| Trade count | 377 | 74 | 40 |
+| Win rate | 47.21% | 43.24% | 42.50% |
+| Raw total R | +70.55R | +4.69R | +2.22R |
+| Profit factor | 1.348 | 1.101 | 1.095 |
+| Expected payoff (R/trade) | +0.187 | +0.063 | +0.056 |
+| Max closed-trade drawdown | 23.90R | 9.13R | 7.07R |
+
+The cash-open scorecard uses observed natural closes in raw price R. Quoted spread is reflected in these returns. The published commission scenario, quote-marked drawdown and daily R Sharpe proxy are available in the appendix and dataset. [ORBF1](../docs/evidence.md#orbf1) · [ORBF2](../docs/evidence.md#orbf2)
+
+#### Cash-open MT5 account performance
+
+MT5 account results use USD and the tester’s recorded charges. Each run started with $100,000 and used a fixed position size of 0.10 lots. OOS A still has an incomplete confirmation window on October 16, 2025. Historical broker net remains unknown. [ORBN1](../docs/evidence.md#orbn1)
+
+| Tester account metric | Discovery | OOS A | OOS B |
+| --- | --- | --- | --- |
+| Simulated net profit | $118.77 | $1.51 | $13.38 |
+| Profit factor | 1.35 | 1.02 | 1.24 |
+| Expected payoff per trade | $0.32 | $0.02 | $0.33 |
+| Max equity drawdown | $49.66 (0.05%) | $21.61 (0.02%) | $18.56 (0.02%) |
+
+### Full-day timing primary
+
+| Primary metric | Discovery | Historical OOS |
+| --- | --- | --- |
+| Trade count | 418 | 320 |
+| Win rate | 45.22% | 40.00% |
+| Raw total R | +70.57R | +12.49R |
+| Profit factor | 1.301 | 1.064 |
+| Expected payoff (R/trade) | +0.169 | +0.039 |
+| Max closed-trade drawdown | 15.56R | 12.22R |
+
+The timing scorecard uses the original Python quote replay. The separate per-trade cost scenario and other price-R diagnostics remain in the dataset. Comparable MT5 account metrics are unavailable because native parity with the frozen timing R1 strategy was never established. [US5D](../docs/evidence.md#us5d) · [US5O](../docs/evidence.md#us5o) · [US5M](../docs/evidence.md#us5m) · [ORBN1](../docs/evidence.md#orbn1)
+
 ## What readers can reproduce
 
 The [released aggregates](../data/orb-setup-filters-public.json) and [renderer](../scripts/render_orb_setup_filters.py) rebuild the charts, paired summaries, and displayed cost arithmetic. They do **not** reproduce the reported bootstrap inference without the private daily series, or the market experiments without private quote, trade, and implementation records. [Reproducibility boundary](orb-setup-filters-appendix.md#evidence-and-reproducibility).
@@ -236,4 +277,4 @@ This is a separate study from [ORBINDEX](orbindex.md). I directed the research q
 
 The [timing-search aggregate](../data/us500-timing-public.json) and [renderer](../scripts/render_us500_timing.py) reproduce the extension's figures. Original strategy replay, date-block inference and Monte Carlo calibration require retained private evidence.
 
-*Presentation revised 4 December 2026; all original research outcomes unchanged.*
+*Presentation revised 6 December 2026. The original research conclusions stand.*

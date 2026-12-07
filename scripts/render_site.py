@@ -88,8 +88,12 @@ def validate_study(root: Path, slug: str, study: dict, ledger: dict) -> dict[str
             public_text(section["chapter"], values)
         if "caption" in section:
             public_text(section["caption"], values)
-        if "table" in section:
-            table = section["table"]
+        for table_key in ("table", "supplemental_table"):
+            if table_key not in section:
+                continue
+            table = section[table_key]
+            if "intro" in table:
+                public_text(table["intro"], values)
             if "label" in table:
                 public_text(table["label"], values)
             if "compact" in table and not isinstance(table["compact"], bool):
@@ -183,10 +187,15 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
         parts.append(f'<h2>{heading}</h2>')
         parts.extend(f'<p>{public_text(paragraph, values)}</p>'
                      for paragraph in section["paragraphs"])
-        if "table" in section:
-            table = section["table"]
+        for table_key in ("table", "supplemental_table"):
+            if table_key not in section:
+                continue
+            table = section[table_key]
             table_label = public_text(table.get("label", section["heading"]), values)
             table_class = ' class="compact-table"' if table.get("compact", False) else ""
+            if "intro" in table:
+                parts.append(f'<h3>{table_label}</h3>')
+                parts.append(f'<p>{public_text(table["intro"], values)}</p>')
             if study.get("expanded", False) and not table.get("compact", False):
                 parts.append('<p class="table-note">On small screens, scroll sideways to see every column.</p>')
             parts.append(f'<section class="table-scroll" tabindex="0" aria-label="{table_label}">'
@@ -211,6 +220,7 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
             "IX3": "Later-period results", "IX4": "Follow-up analysis",
             "B08": "Execution rules", "B09": "Historical baseline",
             "ORBF1": "Discovery and filter comparisons", "ORBF2": "Later historical evaluation",
+            "ORBN1": "MT5 report recovery",
             "US5D": "US500 timing discovery", "US5O": "Frozen later evaluation",
             "US5M": "Failure-mechanism diagnosis", "US5S": "Synthetic calibration and closure",
         }

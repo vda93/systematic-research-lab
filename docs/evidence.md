@@ -22,6 +22,12 @@ The supplied 276,055-byte archive passed CRC and duplicate-member checks; all 99
 
 The revised [case study](../studies/orb-setup-filters.md) and [appendix](../studies/orb-setup-filters-appendix.md) preserve those outcomes. The appendix makes the frozen candidate selection reasons, separate natural-close and complete-day observation sets, hypothetical extra-cost arithmetic, and statistical specification explicit. Released aggregates reproduce selected arithmetic and figures; the reported bootstrap intervals and adjusted p-values still require the private daily inputs.
 
+## ORBN1
+
+**Cash-open primary MT5 report recovery.** Retained review ZIP SHA-256 `040793e442dbd8f748bf4750002dbe23305fbfe82e0703c0f412de5a13bfa3a4`. CRC checks passed for all 32 members. All 31 files declared by the internal manifest matched their hashes and byte counts. The recovered aggregate metric table SHA-256 is `d80400909d2ca4d01d9d32cf5c0938c5be92188989834e7b2394d0ee77d63fdc`. The scorecard records the member digests for the metric definitions, reconciliation, qualification, run manifest and original report-label extract. [Member pins and aggregates](../data/orb-primary-scorecards.json).
+
+The recovery matched 377 discovery, 74 OOS A and 40 OOS B native trades to the original natural closes. OOS A still has incomplete confirmation on 16 October 2025. The three simulated USD accounts preserve independent initializations and recorded tester swaps. Historical broker net remains unknown. The timing source records `BLOCKED_NATIVE_R1_PARITY` for both periods. The release contains aggregate values and digests. The reports, ledgers and source archives remain private. [Native methods and diagnostics](../studies/orb-setup-filters-appendix.md#recovered-cash-open-mt5-accounts).
+
 ## IX1
 
 **ORBINDEX 24-hour discovery, 2020–2023.** The private EXP-ORBINDEX-002 protocol and immutable review package supply the 3,456-cell enumeration, valid/invalid classifications, DE30/JP/UK positive-cell counts, six regions and ten rectangle memberships and hypothetical cost-debit stress. Source ZIP SHA-256: `659fac1dee8fa04aa59cbcb1bf9ccf7f6755080bf87f96758e01fe956a3b4b95`. The public source extract is a curated slice, not a raw-trade replay. The 2020–2023 selection set was spent before portfolio nomination.
