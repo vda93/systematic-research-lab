@@ -184,7 +184,7 @@ def shell(title: str, content: str, *, page: str) -> bytes:
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="shell nav">
 <a class="wordmark" href="index.html">Andrew Vu <span>Research</span></a>
-<nav aria-label="Main navigation"><a href="index.html#about">About</a><a href="index.html#research">Studies</a>
+<nav aria-label="Main navigation"><a href="index.html#research">Studies</a>
 <a href="index.html#method">Methods</a>
 {source("docs/evidence.md", "Evidence")} <a href="{REPO}">GitHub</a></nav>
 </div></header>
@@ -368,7 +368,7 @@ def landing(root: Path, studies: dict[str, dict[str, str]]) -> bytes:
         )
     body = f"""<section class="intro" id="about">
 <h1>Systematic trading research</h1>
-<p>I’m Andrew Vu, a mathematics undergraduate at the University of Western Australia. I test trading ideas on historical tick data and check what happens on later dates, after costs and when orders are hard to fill. I publish the failures too.</p>
+<p><a href="{LINKEDIN}">LinkedIn</a></p>
 </section>
 <section id="research"><h2>Studies</h2>{"".join(cards)}</section>
 <section class="method" id="method"><h2>Methods and evidence</h2>
