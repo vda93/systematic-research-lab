@@ -149,8 +149,17 @@ def chrome_session(executable, working):
             yield client
         finally:
             if client:
-                client.sock.close()
-            process.terminate()
+                # Let Chrome flush profile writes before TemporaryDirectory removes it.
+                try:
+                    client.sock.settimeout(3)
+                    client.call("Browser.close")
+                except (OSError, RuntimeError):
+                    # Chrome can close the transport before replying.
+                    pass
+                finally:
+                    client.sock.close()
+            else:
+                process.terminate()
             try:
                 process.wait(timeout=5)
             except subprocess.TimeoutExpired:
