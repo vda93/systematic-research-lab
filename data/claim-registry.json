@@ -2068,35 +2068,266 @@
     ],
     "studies/ror-retest.md": [
       {
-        "sha256": "e42ff29f4c84db75f06d0b08fb2a1c6ac440c4d79154b85666df105ff3566931",
+        "sha256": "5a5b7964700ceca33de4dea9462e70aa725a9e2a8b21d2d7470de51505535b44",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "88f4e87a16638b19b88350208ba6318f9716588e19b37d5d4e46e71c1d38329b",
+        "sha256": "c47cd0b077ee9d94f65f139fc68908cdb26b27574b7b1f7f9e1d50029855a06b",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "ed4adfdfc287a9269efa1596be48cb3a8ba0d84b8826e1b41369be238136a15c",
+        "sha256": "1c3ef2be6d6d8f09f552605a8d875f6dcfd6f20d33f231cb122af2a91dc383e8",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "5e2e8b0b7448ba04198b2cf16b8d612827525111db079a74345bf9cd6309924e",
+        "sha256": "aa9472784151b45a9cc22b651fcd72f4dbaa5553d0a801f001e5160aac71a318",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "d6c1ca9a2f460f39b1876fa4a7ec4b0e35660b5b38993d8e64d22ca9459b56ae",
+        "sha256": "792d04966896491aa696a3a8348f35e077598f96c1f01e3d98f918114ee83b01",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "a01c00e5a6f3d02c9078822a93588e1f8342e1ea2be33d28146fd4fba8d6359e",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "3d46585c19aac229a48e8e6126274e065bf9a3e8b5d4fd28a5d8378357e82f68",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "e4362399b059d52ef87671fa9f2607e2e4a75096722eea08836724103a3d43db",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "41cfd4cb60d90d55a3dc0ec43447852d97b522851075f94e854db92cb0efa2d4",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "724c9884836297307b46545cbb8b248ba41e8de645e85265e383645806f718ce",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "13a8e770c1c552954abea532fb1dcd54f27e07c957480d82009b20438276619d",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "c9808693e2033b9a9af4b29032ce41c1723f07e88292cfaaad15165c4e9ecc0d",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "ab985a8988bccd60b72298be95c8ef68cfa70fdff5022f63201cf5ac90a772e9",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "3cd60f7fe4b78cea55aeded775bfc105fe45a3169a4b3ed9a189828afc351ca4",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "b3b3cf0dd37b35ed846f4a62fe3a50bb2b5a7a29840362372d6f76f59361bf37",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "84069f60e1d7021a6b383083f1e54c69a70f2b027d3dfbc150a39588478280b4",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "87ddc509d1b48ba79937a82b7778d0d2348de3968fbec6814c0c68f84649c10b",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "5a01f276ad45e8635f4f6a30cf8a0b0439f3af05a098b3d2bf5bbd14224703b7",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "ec87de794b26ab542ace2cf114bb06a618d2114f29e0d99ca1906df6ebc87da9",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "abf047c72aa07a80efb394cfcdcad6d4702a68f143b9a5b0c9030384027f768f",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "30ff2d40ed5133b0fdf6fa1bb50509a151119ec7205d7a1835e0bfa5980c391b",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "132fa83eb600d4657721788446598200efe903b8febf1eb1d93c22ad22c81992",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "7fe3a39939cd37cb22cfef2cbeb6f7cbd56c7547de45461f0697748ad105e037",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "452a14747f3e645fa5fd715cd971183ef66dd9c97f9341d54457db85676f655d",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "37d9df4ba671c2fc3d3a02cdfc1d5a92e043cb72d3be585d5765cd75576162e1",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "b0712db546d35c0d3b30897a4f441be4b61d6486ee08e557f43c94500d3012c8",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "f98c2d3539216bc106a77b738df9713cf744931e98999bfc8554ad9c0d9783bf",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "38f31cb863992224a6775d43d7c8386bea0c38259489277c5a72a5dbd2217f7a",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "5d289f2adeb32c92181ab91aba2800f530667f09fd5762c1b057e6d42e6e4805",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "dc04e06b4ed46836c17340d07b89991c23ae0e067f95a9a9e688538029ff409a",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "3812b82e4a38da6ea6674671a5a5fc73bb3a1947125c68d147dd541afb17d807",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "4b931ca6e4e8d8077aba2286ba93600e4c74f85f6d3c3fbb38118d0b955877ca",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "24383f2286d68087b80067ff834ce987a1affd50e300f9ea8b034f94ee987c50",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "6311c376dad5b76e804d344d277fef159052631bc2c3662924531be11a302394",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "f35ebcafd6afdca65261cf1ffd5f7eb393a9a2846e108fe35fd3a4c8278b9660",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "fd37c660e412a45e9631bdbdd36cd37b5693982522754b5210eb23a92d611f93",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "813e8ffa8fb406d1d5fca5c4f56d07c9df1663236f803e9b131005d40e65c1a6",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "cc68e34488eb9ea5b4dd2ddd3aada5b44381ee6b0ca15ac4d6e94a8646cdc845",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
@@ -2108,46 +2339,333 @@
         "source_ids": [
           "RROR"
         ]
+      },
+      {
+        "sha256": "32cd226bb79820f95cc95339d11996b4a9a618e75ab3f1633cf46b6a8aa93e04",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "951d56ddbf0f009c1a2e33e63fbafa5828edd35d0f7711ddb16bb451a41ced58",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "0688cd1d27ecaea29825e7dcb883a0edff6aa5f67b66706efc78cf96bda8f29b",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "ae38219c229244a7b43caae4dd08ccddfe2860352e0875592b72d7043879b1b1",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "c7f1810e844190732f8c140518df4e41e84e9eb908354ebb8530c84978a41bd4",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "0204da3cadf70e82e0c2291f1c2fc84034e91b19af3d6b600e81122cc224996b",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "ee9acf48160a1364b6468c000c25470bd710056fb59b417feec4f4a29f45112e",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "53efaacac83942f2399955812f1354dde57ded248cd58413e9cdedffbbfd00bb",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "d1656413f2a331bfc4a711a252ccc73492c2aba04ad5505e5ba63dc0c59d9773",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
       }
     ],
     "studies/noise-band-momentum.md": [
       {
-        "sha256": "e190cfc52cc7f6aea894c0092060e48669b3d565066cc1c886d10e2d82026df9",
+        "sha256": "783036d2474637ce599659bb4bb790aec7454ed2588f4114d6c1074ccf6bb83e",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
         ]
       },
       {
-        "sha256": "e4c574c5d22e08ebfcb6a4f96934b65341573e9f064a00c9c44247e138063653",
+        "sha256": "fd027ce5f51fcc213695a9a92a5282590b7b25e9d2fdb83f0eabfdac281e4d7a",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
         ]
       },
       {
-        "sha256": "bc41e6e4a3e688edfb6cd8e3797595e4ec1e4c12f5573265275c59d01353675a",
+        "sha256": "0282b25cf5ba28b1c07d6cf6960fb14f1f817722bb7e9a9b6fdf80df7f16bff8",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
         ]
       },
       {
-        "sha256": "ef7d49cf2dd3af61ec673987d5afb294c639b93fdc3dd7c48093f10f4d096102",
+        "sha256": "f6127c9c5d22e67e3055847249314822cff63ba3ed318afbe9c52340055d2fe4",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
         ]
       },
       {
-        "sha256": "190da19d20c7c5fb4b35e8ca25296f9b16be24278f008de453b9b2c28430408a",
+        "sha256": "e4f32b8b9446048c6bf115c2ea0a05b09aa73ec9a2eb9960e7c2906ca84b8fab",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
         ]
       },
       {
-        "sha256": "d7a19636651260990442ac7e6091030e903dbb336b2ad26997f2baceb4f86749",
+        "sha256": "fe49c0fcb555e9670ebca3c5e96781ace17222080752398f6ef633c97caf597c",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "de36c54cd13e4fe573835ab9dbc745580f0f0429317bd1dee7f2ada52635e0f6",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "1580e807d517de386b2eaa87bbd78d8a09e0106646e114bce3e922257a1b1810",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "c56cbb0543d5374688cbe88d6aa3657dd9df4566767ba26e470f42043aa82e24",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "9fa103cc07973c563643e0421cf0757c4f5395d53930cf5e9753c2c331658813",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "1acf5fc4e05724580de7fde2e46731deb5fe62db97540f0ca49458b65d4e68f5",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "167ef3392c5450e746ab112f0788b08be9b53dd0e4da755fba8790589c4fd346",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "79d34d4828478fb6d40c50004a318a5272c51026cb111d9989e9164b4539dc7f",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "881da3134fab1ada5c778b4a08dba40eb5449384a8312ed1a609db56fcba2553",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "cb064472274ffebf94171e26e2f4b3b97045f62173a3e1c6d83352c1a1abfb04",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "de47ea0c140779793f1cd06c86e8f6dd6790d9480210e41e89b85d5e7eeb909c",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "b74e1ce08a830daa6d180c1da2e8141fedf34b45f1845c415a579682410ceab1",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "a9525be1ab7c6d6030a8e75263abd40b4a2e39e882ec507542717d3c2eedd7b2",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "192628c4d64998789cd52861e2a3aad01e85f7b90d593e7856283d407a5bc95e",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "d17f84a17e82291dc4fe0a7b40ca649733c140dabc524efcc7de49d137b3622d",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "d34f749018f8fb451d9d5068e2a7faba51ee1540e1f0b0527ee0ad581fc1a337",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "eebf798954cca6a68fe4aa05e97a8aa4d35575ddbee52b9b6cbc9eac20035fd8",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "d3b1a5c6ad3f8e3d255f72260a5a473fd99ec97304493954785e4697a18fc9b7",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "a1ae6eeba34c8720056b8ce08fb1a48dd4195c9144f4e047c6a630e43c2ddf26",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "41b405a1ba9e0610536d355a00c4db737aa40edabd1942ee0e544c71079f2f76",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "9fcafd70ce64833e821bc01b5a22fa1e004b62c8d5140adcd31b26d766084f31",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "c5ffb144dcf017a4ad5971d6b9f8aa1ff5ef842942246fa4e919f50114576c6d",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "eb75947f922af70cf932dc19618bb7ac3e94e8e834bcff9a0afb1c99ca3869c3",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "14f3716f922e5ad9e6e7162fdfe1cbba24595ef834b57dab0368cc5e2c536853",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "819488739265fc8b0645c3acdc8ffb40df9095fabf42a038758a1e3096bd35a5",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "a0de4a8595296822ef6a36139d971f95afe1688ee71fd520d23878e0aaa637d9",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "e161dce7f40414687bd0f567f06110d45b6af7ed79f4bcf47e8275c7ca5b8e57",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "9d9018a7801d768ad2899a50473eb83a176bf2996973e155dc1579f8bc8bd568",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "210dd2cff7f9f3875da8cb3d57e18f3812ffba52b56004e2fe8eb7c758ac4f89",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "41f49668ab20957d5a4bf3e0e7e51b80ec429db04db114c964ff21f74e37c341",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "d919ee694dbfdb59942430a850c01a943af7b961781f9303cbab1cbbeae6d2cb",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "ce594c57da0dfa5c9000d3c7f6196b0c2a12d69a1c66221d4fefe7080feb07de",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "438416d6542f38856838c5cbbc8c3a20b4c4462378b48e4a689158e2953332d9",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
@@ -2159,39 +2677,256 @@
         "source_ids": [
           "NBM"
         ]
+      },
+      {
+        "sha256": "f2d910c0d737046ca381774b8fad9dd535c0d28516d716b746dcb5ff11a86d30",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "deb00a0a7967b31d43956bf4dc3557072584a8c52a4e67ea032d0a8f1363796c",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "f26e62bcff153c06fe8300fa2c0ea8a6054db5fc0a95e2317bdd55489d60d625",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "623f2711f9686a8124c74a58b9cf06f60df6f114700dba0134c4c86d6797dc0a",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "906be6ee82911577e95ff660b0b59ea1b5db36106bc577262cc86ee3f44824c6",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
       }
     ],
     "studies/usdjpy-london-orb.md": [
       {
-        "sha256": "01c259c7cbf86d4bf0c94e9ada3a8764885fc281891789de4fa4a81fc96b4013",
+        "sha256": "389ff2738f2070950a635f390536142be50812028eee2b441fdf69c54be89c53",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
         ]
       },
       {
-        "sha256": "af89e8f89ca662e491b0d0983c24caced504dedd57cdabdd4e43ea8ec758e38e",
+        "sha256": "3205c170d34ecc5d5f8d5c29399d9c989301ec14888edb44119bba44f288adaf",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
         ]
       },
       {
-        "sha256": "4ec7e40a30512f4ba158ed9a5c117d7441b48f456281f996eed2b81dfc2c4708",
+        "sha256": "9ec14d1001a1dbb5f134a039cc33ad123d4a70db54c441bef143fb47c9d3ecbb",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
         ]
       },
       {
-        "sha256": "658f531aeac46f870efbb6fa030f81f7d2ced8fd8c96f0b4a7462adedb82832a",
+        "sha256": "751533b8aada3510c6328f8ea0852a00f558e69966e81bf18f6186e3214982e6",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
         ]
       },
       {
-        "sha256": "54b9575aacdd0b9715193f77ca92076bcff83ee9ae8cc9f134ac99978f24a20a",
+        "sha256": "e81b4d2f3d42135184c6ddc5e821d37e76220581e90bfd4a9e244df0c9333bbf",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "768827f7ab177c5c1604465f1ecca329bd620b036cd68d674d2e13897758f331",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "ec126f250b0f9d3161180fd3621ad2953d06f57929726153b92c9da032545e84",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "3df1d33c631ddcd07640e48772896248c34792a465bb745d677321717b563808",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "c5b5f7d30e26bae6efafe9367b339640b5922ad45e7b8fb536dda36a474a835e",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "a56c82b873cd45046068794547e0ad8b6caa0e9e0808fa731f7e46e13b455659",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "c5014fab4a37e544a3bd941b99a8ba10de1772063c3955cb613d235ad4594768",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "54a7e8d3b8c3dbb02a7a3706d85d46f9d105b47c4e0ba83960296a6b914481f8",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "acf24d23bbe9fdc11a66f2dc1c4933be78b9a65c8af2cf5d64d04cf461644736",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "e7b61e3c308fa901ac9a1592a84282d766e69cd75567cf75d566fdedc91a7a1d",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "b196be75869c301e4083a0a3874016dbe0db4646e4fc880645f3b4207673d76e",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "ba2391140c780c09a103325a4cc42616743e80f85508b4789161fef55817feed",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "9dfe0cc09c32b2175221b8d405ba6051b706b9e338dc9695d8f14ab11417065e",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "7b3f185a04b851098375c53c2ecd7c26eb639d27fb296ea57d03226e1188cd57",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "5addd0e50822d7ca82e198c08a42921ecc7edaa62068d83ad056d3334d6c9f8e",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "5e7fd9e42c504005eae05637e847165a73166a262b09d873940745c213dfa048",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "d0cccf9d8de9dd2693c0dde08ae2a2bb51fd432bcdf83ecdc3105d2b7605e295",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "a7f8cec2db53ac399947b817cbae1a7e2aae3308339c544d8cbc5768106401b9",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "5ff59fad40756480f393f7852f188c321326460fb06336bfc34159284908d08a",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "900f98fa2186a048c2e0f9f3e14af0622c9ceb5c45857a1d4a00faffd84ac561",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "c561a1adfc265c464b107635b335cd322be8b70a4d618fc1b5e8fd2299b5f782",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "760ade1e25466459dbbf1ea81f6d335617b66564ff968b5a9cff2e368af61093",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "79069d00ca45bd975dde88743198a9875cf06a141135bd697691aa162e41a416",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "9581c72480f1c9b6d3e41d199edf93ed4b0b8997a6ba682c20a0889ec5f349f3",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "281f95a22b88c5888557cef2d6801c81be842f0afeacf87f0cfa35f5512eec5f",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "fa2e7d3228bfae3d8b6818d8bdb8142f6fd6ec817bb4e1555a34d5c72d8a11e5",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "e392cec77e728099331124819edf57aeddf64ef55ec1fbb94dedf8ffd61d0736",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
@@ -2199,6 +2934,13 @@
       },
       {
         "sha256": "5b9fdb3d1b933b8b1acd94994728a5e891a6cbb2a8f86da1821df49e6af9c990",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "934a3244c7a459895dabf7efdf1b41c4bfcded65b53fbef2f2a87090f435a482",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
@@ -2524,7 +3266,7 @@
     {
       "path": "figures/ror-retest.svg",
       "inputs": {
-        "data/ror-retest-public.json": "fd81ab52de28969532fb6e39029a2ceda380b4e3f8446f9198ea86ca56735f76"
+        "data/ror-retest-public.json": "85b3046063d2f833d45c8788d08fe835577d3d589f01e7467ea3210f86ae7e03"
       },
       "renderer": "scripts/render_site.py",
       "source_ids": [
@@ -2534,7 +3276,7 @@
     {
       "path": "figures/noise-band-momentum.svg",
       "inputs": {
-        "data/noise-band-momentum-public.json": "2d048a5f5306cb958c2d0cfadfa5d51e29224998bb57e4a65021b8ce836a439c"
+        "data/noise-band-momentum-public.json": "958b13aec7d2e004b33acd9e1fcf567bfd4e5641bdaece7a5ee5d4a4ed484cbb"
       },
       "renderer": "scripts/render_site.py",
       "source_ids": [
@@ -2544,12 +3286,142 @@
     {
       "path": "figures/usdjpy-london-orb.svg",
       "inputs": {
-        "data/usdjpy-london-orb-public.json": "6321d7366dea479a0ac7927f39054892913ea21e71328b4a472ca9229ca5d3b8"
+        "data/usdjpy-london-orb-public.json": "00387f261bc6aaeaa2b64b1f1f70cbef74a9510d88390e5a768642dee9c0de82"
       },
       "renderer": "scripts/render_site.py",
       "source_ids": [
         "LORB"
       ]
+    },
+    {
+      "path": "figures/ror-retest-entry.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "RROR"
+      ],
+      "inputs": {
+        "data/ror-retest-public.json": "85b3046063d2f833d45c8788d08fe835577d3d589f01e7467ea3210f86ae7e03"
+      }
+    },
+    {
+      "path": "figures/ror-retest-coverage.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "RROR"
+      ],
+      "inputs": {
+        "data/ror-retest-public.json": "85b3046063d2f833d45c8788d08fe835577d3d589f01e7467ea3210f86ae7e03"
+      }
+    },
+    {
+      "path": "figures/ror-retest-control.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "RROR"
+      ],
+      "inputs": {
+        "data/ror-retest-public.json": "85b3046063d2f833d45c8788d08fe835577d3d589f01e7467ea3210f86ae7e03"
+      }
+    },
+    {
+      "path": "figures/ror-retest-months.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "RROR"
+      ],
+      "inputs": {
+        "data/ror-retest-public.json": "85b3046063d2f833d45c8788d08fe835577d3d589f01e7467ea3210f86ae7e03"
+      }
+    },
+    {
+      "path": "figures/ror-retest-attribution.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "RROR"
+      ],
+      "inputs": {
+        "data/ror-retest-public.json": "85b3046063d2f833d45c8788d08fe835577d3d589f01e7467ea3210f86ae7e03"
+      }
+    },
+    {
+      "path": "figures/fx-history.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "RROR"
+      ],
+      "inputs": {
+        "data/ror-retest-public.json": "85b3046063d2f833d45c8788d08fe835577d3d589f01e7467ea3210f86ae7e03"
+      }
+    },
+    {
+      "path": "figures/noise-band-momentum-entry.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "NBM"
+      ],
+      "inputs": {
+        "data/noise-band-momentum-public.json": "958b13aec7d2e004b33acd9e1fcf567bfd4e5641bdaece7a5ee5d4a4ed484cbb"
+      }
+    },
+    {
+      "path": "figures/noise-band-momentum-years.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "NBM"
+      ],
+      "inputs": {
+        "data/noise-band-momentum-public.json": "958b13aec7d2e004b33acd9e1fcf567bfd4e5641bdaece7a5ee5d4a4ed484cbb"
+      }
+    },
+    {
+      "path": "figures/noise-band-momentum-timing.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "NBM"
+      ],
+      "inputs": {
+        "data/noise-band-momentum-public.json": "958b13aec7d2e004b33acd9e1fcf567bfd4e5641bdaece7a5ee5d4a4ed484cbb"
+      }
+    },
+    {
+      "path": "figures/nasdaq-history.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "NBM"
+      ],
+      "inputs": {
+        "data/noise-band-momentum-public.json": "958b13aec7d2e004b33acd9e1fcf567bfd4e5641bdaece7a5ee5d4a4ed484cbb"
+      }
+    },
+    {
+      "path": "figures/usdjpy-london-orb-entry.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "LORB"
+      ],
+      "inputs": {
+        "data/usdjpy-london-orb-public.json": "00387f261bc6aaeaa2b64b1f1f70cbef74a9510d88390e5a768642dee9c0de82"
+      }
+    },
+    {
+      "path": "figures/usdjpy-london-orb-tail.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "LORB"
+      ],
+      "inputs": {
+        "data/usdjpy-london-orb-public.json": "00387f261bc6aaeaa2b64b1f1f70cbef74a9510d88390e5a768642dee9c0de82"
+      }
+    },
+    {
+      "path": "figures/london-history.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "LORB"
+      ],
+      "inputs": {
+        "data/usdjpy-london-orb-public.json": "00387f261bc6aaeaa2b64b1f1f70cbef74a9510d88390e5a768642dee9c0de82"
+      }
     }
   ],
   "reviewed_on": "2026-12-04",
