@@ -285,27 +285,33 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
 
 
 def landing(root: Path, studies: dict[str, dict[str, str]]) -> bytes:
+    topics = {
+        "orb-setup-filters": "Breakout filters",
+        "orbindex": "Index portfolios",
+        "macroimpulse": "FX execution",
+    }
     cards = []
     for slug, study in STUDIES.items():
         values = studies[slug]
         cover = figure(root, study["cover"], study["cover_alt"], linked=False)
         cards.append(
-            f'<article class="card"><div class="plot">{cover}</div>'
+            f'<article class="card"><div class="topic">{topics[slug]}</div>'
             f'<div class="card-body"><h3><a href="{slug}.html">'
             f'{public_text(study["name"], values)}</a></h3>'
             f'<p>{public_text(study["subtitle"], values)}</p>'
             f'<p>{public_text(study["decision"], values)}</p>'
             f'<a class="read" href="{slug}.html">Read the study '
-            f'<span aria-hidden="true">→</span></a></div></article>'
+            f'<span aria-hidden="true">→</span></a></div><div class="plot">{cover}</div></article>'
         )
     body = f"""<section class="hero">
-<p class="kicker">Independent systematic trading research</p>
-<h1>Testing ideas against evidence</h1>
-<p class="lead">Systematic trading research on robustness, validation and realistic execution. The goal is better decisions, not better-looking backtests.</p>
-<p class="citation">Research by <a href="{LINKEDIN}">Andrew Vu</a></p>
+<p class="kicker">Independent research by Andrew Vu</p>
+<h1>Systematic trading <em>research</em></h1>
+<p class="lead">I study why promising backtests fall apart when markets change, spreads widen or orders fill at worse prices.</p>
+<div class="actions"><a href="#research">Explore studies <span aria-hidden="true">↓</span></a>
+<a href="{LINKEDIN}">LinkedIn <span aria-hidden="true">↗</span></a></div>
 </section>
-<section id="research"><h2>Research library</h2><div class="cards">{"".join(cards)}</div></section>
-<section class="method" id="method"><h2>How the evidence is used</h2>
+<section id="research"><h2>Selected studies</h2><div class="cards">{"".join(cards)}</div></section>
+<section class="method" id="method"><h2>Methods and evidence</h2>
 <p>Historical results are not live fills. Each study distinguishes what was tested, what failed and which uncertainties remain.</p>
 <nav aria-label="Methods and sources">{source("docs/empirical-methods.md", "Research methods")} {source("docs/evidence.md", "Evidence register")} {source("docs/security.md#reproduce-the-checks", "Reproduce figures")}</nav>
 </section>"""

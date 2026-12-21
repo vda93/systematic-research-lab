@@ -29,6 +29,8 @@ OLD_STYLESHEET_BLOB = '1638c07bc8273ac7bec4b4b989e9c200c9e28f45'
 LAST_PRE_EXPANSION_STYLE_HEAD = '5d1b3496ed4242b6f05c0122ac7717cad8a477d7'
 PRE_EXPANSION_STYLESHEET_BLOB = '6e81a20bcd72b180d3d429c7297f7b49c61340bd'
 LAST_PRE_REVIEW_SITE_HEAD = '09c963222567ccd9494e1b9043f48585e5248e32'
+LAST_PRE_REDESIGN_HEAD = '4905fd05a9ee298ed5448984b32bdfc366271d19'
+PRE_REDESIGN_CSS_BLOB = '91a20c6f6c8c0b0a40a82c6f07d49ea0f32ce6cd'
 LAST_PRE_RESPONSIVE_STYLE_HEAD = 'a390a58a7b44b93b0145e3a2dc84e534c2700c2b'
 PRE_RESPONSIVE_STYLESHEET_BLOB = 'fff23718885d673428b850dc810bbc4d918ea2cb'
 # Previously approved bytes remain acceptable only in that frozen ancestry.
@@ -85,10 +87,14 @@ def source_files(root: Path):
 
 
 def is_archived_site_blob(name: str, oid: str, revision: str, *,
+                          pre_redesign_revisions: set[str] | None = None,
                           prior_style_revisions: set[str] | None = None,
                           pre_expansion_style_revisions: set[str] | None = None,
                           pre_review_site_revisions: set[str] | None = None,
                           pre_responsive_style_revisions: set[str] | None = None) -> bool:
+    if (name == 'docs/site.css' and oid == PRE_REDESIGN_CSS_BLOB
+            and pre_redesign_revisions is not None and revision in pre_redesign_revisions):
+        return True
     if (name == 'docs/site.css' and oid == PRE_RESPONSIVE_STYLESHEET_BLOB
             and pre_responsive_style_revisions is not None and revision in pre_responsive_style_revisions):
         return True
@@ -291,6 +297,7 @@ def audit_git(root: Path) -> dict:
             git('rev-list', LAST_PRE_REVIEW_SITE_HEAD).decode().splitlines())
         pre_responsive_style_revisions = set(
             git('rev-list', LAST_PRE_RESPONSIVE_STYLE_HEAD).decode().splitlines())
+        pre_redesign_revisions = set(git('rev-list', LAST_PRE_REDESIGN_HEAD).decode().splitlines())
         original_retired_names = archived_names - {'docs/ownership.md'}
         if set(git('ls-files').decode().splitlines()) != approved_names:
             findings.append('tracked files differ from the exact public inventory')
@@ -312,6 +319,7 @@ def audit_git(root: Path) -> dict:
                     findings.append('unapproved type or path in publication history')
                     continue
                 legacy = is_archived_site_blob(name, oid, revision,
+                                               pre_redesign_revisions=pre_redesign_revisions,
                                                prior_style_revisions=style_revisions,
                                                pre_expansion_style_revisions=pre_expansion_style_revisions,
                                                pre_review_site_revisions=pre_review_site_revisions,
