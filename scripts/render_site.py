@@ -383,11 +383,14 @@ def landing(root: Path, studies: dict[str, dict[str, str]]) -> bytes:
 <a href="#evidence">Reading the charts</a><a href="{LINKEDIN}">LinkedIn</a></nav>
 </section>
 <section id="method" class="method"><h2>How I test a strategy</h2>
-<p>I write down the entry and exit rules, then replay trades using the prices available to buyers and sellers. Where the data allows, I keep the rules fixed on later dates, compare them with simpler alternatives and test slower or more expensive execution.</p>
-<details><summary>Would buying without a breakout have worked too?</summary>
-<p>A breakout rule buys only after the price clears the morning high. To see whether waiting helped, I compared it with buying on a schedule regardless of price.</p>
-<p>In the <a href="ror-retest.html#section-6">yen comparison</a>, buying without confirmation earned more. It also suffered a much deeper decline. The two rules had different numbers of rejected orders, so the test cannot tell us how much protection came from waiting alone.</p>
-</details>
+<ul>
+<li><strong>Hypothesis.</strong> What market behaviour might create an edge, and what evidence would rule it out?</li>
+<li><strong>Trading rules.</strong> I specify entries, exits, position sizing, costs and what the strategy needs to beat.</li>
+<li><strong>Discovery backtest.</strong> I explore variations on the development sample and check whether nearby settings give similar results.</li>
+<li><strong>Out-of-sample (OOS) test.</strong> I freeze the rules and evaluate them on later data. I flag dates already seen in related research.</li>
+<li><strong>Post-OOS analysis.</strong> I check whether the result depends on a few big wins, survives higher costs or beats random alternatives. Revised rules need fresh data.</li>
+<li><strong>Engineering for deployment.</strong> If the evidence holds up, I check that the implementation matches the backtest and test order handling, risk limits and recovery from failures. Live trading requires a separate decision.</li>
+</ul>
 </section>
 <section id="research"><h2>Studies</h2>{"".join(cards)}</section>
 <section class="method" id="evidence"><h2>Reading the results</h2>

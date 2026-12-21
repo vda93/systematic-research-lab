@@ -66,6 +66,12 @@ class SiteRenderingTests(unittest.TestCase):
         self.assertIn("What are R and drawdown?", home)
         self.assertIn("What does the vertical line mean?", home)
         self.assertNotIn("undergraduate", home)
+        process = home.split('id="method"', 1)[1].split("</section>", 1)[0]
+        stages = ("Hypothesis", "Trading rules", "Discovery backtest",
+                  "Out-of-sample (OOS) test", "Post-OOS analysis", "Engineering for deployment")
+        self.assertEqual(tuple(re.findall(r"<li><strong>([^<]+)\.</strong>", process)), stages)
+        self.assertNotIn("<details>", process)
+        self.assertNotIn("ror-retest.html", process)
         for slug in STUDIES:
             page = (ROOT / "docs" / (slug + ".html")).read_text(encoding="utf-8")
             chart, = re.findall(r'href="#fit-([^"]+-history)">Performance chart', page)
