@@ -21,6 +21,10 @@ SOCIAL_IMAGE_FILE = 'docs/social-preview.png'
 # These exact original public SVGs were approved for inclusion in the website.
 # A directly navigable SVG is a document. Its path alone cannot authorize it.
 PLOT_HASHES = {
+    'docs/plots/orb-cash-history.svg': '9d28a79ef87284c765dd22d53acf60f6a01082de55940761f101935ca0dc8d46',
+    'docs/plots/orb-timing-history.svg': 'd07156cb63e4b8c27063e59fc5b95155e85aec2b3f97be77a3cfda4816428178',
+    'docs/plots/orbindex-history.svg': 'c19117228a63f2a9483a757923e4cb2b27909b87919b35712e2a56805a0bc544',
+    'docs/plots/macro-history.svg': 'f580a1e2bf696012ee7f16b5ba36695cd3d2da4a55ef07d50ba959d42f09e3cd',
     'docs/plots/ror-retest-entry.svg': 'fa3a42a6335114d2224232b84a9bd6dadd18b6eedd9449732466ca5f64ca1f40',
     'docs/plots/ror-retest-coverage.svg': '8fb8201a7ecc4d2cae3ea9ac871f7da3e320da3786fe2ca3886eb3af8e93c3fe',
     'docs/plots/ror-retest-control.svg': '16c914683199000621685a8256884d48aec6707a6f865beb6bfd8328cb35195e',

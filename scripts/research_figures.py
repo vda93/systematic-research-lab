@@ -181,3 +181,59 @@ def history_chart(spec):
         text(783,my(vals[stop])+6,f'{vals[stop]:+.2f}',col,18,bold=True)
     text(25,469,'Cumulative '+unit+' at month-end   /   '+('December 2023 reserved for settlement' if key=='fx' else 'The line carries forward at the split. No reset.'),color='#53657b',size=16)
     return ("".join(bits)+"</g></svg>").encode()
+
+
+def period_chart(spec):
+    """Plot dated, cumulative observations. Separate segments never interpolate missing windows."""
+    ticks = spec["ticks"]
+    def month(date):
+        return int(date[:4]) * 12 + int(date[4:]) - 1
+
+    start, end = map(month, spec["bounds"])
+    def x(date):
+        return 83 + 704 * (month(date) - start) / (end - start)
+
+    def y(value):
+        return 391 - 255 * (value - ticks[0]) / (ticks[-1] - ticks[0])
+
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 488" role="img">',
+           '<title>' + escape(spec["title"]) + '</title><rect width="920" height="488" fill="white"/>',
+           '<g font-family="Arial, Helvetica, sans-serif">']
+
+    def label(a, b, content, size=16, color=INK, anchor="start", weight=400):
+        out.append(f'<text x="{a:.2f}" y="{b:.2f}" font-size="{size}" fill="{color}" '
+                   f'font-weight="{weight}" text-anchor="{anchor}">{escape(str(content))}</text>')
+
+    def line(a, b, c, d, color=PALE, width=1, dash="none"):
+        out.append(f'<path d="M{a:.2f} {b:.2f} L{c:.2f} {d:.2f}" stroke="{color}" '
+                   f'stroke-width="{width}" stroke-dasharray="{dash}"/>')
+
+    label(25, 34, spec["title"], 23, weight=700)
+    cut = x(spec["boundary"])
+    out.append(f'<rect x="{cut:.2f}" y="84" width="{787-cut:.2f}" height="308" fill="#eef6fc"/>')
+    left, date, right = spec["periods"]
+    label(83, 111, left, 15, weight=700)
+    label(cut - 12, 111, date, 15, RED, "end", 700)
+    label(cut + 12, 111, right, 15, weight=700)
+    for tick in ticks:
+        label(71, y(tick) + 5, f"{tick:,}", anchor="end")
+        line(83, y(tick), 787, y(tick), GREY if tick == 0 else PALE)
+    for date, name in spec["axis"].items():
+        label(x(date), 420, name, 15, anchor="middle")
+    line(cut, 84, cut, 396, RED, 2, "6 4")
+    for i, series in enumerate(spec["series"]):
+        color = [BLUE, GREEN, "#884598"][i]
+        key = 25 + i * (870 / len(spec["series"]))
+        line(key, 61, key + 27, 61, color, 4)
+        label(key + 38, 67, series["label"], 17, color, weight=700)
+        for segment in series["segments"]:
+            points = " ".join(f"{x(t):.2f},{y(v):.2f}" for t, v in segment)
+            out.append(f'<polyline points="{points}" fill="none" stroke="{color}" '
+                       'stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>')
+            for t, v in (segment[0], segment[-1]):
+                out.append(f'<circle cx="{x(t):.2f}" cy="{y(v):.2f}" r="4" fill="{color}"/>')
+        t, v = series["segments"][-1][-1]
+        label(x(t) + 10, y(v) + series.get("offset", 5), f"{v:+,.2f}", 17, color, weight=700)
+    for i, note in enumerate(spec["notes"]):
+        label(25, 451 + i * 22, note, 16, GREY)
+    return ("".join(out) + "</g></svg>\n").encode()

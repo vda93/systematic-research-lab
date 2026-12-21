@@ -41,3 +41,17 @@ Those totals describe two legs of the same events during 2021–2024 development
 Controlled comparisons with a reference strategy checked order triggers, stops and exits using the same ticks and parameters. They helped establish whether the implementation followed its intended rules. They could not establish whether a live trade during a news release would receive an economically viable fill. [Implementation checks](../docs/evidence.md#b08)
 
 The public [aggregate data](../data/macro-public.json) and [figure renderer](../scripts/render_macro.py) reproduce these historical exhibits. Replaying the trades requires the original quotes and execution code.
+
+## Reading the cumulative figures
+
+The frozen spread filter was tested on 2021 and 2022, before the 2023 and 2024 baseline in calendar time. These are separate simulations.
+
+The filter earned +$2,733.57 in its own sample. The baseline earned +$4,250.48 in a different sample. Compare filters on matching dates below.
+
+The control earned $2,741.19 across 700 closes. The tighter rule earned $2,733.57 across 697 closes. Both include spread and exclude commission.
+
+The filter reduced profit by $7.62. Events that triggered both sides contributed the same amount under either rule.
+
+In all 139 double triggers examined, the first trade had stopped out before the second opened. The first trades lost $287.99. The reversals recovered $188.22.
+
+The two legs together lost $99.77 before commission.
