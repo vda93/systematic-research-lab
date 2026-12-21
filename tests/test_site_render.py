@@ -60,6 +60,19 @@ class SiteRenderingTests(unittest.TestCase):
             self.assertIn(phase, chart)
             self.assertNotIn("OUT OF SAMPLE", chart)
 
+    def test_reader_guide_and_direct_chart_links(self):
+        home = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        self.assertLess(home.index("How I test a strategy"), home.index('<article class="card">'))
+        self.assertIn("What are R and drawdown?", home)
+        self.assertIn("What does the vertical line mean?", home)
+        self.assertNotIn("undergraduate", home)
+        for slug in STUDIES:
+            page = (ROOT / "docs" / (slug + ".html")).read_text(encoding="utf-8")
+            chart, = re.findall(r'href="#fit-([^"]+-history)">Performance chart', page)
+            self.assertIn('id="fit-' + chart + '"', page)
+            self.assertIn('src="plots/' + chart + '.svg"', page)
+            self.assertIn('href="#verification">Data and sources', page)
+
     def test_social_metadata_and_linkedin_identity_are_present(self):
         base = 'https://vda93.github.io/systematic-research-lab/'
         linkedin = 'https://www.linkedin.com/in/andrew-vu-4861b9191/'
@@ -260,7 +273,7 @@ class SiteRenderingTests(unittest.TestCase):
         self.assertIn("R measures returns in units of a trade", summary)
         page = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
         self.assertEqual(page.count("<strong>Rejected</strong>"), 1)
-        self.assertLess(page.index("<strong>Rejected</strong>"), page.index('class="reading-paths"'))
+        self.assertLess(page.index("<strong>Rejected</strong>"), page.index('class="study-links"'))
         study["quick_read"].append("Unreviewed return 999.9%")
         with self.assertRaises(ValueError):
             render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
