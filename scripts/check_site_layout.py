@@ -216,6 +216,21 @@ PROBE = r"""(async () => {
     return {src: image.getAttribute('src'), local, loaded,
       renderedWidth: image.getBoundingClientRect().width, naturalWidth: image.naturalWidth};
   });
+  if (document.querySelector(".mobile-contents") && innerWidth <= 768) {
+    for (const chart of document.querySelectorAll(".figure-scroll")) {
+      if (chart.scrollWidth > chart.clientWidth + 1) issues.push("Chart overview clipped");
+      chart.querySelector("a.chart").click();
+      await new Promise(requestAnimationFrame);
+      if (chart.scrollWidth <= chart.clientWidth || root.scrollWidth > innerWidth + 1)
+        issues.push("Zoomed chart must scroll within its frame");
+      const fit = chart.nextElementSibling;
+      if (!fit.matches("a.fit-chart") || !fit.getClientRects().length)
+        issues.push("Missing chart reset");
+      fit.click();
+      await new Promise(requestAnimationFrame);
+      if (chart.scrollWidth > chart.clientWidth + 1) issues.push("Chart reset failed");
+    }
+  }
   const disclosures = [...document.querySelectorAll("details")];
   for (const panel of disclosures) {
     if (!panel.querySelector("summary")?.textContent.trim()) issues.push("Missing disclosure label");
@@ -294,7 +309,7 @@ def screenshot(client, session, output, stem, y):
 def check(site, output, label, executable, capture):
     report = {"label": label, "status": "PASS", "network_blocked": BLOCKED_URLS,
               "viewports": [list(v) for v in VIEWPORTS], "checks": [], "source_sha256": {}}
-    pages = PAGES + tuple(name for name in ("ror-retest", "noise-band-momentum", "usdjpy-london-orb")
+    pages = PAGES + tuple(name for name in ("ror-retest", "noise-band-momentum", "usdjpy-london-orb", "us500-breakout-timing")
                           if label != "before" or (site / f"{name}.html").is_file())
     inputs = [site / "site.css", *(site / f"{page}.html" for page in pages),
               *sorted((site / "plots").glob("*.svg"))]
@@ -331,7 +346,7 @@ def check(site, output, label, executable, capture):
                         continue
                     stem = f"{label}-{page}-{width}x{height}"
                     result["screenshots"].append(screenshot(client, session, output, stem, 0))
-                    if page == "orb-setup-filters" and width in (1440, 390):
+                    if page in ("orb-setup-filters", "us500-breakout-timing") and width in (1440, 390):
                         maximum = max(0, result["documentHeight"] - height)
                         step = height - 80
                         tile_count = math.ceil(maximum / step)

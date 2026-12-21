@@ -1119,7 +1119,7 @@
         ]
       },
       {
-        "sha256": "f6b0eeb38dbbc8bae3e4102942f53de33db2705f35c4a5cba92b3dd6f38ed755",
+        "sha256": "2e57c2b2c5f6930b785f8c72c600a2f7fb0780df98e18fef34e56a937d73356b",
         "kind": "methods",
         "source_ids": [
           "B09",
@@ -2135,28 +2135,28 @@
     ],
     "studies/ror-retest.md": [
       {
-        "sha256": "5a5b7964700ceca33de4dea9462e70aa725a9e2a8b21d2d7470de51505535b44",
+        "sha256": "703dfd79324b3c09a8c5eba0038089e4c6754db8494443c68d0f1f9c23060e54",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "c47cd0b077ee9d94f65f139fc68908cdb26b27574b7b1f7f9e1d50029855a06b",
+        "sha256": "9fc1da3dbd9f29015fc0cb05c5d1df318c137a66cd86c36f83db869606e7d230",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "1c3ef2be6d6d8f09f552605a8d875f6dcfd6f20d33f231cb122af2a91dc383e8",
+        "sha256": "5d57779ac864bf83d2bebe51235575c479f3a289b365c361c00f97811f116d36",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "aa9472784151b45a9cc22b651fcd72f4dbaa5553d0a801f001e5160aac71a318",
+        "sha256": "8337fd066930ffd69fac3bb114cc4a662fcc362fad9c5317486435fb52273140",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
@@ -2191,14 +2191,14 @@
         ]
       },
       {
-        "sha256": "41cfd4cb60d90d55a3dc0ec43447852d97b522851075f94e854db92cb0efa2d4",
+        "sha256": "878c30a3e0393b92a5a4875d17e1b43f0e244da9f201bde00646d4613f813905",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "724c9884836297307b46545cbb8b248ba41e8de645e85265e383645806f718ce",
+        "sha256": "f936b739a3824cdec6fd1da4da40da4983a78d4e8ebdba79cb4e8db057565c15",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
@@ -2219,7 +2219,7 @@
         ]
       },
       {
-        "sha256": "ab985a8988bccd60b72298be95c8ef68cfa70fdff5022f63201cf5ac90a772e9",
+        "sha256": "6bdcc9b65c4756dd11d6073d788fad9a2e54a012c05f1493d70ee99c5c4b76a2",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
@@ -2233,35 +2233,35 @@
         ]
       },
       {
-        "sha256": "b3b3cf0dd37b35ed846f4a62fe3a50bb2b5a7a29840362372d6f76f59361bf37",
+        "sha256": "6220931745d0b004a0e6665eca042f7f68e88e661f2858850498f12d72a3c90e",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "84069f60e1d7021a6b383083f1e54c69a70f2b027d3dfbc150a39588478280b4",
+        "sha256": "a0c6210c41b479017372e1e610ec5b335b9357fb073efad7a733217e1e2fda36",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "87ddc509d1b48ba79937a82b7778d0d2348de3968fbec6814c0c68f84649c10b",
+        "sha256": "b9fd2eb196ae99da12cf0cfc2c3b69ba9ab8407a1e7bedd34c4e602281f36c0d",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "5a01f276ad45e8635f4f6a30cf8a0b0439f3af05a098b3d2bf5bbd14224703b7",
+        "sha256": "fc8da1184e231e5f5d0697c80052da8f563223ecf5e211a3b71af2e86cb1e230",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "ec87de794b26ab542ace2cf114bb06a618d2114f29e0d99ca1906df6ebc87da9",
+        "sha256": "963bca5e4570b095c260931ddf23325c719baf988e9d74eac54e07c6f62440c1",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
@@ -2282,7 +2282,7 @@
         ]
       },
       {
-        "sha256": "132fa83eb600d4657721788446598200efe903b8febf1eb1d93c22ad22c81992",
+        "sha256": "bf00f7595d3cbff6e7a600509bcf09ce7ffa062c77a928be648b844b87532863",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
@@ -2296,7 +2296,7 @@
         ]
       },
       {
-        "sha256": "452a14747f3e645fa5fd715cd971183ef66dd9c97f9341d54457db85676f655d",
+        "sha256": "49775c02a0396450bcf0ee508e75e42a839a0dcbfaff6d6a64e19170bd9d3d10",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
@@ -2331,21 +2331,21 @@
         ]
       },
       {
-        "sha256": "5d289f2adeb32c92181ab91aba2800f530667f09fd5762c1b057e6d42e6e4805",
+        "sha256": "f26a29a7afd41676c809a924d18845a87c1256989420541273a5300f4d125506",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "dc04e06b4ed46836c17340d07b89991c23ae0e067f95a9a9e688538029ff409a",
+        "sha256": "7537b6b7720721ea1ff965532561af44567b6d9ff6874906ad82d1e483c036c6",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "3812b82e4a38da6ea6674671a5a5fc73bb3a1947125c68d147dd541afb17d807",
+        "sha256": "fae24aa44a366d771376c7c3ed236df652727078be752cbe0a50eb562e280204",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
@@ -2380,7 +2380,7 @@
         ]
       },
       {
-        "sha256": "fd37c660e412a45e9631bdbdd36cd37b5693982522754b5210eb23a92d611f93",
+        "sha256": "eaa2d263393f7d28c2a8f214c186c3846b4eb3c06bbee6a889e543df41b02b30",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
@@ -2394,7 +2394,7 @@
         ]
       },
       {
-        "sha256": "cc68e34488eb9ea5b4dd2ddd3aada5b44381ee6b0ca15ac4d6e94a8646cdc845",
+        "sha256": "ba7a2d52ce28d77f32c9ee8409b2e892764cb389a7c6b5fa3a37e7def303daa8",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
@@ -2429,21 +2429,21 @@
         ]
       },
       {
-        "sha256": "ae38219c229244a7b43caae4dd08ccddfe2860352e0875592b72d7043879b1b1",
+        "sha256": "f50be6ecda58c0e37b78196a245e636f45512d1f169fd23a4740c001a4c392be",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "c7f1810e844190732f8c140518df4e41e84e9eb908354ebb8530c84978a41bd4",
+        "sha256": "b0654272017f63314cc1212c1370bbc9ac5e7057057b82e87a58dce0ce848262",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
         ]
       },
       {
-        "sha256": "0204da3cadf70e82e0c2291f1c2fc84034e91b19af3d6b600e81122cc224996b",
+        "sha256": "cf1cb87ca07ab1db972df98933f2d5c5d3f6927a82459e6edb2bb5f1a22b2987",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
@@ -2457,7 +2457,7 @@
         ]
       },
       {
-        "sha256": "53efaacac83942f2399955812f1354dde57ded248cd58413e9cdedffbbfd00bb",
+        "sha256": "f545dcb49c81252d691e694065271b45c4780b701349d19d8a0d752cecf844b5",
         "kind": "historical_report",
         "source_ids": [
           "RROR"
@@ -2473,14 +2473,14 @@
     ],
     "studies/noise-band-momentum.md": [
       {
-        "sha256": "783036d2474637ce599659bb4bb790aec7454ed2588f4114d6c1074ccf6bb83e",
+        "sha256": "f7ff634727787660b4dd42ccb1bc4f808b91df2d303dd8721d366f19c68f188d",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
         ]
       },
       {
-        "sha256": "fd027ce5f51fcc213695a9a92a5282590b7b25e9d2fdb83f0eabfdac281e4d7a",
+        "sha256": "fbbda97c8b468112bcd5f71b766a799ec8a968e164d96f3aec347755acb271e7",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
@@ -2508,14 +2508,14 @@
         ]
       },
       {
-        "sha256": "fe49c0fcb555e9670ebca3c5e96781ace17222080752398f6ef633c97caf597c",
+        "sha256": "055b0644205f31b3bf25d9bb679296c18d3f9b5a56afa2f9599921ee95300af8",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
         ]
       },
       {
-        "sha256": "de36c54cd13e4fe573835ab9dbc745580f0f0429317bd1dee7f2ada52635e0f6",
+        "sha256": "b307b273c39f0efc0ff72a4a2eec250fb6b69e130a7a89d3ae546e75b186685b",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
@@ -2536,7 +2536,7 @@
         ]
       },
       {
-        "sha256": "9fa103cc07973c563643e0421cf0757c4f5395d53930cf5e9753c2c331658813",
+        "sha256": "3158f08b4d45f87821d4e6bd5117317dea6f1cc88ed4b1edda362b6b7bcbad9e",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
@@ -2557,21 +2557,21 @@
         ]
       },
       {
-        "sha256": "79d34d4828478fb6d40c50004a318a5272c51026cb111d9989e9164b4539dc7f",
+        "sha256": "f2e7d3e451744a39ab49df914e7b205ee396713acb5f29b10832f36a7373bfb2",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
         ]
       },
       {
-        "sha256": "881da3134fab1ada5c778b4a08dba40eb5449384a8312ed1a609db56fcba2553",
+        "sha256": "02ecfa83d24658bf0878c152071d03889d9bf289e1898d3d5ebc48e944fb055e",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
         ]
       },
       {
-        "sha256": "cb064472274ffebf94171e26e2f4b3b97045f62173a3e1c6d83352c1a1abfb04",
+        "sha256": "6560fca1ba23b246182d1f3ae543f1528727544d6c2e4307593f3fecd999edcb",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
@@ -2585,7 +2585,7 @@
         ]
       },
       {
-        "sha256": "b74e1ce08a830daa6d180c1da2e8141fedf34b45f1845c415a579682410ceab1",
+        "sha256": "3c8bd2aec60249f4525bc51ce14833cbfb171d5951ba82c78b650360b6f51b54",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
@@ -2606,7 +2606,7 @@
         ]
       },
       {
-        "sha256": "d17f84a17e82291dc4fe0a7b40ca649733c140dabc524efcc7de49d137b3622d",
+        "sha256": "6b46cccec2c248187c714c011e0e1f1d867ffc051b4f495d69c64fa7eefde5a5",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
@@ -2620,7 +2620,7 @@
         ]
       },
       {
-        "sha256": "eebf798954cca6a68fe4aa05e97a8aa4d35575ddbee52b9b6cbc9eac20035fd8",
+        "sha256": "870a532789cb2c34ff24c5d7659483bc3e083d1596f5d2a9d27afed9887c155c",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
@@ -2648,14 +2648,14 @@
         ]
       },
       {
-        "sha256": "9fcafd70ce64833e821bc01b5a22fa1e004b62c8d5140adcd31b26d766084f31",
+        "sha256": "d40ff0f083a4932f08500e9261faa650b34aab18d4a92bba2d39a08574f116c9",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
         ]
       },
       {
-        "sha256": "c5ffb144dcf017a4ad5971d6b9f8aa1ff5ef842942246fa4e919f50114576c6d",
+        "sha256": "092e3b70bc7ef17bef5c3867b827e0c9beb9933679d56a457c856607ecb45c09",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
@@ -2676,7 +2676,7 @@
         ]
       },
       {
-        "sha256": "819488739265fc8b0645c3acdc8ffb40df9095fabf42a038758a1e3096bd35a5",
+        "sha256": "102f77d23b2c8cbe987062a744259da83f90e8d5373e3a52dea1889f64d3335f",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
@@ -2690,7 +2690,7 @@
         ]
       },
       {
-        "sha256": "e161dce7f40414687bd0f567f06110d45b6af7ed79f4bcf47e8275c7ca5b8e57",
+        "sha256": "359c48bc3852b0c96149b594bb9d5ccdec35989128e39e9fcbcb85d23ae5a102",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
@@ -2704,14 +2704,14 @@
         ]
       },
       {
-        "sha256": "210dd2cff7f9f3875da8cb3d57e18f3812ffba52b56004e2fe8eb7c758ac4f89",
+        "sha256": "1f7d6336d5aaa2fbc3ae50e34f86c0b882ea66e110742a361cabc45b60b4be42",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
         ]
       },
       {
-        "sha256": "41f49668ab20957d5a4bf3e0e7e51b80ec429db04db114c964ff21f74e37c341",
+        "sha256": "22c7cc6bf7578433baa6aa1afa7781fd78c8940cee7fa1b2da35faf84664dbef",
         "kind": "historical_report",
         "source_ids": [
           "NBM"
@@ -2790,14 +2790,14 @@
         ]
       },
       {
-        "sha256": "3205c170d34ecc5d5f8d5c29399d9c989301ec14888edb44119bba44f288adaf",
+        "sha256": "a5d4a5f5f76b39b3d31b15b552b83024490ed272fce39722cf6e3379897b6f01",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
         ]
       },
       {
-        "sha256": "9ec14d1001a1dbb5f134a039cc33ad123d4a70db54c441bef143fb47c9d3ecbb",
+        "sha256": "4adc9b8d52af7374b2e966b99d57fed1c41a29c5f6a4147d9f3067f770c646b3",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
@@ -2811,7 +2811,7 @@
         ]
       },
       {
-        "sha256": "e81b4d2f3d42135184c6ddc5e821d37e76220581e90bfd4a9e244df0c9333bbf",
+        "sha256": "5ee433b63846c26067d4e5d13d4426fcd5164adb8376d4ec3faf1ff552954581",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
@@ -2832,14 +2832,14 @@
         ]
       },
       {
-        "sha256": "3df1d33c631ddcd07640e48772896248c34792a465bb745d677321717b563808",
+        "sha256": "d36e11c22b44b50db6ca655724672ab110b2be185efde2e7d65a56237badde88",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
         ]
       },
       {
-        "sha256": "c5b5f7d30e26bae6efafe9367b339640b5922ad45e7b8fb536dda36a474a835e",
+        "sha256": "27080d9f920a4c5bb8735704475ff40aa1c6373bfb6520dae3d2c536bac13f02",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
@@ -2853,7 +2853,7 @@
         ]
       },
       {
-        "sha256": "c5014fab4a37e544a3bd941b99a8ba10de1772063c3955cb613d235ad4594768",
+        "sha256": "5edd994f1fd6a841c02864250fb95117d59d4fb8da1a744dbb97ed755a11d967",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
@@ -2867,7 +2867,7 @@
         ]
       },
       {
-        "sha256": "acf24d23bbe9fdc11a66f2dc1c4933be78b9a65c8af2cf5d64d04cf461644736",
+        "sha256": "03c47d0918f7de9efd33fdcd73eee52658da6a9e655a72b6d4063c3b78fbf16c",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
@@ -2895,14 +2895,14 @@
         ]
       },
       {
-        "sha256": "9dfe0cc09c32b2175221b8d405ba6051b706b9e338dc9695d8f14ab11417065e",
+        "sha256": "286dae3ef0c52eafe0112a24a2ba944c91a787dbc2f0fbce81a684c31084b34d",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
         ]
       },
       {
-        "sha256": "7b3f185a04b851098375c53c2ecd7c26eb639d27fb296ea57d03226e1188cd57",
+        "sha256": "e79a6d45ad2b25430f00b9ef061436aeebbf41c0dd29c5a463547e268a69f96b",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
@@ -2916,7 +2916,7 @@
         ]
       },
       {
-        "sha256": "5e7fd9e42c504005eae05637e847165a73166a262b09d873940745c213dfa048",
+        "sha256": "b8d5f32734294b8ac7bacbe1348df7998ed96a7cfa77cdbd11fa636455bf5c66",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
@@ -2930,14 +2930,14 @@
         ]
       },
       {
-        "sha256": "a7f8cec2db53ac399947b817cbae1a7e2aae3308339c544d8cbc5768106401b9",
+        "sha256": "8e81484266c5cde4ffd6e5e8f637ff4fb901057067079d9634fca30dbd09f429",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
         ]
       },
       {
-        "sha256": "5ff59fad40756480f393f7852f188c321326460fb06336bfc34159284908d08a",
+        "sha256": "b68ed804b4c133be81ff18037fbaeb10c971b502a9d25ec49bb37ef667f09cb7",
         "kind": "historical_report",
         "source_ids": [
           "LORB"
@@ -3498,7 +3498,7 @@
         "ORBF2"
       ],
       "inputs": {
-        "data/period-curves.json": "a7b555759edf082e9b8d51695ae5324be4fced8398ebf2e80676874f01bc7111"
+        "data/period-curves.json": "6d9e18e73dec512d71c97adf40433c0b3e74b6f8ba82af2ed8728007a9bed158"
       }
     },
     {
@@ -3510,7 +3510,7 @@
         "US5M"
       ],
       "inputs": {
-        "data/period-curves.json": "a7b555759edf082e9b8d51695ae5324be4fced8398ebf2e80676874f01bc7111"
+        "data/period-curves.json": "6d9e18e73dec512d71c97adf40433c0b3e74b6f8ba82af2ed8728007a9bed158"
       }
     },
     {
@@ -3521,7 +3521,7 @@
         "IX3"
       ],
       "inputs": {
-        "data/period-curves.json": "a7b555759edf082e9b8d51695ae5324be4fced8398ebf2e80676874f01bc7111"
+        "data/period-curves.json": "6d9e18e73dec512d71c97adf40433c0b3e74b6f8ba82af2ed8728007a9bed158"
       }
     },
     {
@@ -3531,7 +3531,7 @@
         "B09"
       ],
       "inputs": {
-        "data/period-curves.json": "a7b555759edf082e9b8d51695ae5324be4fced8398ebf2e80676874f01bc7111"
+        "data/period-curves.json": "6d9e18e73dec512d71c97adf40433c0b3e74b6f8ba82af2ed8728007a9bed158"
       }
     }
   ],

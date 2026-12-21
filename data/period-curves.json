@@ -19,7 +19,7 @@
     "periods": [
       "DISCOVERY",
       "1 Jun 2025",
-      "OUT OF SAMPLE"
+      "LATER TEST"
     ],
     "ticks": [
       -20,
@@ -366,7 +366,7 @@
     ],
     "notes": [
       "Closed trades by entry month. Breaks separate independently initialised windows.",
-      "Later windows start in June 2025 and April 2026. No return is assigned to the gaps."
+      "Prior exposure and partial coverage. Gaps separate tests and contribute no assumed return."
     ]
   },
   "orb-timing-history.svg": {
@@ -389,7 +389,7 @@
     "periods": [
       "DISCOVERY",
       "1 Jan 2024",
-      "OUT OF SAMPLE"
+      "FROZEN TEST"
     ],
     "ticks": [
       -20,
@@ -1072,7 +1072,7 @@
     ],
     "notes": [
       "Long only, 60-minute range. Closed trades grouped by signal month.",
-      "December 2023 was reserved for settlement. Both lines resume at their prior totals."
+      "December 2023 was for settlement. Settings were frozen for the later historical test."
     ]
   },
   "orbindex-history.svg": {
@@ -1095,7 +1095,7 @@
     "periods": [
       "DISCOVERY",
       "1 Jan 2024",
-      "OUT OF SAMPLE"
+      "LATER TEST"
     ],
     "ticks": [
       -50,
@@ -1721,7 +1721,7 @@
       }
     ],
     "notes": [
-      "Two independent tests by exit month. Each starts at zero. The filter test uses earlier dates.",
+      "Separate tests by exit month. Both start at zero. The filter was tested on earlier dates.",
       "The line between tests marks a reset, not a forward holdout. Commission excluded."
     ]
   }

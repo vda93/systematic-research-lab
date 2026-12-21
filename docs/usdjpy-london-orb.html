@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>London Breakout | TradingBotHQ</title>
+<title>London Breakout | Andrew Vu</title>
 <meta name="description" content="A USDJPY morning breakout tested across two historical samples. Ten winning trades accounted for nearly all the later profit.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="article">
@@ -20,7 +20,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="shell nav">
 <a class="wordmark" href="index.html">Andrew Vu <span>Research</span></a>
-<nav aria-label="Main navigation"><a href="index.html#research">Studies</a>
+<nav aria-label="Main navigation"><a href="index.html#about">About</a><a href="index.html#research">Studies</a>
 <a href="index.html#method">Methods</a>
 <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md">Evidence</a> <a href="https://github.com/vda93/systematic-research-lab">GitHub</a></nav>
 </div></header>
@@ -28,26 +28,31 @@
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#research">Studies</a>
 <span aria-hidden="true"> / </span><span aria-current="page">London Breakout</span></nav>
 <article class="study-expanded"><div class="article-head">
-<p class="kicker">Rules, results and research decisions</p>
+<p class="study-meta">USDJPY · Prior exposure</p>
 <h1>What happens after London breaks the morning range?</h1>
 <p class="lead">A simple USDJPY rule gives the market one hour to break out and the rest of the London day to keep going. There is no profit target.</p>
-<div class="study-summary"><div class="decision-panel"><p><strong>Decision.</strong></p>
+<div class="study-summary"><div class="decision-panel"><p><strong>Dependent on a few wins</strong></p>
 <p>Ten trades accounted for nearly all of the later profit. Without them, +59.74R fell to +0.91R.</p></div>
 <div class="limitation-panel"><p><strong>Main limitation.</strong></p>
-<p>A few large wins carry most of the later return. Higher costs weaken the statistical evidence.</p></div></div>
+<p>The recorded spread was zero at 432 of 436 entries. Charging a fixed spread and extra slippage still left a profit, but the range of plausible average returns included zero. Related yen research had already used some of the later history.</p></div></div>
+<details><summary>How I judged the result</summary>
+<p>Check the unchanged London session on later dates. Profit stayed positive, but the interval under higher costs included zero.</p><p>The schedule search and removal of large wins measure sensitivity. A prospective test would need new dates and observed execution costs.</p></details>
 </div><div class="article-layout">
 <nav class="contents" aria-label="Article contents"><strong>In this study</strong>
-<ul><li class="contents-group"><span>The trade</span></li><li><a href="#section-1">A one-hour window in London</a></li><li class="contents-group"><span>Performance</span></li><li><a href="#section-2">How much came after the split?</a></li><li class="contents-group"><span>In sample · January 2020 to December 2023</span></li><li><a href="#section-3">Which days count?</a></li><li class="contents-group"><span>Out of sample · January 2024 to November 2026</span></li><li><a href="#section-4">Did the same clock still work?</a></li><li><a href="#section-5">What if spreads were wider?</a></li><li><a href="#section-6">How many winners carried the result?</a></li><li class="contents-group"><span>After the split · Schedule sensitivity</span></li><li><a href="#section-7">Could we have picked a better hour?</a></li><li><a href="#section-8">Sharpe ratios after costs and selection</a></li><li><a href="#section-9">The two historical samples side by side</a></li><li class="contents-group"><span>Verdict</span></li><li><a href="#section-10">What would count as new evidence?</a></li><li><a href="#verification">Data and verification</a></li></ul></nav>
+<ul><li class="contents-group"><span>The trade</span></li><li><a href="#section-1">A one-hour window in London</a></li><li class="contents-group"><span>Performance</span></li><li><a href="#section-2">How much came after the split?</a></li><li class="contents-group"><span>In sample · January 2020 to December 2023</span></li><li><a href="#section-3">Which days count?</a></li><li class="contents-group"><span>Later test with prior exposure · January 2024 to November 2026</span></li><li><a href="#section-4">Did the same clock still work?</a></li><li><a href="#section-5">What if spreads were wider?</a></li><li><a href="#section-6">How many winners carried the result?</a></li><li class="contents-group"><span>After the split · Schedule sensitivity</span></li><li><a href="#section-7">Could I have picked a better hour?</a></li><li><a href="#section-8">Sharpe ratios after costs and selection</a></li><li><a href="#section-9">The two historical samples side by side</a></li><li class="contents-group"><span>Verdict</span></li><li><a href="#section-10">What would count as new evidence?</a></li><li><a href="#verification">Data and verification</a></li></ul></nav>
+<details class="mobile-contents"><summary>In this study</summary><ul><li class="contents-group"><span>The trade</span></li><li><a href="#section-1">A one-hour window in London</a></li><li class="contents-group"><span>Performance</span></li><li><a href="#section-2">How much came after the split?</a></li><li class="contents-group"><span>In sample · January 2020 to December 2023</span></li><li><a href="#section-3">Which days count?</a></li><li class="contents-group"><span>Later test with prior exposure · January 2024 to November 2026</span></li><li><a href="#section-4">Did the same clock still work?</a></li><li><a href="#section-5">What if spreads were wider?</a></li><li><a href="#section-6">How many winners carried the result?</a></li><li class="contents-group"><span>After the split · Schedule sensitivity</span></li><li><a href="#section-7">Could I have picked a better hour?</a></li><li><a href="#section-8">Sharpe ratios after costs and selection</a></li><li><a href="#section-9">The two historical samples side by side</a></li><li class="contents-group"><span>Verdict</span></li><li><a href="#section-10">What would count as new evidence?</a></li><li><a href="#verification">Data and verification</a></li></ul></details>
 <div class="reading"><section id="section-1" class="chapter-start">
 <p class="chapter-label">The trade</p>
 <h2>A one-hour window in London</h2>
-<p>From 06:00 up to 09:00 London time, record the highest and lowest bid. From 09:00 up to 10:00 enter once on the first bid strictly outside that range. A touch leaves us flat. A break above buys at the ask. A break below sells at the bid. Historical London daylight saving determines both windows.</p>
-<p>The opposite edge is the stop. We accept the available exit price if the market jumps past it. If the trade survives, close on the first supported quote from 18:00. One R is the distance from the executable entry to the original stop. A small opening range can make an ordinary afternoon move worth several R.</p>
+<p>From 06:00 up to 09:00 London time, record the highest and lowest bid. From 09:00 up to 10:00 enter once on the first bid strictly outside that range. A touch does not trigger an entry. A break above buys at the ask. A break below sells at the bid. Historical London daylight saving determines both windows.</p>
+<p>The opposite edge is the stop. I accept the available exit price if the market jumps past it. If the trade survives, close on the first supported quote from 18:00. One R is the distance from the executable entry to the original stop. A small opening range can make an ordinary afternoon move worth several R.</p>
 <figure class="figure-block">
-<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
-<section class="figure-scroll" tabindex="0" aria-label="Figure: A one-hour window in London">
-<a class="chart" href="plots/usdjpy-london-orb-entry.svg"><img src="plots/usdjpy-london-orb-entry.svg" width="920" height="440" alt="The morning range sets the risk on both sides" loading="lazy"></a>
+<span id="fit-usdjpy-london-orb-entry"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: A one-hour window in London" id="zoom-usdjpy-london-orb-entry">
+<a class="chart" href="#zoom-usdjpy-london-orb-entry"><img src="plots/usdjpy-london-orb-entry.svg" width="920" height="440" alt="The morning range sets the risk on both sides" loading="lazy"></a>
 </section>
+<a class="fit-chart" href="#fit-usdjpy-london-orb-entry">Fit chart to screen</a>
 <figcaption>Illustrative long trade. The trigger uses the first qualifying quote, without waiting for the candle to close. If neither edge breaks in the entry hour, the day finishes flat. <a href="plots/usdjpy-london-orb-entry.svg">Open full-size figure</a></figcaption></figure>
 </section><section id="section-2" class="chapter-start">
 <p class="chapter-label">Performance</p>
@@ -57,40 +62,42 @@
 <p>Returns are added before rounding. The vertical marker shows the first calendar day of the later test. Monthly totals hide fluctuations within each month.</p>
 <p class="table-note">On small screens, scroll sideways to see every column.</p>
 <section class="table-scroll" tabindex="0" aria-label="How much came after the split?"><table>
-<thead><tr><th scope="col">Result in R</th><th scope="col">Discovery</th><th scope="col">Out of sample</th><th scope="col">Total</th></tr></thead><tbody>
+<thead><tr><th scope="col">Result in R</th><th scope="col">Discovery</th><th scope="col">Later test with prior exposure</th><th scope="col">Total</th></tr></thead><tbody>
 <tr><td>Recorded spread and commission</td><td>+92.24</td><td>+59.74</td><td>+151.98</td></tr>
 <tr><td>Fixed spread, commission and slippage</td><td>+41.87</td><td>+32.42</td><td>+74.29</td></tr>
 </tbody></table></section>
 </details>
 <figure class="figure-block">
-<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
-<section class="figure-scroll" tabindex="0" aria-label="Figure: How much came after the split?">
-<a class="chart" href="plots/london-history.svg"><img src="plots/london-history.svg" width="920" height="488" alt="London Breakout  /  Cumulative R" loading="lazy"></a>
+<span id="fit-london-history"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: How much came after the split?" id="zoom-london-history">
+<a class="chart" href="#zoom-london-history"><img src="plots/london-history.svg" width="920" height="488" alt="London Breakout  /  Cumulative R" loading="lazy"></a>
 </section>
+<a class="fit-chart" href="#fit-london-history">Fit chart to screen</a>
 <figcaption>January 2020 to November 2026. Each eligible London day starts flat. Both lines include commission. The stress test uses a fixed 1.2-pip spread and one extra pip of round-trip slippage. The curve excludes open losses. <a href="plots/london-history.svg">Open full-size figure</a></figcaption></figure>
 </section><section id="section-3" class="chapter-start">
 <p class="chapter-label">In sample · January 2020 to December 2023</p>
 <h2>Which days count?</h2>
-<p>We could evaluate 963 weekdays. On 386 the price stayed inside the range during the entry hour. Counting those days at zero, the rule made +0.09579R per day.</p>
+<p>I could evaluate 963 weekdays. On 386 the price stayed inside the range during the entry hour. Counting those days at zero, the rule made +0.09579R per day.</p>
 <details><summary>Coverage, commissions and the denominator</summary>
-<p>Each London date starts hypothetically flat. Before scoring a trade we check whether Exness Raw Spread quotes can support that day’s range, entry and exit rules. This gives the return on an eligible day. It leaves continuous account exposure during outages unanswered.</p>
-<p>From January 29, 2020 through December 29, 2023 we admitted 963 of 1,023 weekdays. On 386 of those days the market never broke the range in time. Those zeros belong in the average. The remaining 577 trades earned +92.24R after observed spreads and a modeled commission of USD 3.50 per 100,000 units per side.</p>
+<p>Each London date starts hypothetically flat. Before scoring a trade I check whether Exness Raw Spread quotes can support that day’s range, entry and exit rules. This gives the return on an eligible day. It leaves continuous account exposure during outages unanswered.</p>
+<p>From January 29, 2020 through December 29, 2023 I admitted 963 of 1,023 weekdays. On 386 of those days the market never broke the range in time. Those zeros belong in the average. The remaining 577 trades earned +92.24R after observed spreads and a modeled commission of USD 3.50 per 100,000 units per side.</p>
 <p>Dividing by trades gives about +0.160R per trade. Dividing by every admitted day gives +0.09579R. The second figure is the more useful one when comparing two schedules that trade at different frequencies.</p>
 </details>
 </section><section id="section-4" class="chapter-start">
-<p class="chapter-label">Out of sample · January 2024 to November 2026</p>
+<p class="chapter-label">Later test with prior exposure · January 2024 to November 2026</p>
 <h2>Did the same clock still work?</h2>
 <p>The later test earned +59.74R. Nearly three quarters came in 2024. In 2025 the same rule earned just +1.55R and lost 5.91R under higher costs. Related USDJPY studies had already used some of this history.</p>
 <details><summary>Dates, exposure and annual breakdown</summary>
-<p>We froze the rule before evaluating January 1, 2024 through November 30, 2026. The first usable date was January 2. Of 761 weekdays, 749 qualified and 313 had no breakout. The win rate barely changed, but mean return fell to +0.07976R per admitted date. Other USDJPY work had already used related history. This is a chronological check with prior exposure.</p>
+<p>I froze the rule before evaluating January 1, 2024 through November 30, 2026. The first usable date was January 2. Of 761 weekdays, 749 qualified and 313 had no breakout. The win rate barely changed, but mean return fell to +0.07976R per admitted date. Other USDJPY work had already used related history. This is a chronological check with prior exposure.</p>
 <p>The path matters. In 2024 the rule made +44.09R. In 2025 it added only +1.55R at recorded prices and lost 5.91R under higher costs. The first eleven months of 2026 contributed +14.10R in the base case and +2.72R under stress.</p>
 </details>
 </section><section id="section-5">
 <h2>What if spreads were wider?</h2>
 <p>The recorded spread was zero at 432 of 436 entries. Charging a fixed spread and extra slippage still left a profit, but the range of plausible average returns included zero.</p>
 <details><summary>20,000 block draws and uncertainty around the mean</summary>
-<p>In the later sample, 432 of 436 entry quotes showed zero spread. Observed prices enter the base model directly and assume zero latency. What if a trader consistently paid more? We replaced the recorded spread with a fixed 1.2 pips, kept commission, then added another pip of round-trip slippage.</p>
-<p>Using 20,000 block draws, we varied the sign of centered daily returns together within 28-calendar-day blocks. This preserves some dependence between nearby dates. The conditional 95% intervals for base mean R per admitted day were [0.02807, 0.16418] in discovery and [0.00703, 0.15268] later. The reported later interval under combined stress includes zero. A positive stressed total alone cannot settle the question.</p>
+<p>In the later sample, 432 of 436 entry quotes showed zero spread. Observed prices enter the base model directly and assume zero latency. What if a trader consistently paid more? I replaced the recorded spread with a fixed 1.2 pips, kept commission, then added another pip of round-trip slippage.</p>
+<p>Using 20,000 block draws, I varied the sign of centered daily returns together within 28-calendar-day blocks. This preserves some dependence between nearby dates. The conditional 95% intervals for base mean R per admitted day were [0.02807, 0.16418] in discovery and [0.00703, 0.15268] later. The reported later interval under combined stress includes zero. A positive stressed total alone cannot settle the question.</p>
 </details>
 <p class="table-note">On small screens, scroll sideways to see every column.</p>
 <section class="table-scroll" tabindex="0" aria-label="What if spreads were wider?"><table>
@@ -101,24 +108,26 @@
 </tbody></table></section>
 </section><section id="section-6">
 <h2>How many winners carried the result?</h2>
-<p>We ranked the settled trades separately within each cost model and removed the largest gains without replacing them. Dropping a single winner left +46.29R in the base case. Dropping ten removed roughly 98.5% of the net gain. At higher costs, removing just five already pushed the total below zero.</p>
+<p>I ranked the settled trades separately within each cost model and removed the largest gains without replacing them. Dropping a single winner left +46.29R in the base case. Dropping ten removed roughly 98.5% of the net gain. At higher costs, removing just five already pushed the total below zero.</p>
 <p>A trader cannot identify those winners in advance. This exercise measures how sensitive the history is to missing a handful of moves. It also explains why capping profits would change the strategy enough to require its own test.</p>
 <figure class="figure-block">
-<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
-<section class="figure-scroll" tabindex="0" aria-label="Figure: How many winners carried the result?">
-<a class="chart" href="plots/usdjpy-london-orb-tail.svg"><img src="plots/usdjpy-london-orb-tail.svg" width="920" height="410" alt="The later result depends on a small number of trades" loading="lazy"></a>
+<span id="fit-usdjpy-london-orb-tail"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: How many winners carried the result?" id="zoom-usdjpy-london-orb-tail">
+<a class="chart" href="#zoom-usdjpy-london-orb-tail"><img src="plots/usdjpy-london-orb-tail.svg" width="920" height="410" alt="The later result depends on a small number of trades" loading="lazy"></a>
 </section>
+<a class="fit-chart" href="#fit-usdjpy-london-orb-tail">Fit chart to screen</a>
 <figcaption>The ten largest base-case wins contributed about 58.83R. Under stress, the remaining trades lost 23.88R. <a href="plots/usdjpy-london-orb-tail.svg">Open full-size figure</a></figcaption></figure>
 </section><section id="section-7" class="chapter-start">
 <p class="chapter-label">After the split · Schedule sensitivity</p>
-<h2>Could we have picked a better hour?</h2>
-<p>We compared 27 nearby schedules. With higher costs, the schedule chosen on one half of the data lost money on the other half in roughly one split out of five.</p>
+<h2>Could I have picked a better hour?</h2>
+<p>I compared 27 nearby schedules. With higher costs, the schedule chosen on one half of the data lost money on the other half in roughly one split out of five.</p>
 <details><summary>Probability of Backtest Overfitting (PBO) and split results</summary>
-<p>We went back to discovery history and varied range start, range end and exit across 27 nearby schedules. Requiring usable quotes for every schedule left 929 common dates. We trimmed the last one to form 16 consecutive blocks of 58. Each of the 12,870 ways to choose eight blocks for training leaves eight for comparison.</p>
+<p>I went back to discovery history and varied range start, range end and exit across 27 nearby schedules. Requiring usable quotes for every schedule left 929 common dates. I trimmed the last one to form 16 consecutive blocks of 58. Each of the 12,870 ways to choose eight blocks for training leaves eight for comparison.</p>
 <p>Rank the schedules by average daily R on the training half. How often does the winner fall to the middle of the pack or worse on the other half? At recorded costs it happened in 39.21% of splits. Under stress the fraction rose only slightly, but the frequency of an outright loss in the other half changed sharply.</p>
 <p>Here PBO counts a training winner that ranks at or below the median on the complementary dates. It rose from 39.21% to 41.52%. A poor rank and a loss are different outcomes. Several schedules can make money together.</p>
 <p class="table-note">On small screens, scroll sideways to see every column.</p>
-<section class="table-scroll" tabindex="0" aria-label="Could we have picked a better hour?"><table>
+<section class="table-scroll" tabindex="0" aria-label="Could I have picked a better hour?"><table>
 <thead><tr><th scope="col">Training winner on complementary dates</th><th scope="col">Recorded + commission</th><th scope="col">Combined stress</th></tr></thead><tbody>
 <tr><td>Median rank or worse</td><td>39.21%</td><td>41.52%</td></tr>
 <tr><td>Negative mean R</td><td>1.06%</td><td>21.90%</td></tr>
@@ -163,24 +172,26 @@
 </tbody></table></section>
 </details>
 <figure class="figure-block">
-<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
-<section class="figure-scroll" tabindex="0" aria-label="Figure: The two historical samples side by side">
-<a class="chart" href="plots/usdjpy-london-orb.svg"><img src="plots/usdjpy-london-orb.svg" width="780" height="300" alt="Modeled net R by historical sample" loading="lazy"></a>
+<span id="fit-usdjpy-london-orb"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: The two historical samples side by side" id="zoom-usdjpy-london-orb">
+<a class="chart" href="#zoom-usdjpy-london-orb"><img src="plots/usdjpy-london-orb.svg" width="780" height="300" alt="Modeled net R by historical sample" loading="lazy"></a>
 </section>
+<a class="fit-chart" href="#fit-usdjpy-london-orb">Fit chart to screen</a>
 <figcaption>The historical comparison and the winner-removal test answer different questions. The last pair uses base costs and excludes the top ten winners in each period. <a href="plots/usdjpy-london-orb.svg">Open full-size figure</a></figcaption></figure>
 </section><section id="section-10" class="chapter-start">
 <p class="chapter-label">Verdict</p>
 <h2>What would count as new evidence?</h2>
-<p>We still need genuinely new dates and real execution costs. A few missed breakouts could change the conclusion.</p>
+<p>I still need genuinely new dates and real execution costs. A few missed breakouts could change the conclusion.</p>
 <details><summary>What the historical records can establish</summary>
-<p>The later period finished positive at both cost levels. The much weaker middle year, the dependence on a few winners and the uncertain stressed mean make execution central to the next test. We would need unseen dates with the clock unchanged, including rejected orders, missed breakouts and realized costs. We have no completed prospective sample to append.</p>
+<p>The later period finished positive at both cost levels. The much weaker middle year, the dependence on a few winners and the uncertain stressed mean make execution central to the next test. I would need unseen dates with the clock unchanged, including rejected orders, missed breakouts and realized costs. I have no completed prospective sample to append.</p>
 <p>The reconstruction and chronological evaluation provide the daily and cost ledgers. The interval estimates and local schedule rankings come from separate reports. Financing, actual account access and fills remain unresolved. The monthly curve represents hypothetical trades starting flat each day.</p>
 </details>
-</section><section id="verification"><h2>Data and verification</h2><p>Published aggregates reproduce the charts. Backtests require private quotes and strategy code.</p><p>The USDJPY reconstruction uses the same London clock and execution rules in both periods.</p><p>C001 discovery and C002 chronological evaluation. Monthly totals and winner-removal scenarios were recalculated from the later cost ledger.</p><p>The local schedule study uses discovery dates only. Its training and comparison splits overlap. The confidence intervals come from the archived evaluation.</p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#lorb">Evidence register</a></p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/usdjpy-london-orb.md">Complete research record</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/usdjpy-london-orb-public.json">Published aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/security.md#reproduce-the-checks">Reproduce the figures</a></p></section></div>
+</section><section id="verification"><h2>Data and verification</h2><p>Published aggregates reproduce the charts. Backtests require private quotes and strategy code.</p><p>The USDJPY reconstruction uses the same London clock and execution rules in both periods.</p><p>Discovery and chronological evaluation. Monthly totals and winner-removal scenarios were recalculated from the later cost ledger.</p><p>The local schedule study uses discovery dates only. Its training and comparison splits overlap. The confidence intervals come from the archived evaluation.</p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#lorb">Evidence register</a></p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/usdjpy-london-orb.md">Complete research record</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/usdjpy-london-orb-public.json">Published aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/security.md#reproduce-the-checks">Reproduce the figures</a></p></section></div>
 </div></article>
-<nav class="related" aria-label="Study navigation"><a href="ror-retest.html">FX Opening Range Breakouts</a> · <a href="noise-band-momentum.html">Noise Band Momentum</a> · <a href="orb-setup-filters.html">ORB Setup and Filters</a> · <a href="orbindex.html">ORBINDEX</a> · <a href="macroimpulse.html">News-Release Trading</a></nav>
+<nav class="related" aria-label="Study navigation"><a href="ror-retest.html">FX Opening Range Breakouts</a> · <a href="noise-band-momentum.html">Noise Band Momentum</a> · <a href="orb-setup-filters.html">US Cash Open Breakouts</a> · <a href="us500-breakout-timing.html">US500 Breakout Timing</a> · <a href="orbindex.html">Global Index Breakouts</a> · <a href="macroimpulse.html">Trading Economic News</a></nav>
 </main>
-<footer><div class="shell foot"><span>TradingBotHQ · Public research</span>
+<footer><div class="shell foot"><span>Andrew Vu · Systematic trading research</span>
 <nav aria-label="Publication information"><a href="https://www.linkedin.com/in/andrew-vu-4861b9191/">Andrew Vu on LinkedIn</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/provenance.md">Provenance</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/limitations.md">Limitations</a></nav></div></footer>
 </body>
 </html>

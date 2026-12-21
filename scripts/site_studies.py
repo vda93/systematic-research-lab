@@ -8,8 +8,8 @@ STUDIES = json.loads(r"""{
   "ror-retest": {
     "name": "FX Opening Range Breakouts",
     "topic": "FX breakout comparison",
-    "subtitle": "Should you buy when the clock says so, or wait for price to break the morning range? We tested both on USDJPY and AUDJPY.",
-    "decision": "Buying without confirmation earned more, but the largest decline in closed results was nearly four times as deep. Waiting helped limit losses in this sample.",
+    "subtitle": "Should you buy when the clock says so, or wait for price to break the morning range? I tested both on USDJPY and AUDJPY.",
+    "decision": "Buying at the same time without waiting for a breakout earned more. Its closed drawdown was nearly four times as deep. Order rejections differed sharply, so the comparison cannot isolate the effect of waiting.",
     "caveat": "Portfolio selection used previously seen outcomes. The later comparison is too short to establish a winner.",
     "sections": [
       {
@@ -17,7 +17,7 @@ STUDIES = json.loads(r"""{
         "paragraphs": [
           "{valueaa}",
           "{valueab}",
-          "That test uses the original range geometry even when we later change the exit. Otherwise, a more distant target could let extra trades through the entry filter and we would be comparing different signals."
+          "That test uses the original range geometry even when I later change the exit. Otherwise, a more distant target could let extra trades through the entry filter and I would be comparing different signals."
         ],
         "sources": [
           "RROR"
@@ -30,6 +30,7 @@ STUDIES = json.loads(r"""{
       {
         "heading": "How did the portfolios perform across the split?",
         "paragraphs": [
+          "I chose the portfolios after seeing historical results. The shaded area shows how these allocations would have performed on later dates. Only the final matched comparison held both allocations fixed after selection.",
           "{valueac}"
         ],
         "sources": [
@@ -45,7 +46,7 @@ STUDIES = json.loads(r"""{
           "heading": [
             "Result in budget-R",
             "Discovery",
-            "Out of sample",
+            "Retrospective comparison",
             "Total"
           ],
           "rows": [
@@ -68,7 +69,7 @@ STUDIES = json.loads(r"""{
         "caption": "{valueal}"
       },
       {
-        "heading": "What happens if we let winners run?",
+        "heading": "What happens if I let winners run?",
         "paragraphs": [
           "{valueam}"
         ],
@@ -148,7 +149,7 @@ STUDIES = json.loads(r"""{
         "detail": [
           "{valuebo}",
           "{valuebp}",
-          "We required evidence of improvement after accounting for five attempts. Every one-sided Bonferroni-adjusted lower bound was negative. All five wider stops also increased drawdown when open positions were marked to market. We kept the original stop."
+          "I required evidence of improvement after accounting for five attempts. Every one-sided Bonferroni-adjusted lower bound was negative. All five wider stops also increased drawdown when open positions were marked to market. I kept the original stop."
         ],
         "label": "Five paired tests, uncertainty and prior exposure",
         "fold": true,
@@ -465,15 +466,15 @@ STUDIES = json.loads(r"""{
     "data": "data/ror-retest-public.json",
     "facts": {
       "valueaa": {
-        "value": "Suppose a currency pair trades between 99 and 101. Once the range closes, the high becomes the trigger, the midpoint at 100 becomes the stop and a full range above the high gives a target of 103. The trade is long. We want a move that has begun, with enough distance left to pay for being wrong.",
+        "value": "Suppose a currency pair trades between 99 and 101. Once the range closes, the high becomes the trigger, the midpoint at 100 becomes the stop and a full range above the high gives a target of 103. The trade is long. I want a move that has begun, with enough distance left to pay for being wrong.",
         "source": "RROR"
       },
       "valueab": {
-        "value": "For the next 120 minutes, wait for the first completed five-minute bid candle to close strictly above the high. On the next quote, buying at an ask of 101.40 risks 1.40 to make 1.60. The trade qualifies. Buying at 102 risks 2 to make 1. In that case the rule waits for a pullback to the high. If price runs away, we can miss the move.",
+        "value": "For the next 120 minutes, wait for the first completed five-minute bid candle to close strictly above the high. On the next quote, buying at an ask of 101.40 risks 1.40 to make 1.60. The trade qualifies. Buying at 102 risks 2 to make 1. In that case the rule waits for a pullback to the high. If price runs away, I can miss the move.",
         "source": "RROR"
       },
       "valueac": {
-        "value": "We applied the same weights to both periods, splitting risk between two rules in P0 and three in P3. After January 1, 2024, P0 added 43.25 budget-R and P3 added 52.06. One budget-R is the risk shared across the portfolio.",
+        "value": "I applied the same weights to both periods, splitting risk between two rules in P0 and three in P3. After January 1, 2024, P0 added 43.25 budget-R and P3 added 52.06. One budget-R is the risk shared across the portfolio.",
         "source": "RROR"
       },
       "valuead": {
@@ -521,11 +522,11 @@ STUDIES = json.loads(r"""{
         "source": "RROR"
       },
       "valueao": {
-        "value": "We started with 40 timing and direction rules from earlier research. The discovery history contains 386.45 million ordered Exness bid and ask observations across seven currency pairs and the German equity index. We used February 1, 2020 through November 30, 2023 for new setups and left December for existing positions to finish.",
+        "value": "I started with 40 timing and direction rules from earlier research. The discovery history contains 386.45 million ordered Exness bid and ask observations across seven currency pairs and the German equity index. I used February 1, 2020 through November 30, 2023 for new setups and left December for existing positions to finish.",
         "source": "RROR"
       },
       "valueap": {
-        "value": "For each rule we tried 12 range lengths, from 5 to 60 minutes in five-minute steps. Each had the original exit and four fixed targets. This made 2,400 combinations. One R measures the distance from requested entry to initial stop. A worse fill can therefore lose more than one R.",
+        "value": "For each rule I tried 12 range lengths, from 5 to 60 minutes in five-minute steps. Each had the original exit and four fixed targets. This made 2,400 combinations. One R measures the distance from requested entry to initial stop. A worse fill can therefore lose more than one R.",
         "source": "RROR"
       },
       "valueaq": {
@@ -601,15 +602,15 @@ STUDIES = json.loads(r"""{
         "source": "RROR"
       },
       "valuebi": {
-        "value": "We tried targets as far away as 15R. A trade that stays open longer has more chances to hit a gap in the quotes. By 15R we could fully trace just four of the 480 rules.",
+        "value": "I tried targets as far away as 15R. A trade that stays open longer has more chances to hit a gap in the quotes. By 15R I could fully trace just four of the 480 rules.",
         "source": "RROR"
       },
       "valuebj": {
-        "value": "We extended the grid to 15R, then required every position to have a traceable outcome. Longer trades have more opportunity to encounter a gap in the quote history. At 2R we could follow 233 of 480 policies completely. At 15R only four survived. Ranking those four against the earlier 233 would mix a target change with a change in who made it into the comparison.",
+        "value": "I extended the grid to 15R, then required every position to have a traceable outcome. Longer trades have more opportunity to encounter a gap in the quote history. At 2R I could follow 233 of 480 policies completely. At 15R only four survived. Ranking those four against the earlier 233 would mix a target change with a change in who made it into the comparison.",
         "source": "RROR"
       },
       "valuebk": {
-        "value": "Across all 7,200 combinations, 6,051 policies were censored, 72 reached the cutoff and 30 were invalid. The 1,047 complete policies included 289 original exits. We kept known days with no trade in daily averages. At added debits of zero, 0.05R and 0.10R per close, respectively 830, 659 and 425 complete policies had positive average daily returns. Many shared the same trades.",
+        "value": "Across all 7,200 combinations, 6,051 policies were censored, 72 reached the cutoff and 30 were invalid. The 1,047 complete policies included 289 original exits. I kept known days with no trade in daily averages. At added debits of zero, 0.05R and 0.10R per close, respectively 830, 659 and 425 complete policies had positive average daily returns. Many shared the same trades.",
         "source": "RROR"
       },
       "valuebl": {
@@ -617,15 +618,15 @@ STUDIES = json.loads(r"""{
         "source": "RROR"
       },
       "valuebm": {
-        "value": "We gave five promising rules 25% more room before stopping out. Two still earned more in the later period. All five suffered deeper losses while positions were open. We kept the original stops.",
+        "value": "I gave five promising rules 25% more room before stopping out. Two still earned more in the later period. All five suffered deeper losses while positions were open. I kept the original stops.",
         "source": "RROR"
       },
       "valuebn": {
-        "value": "Out of sample · January 2024 to July 2026",
+        "value": "Retrospective comparison · January 2024 to July 2026",
         "source": "RROR"
       },
       "valuebo": {
-        "value": "We carried 19 frozen rules into 943 New York calendar dates and allowed August for settlement. Fifteen paths were complete. Four had gaps. Related research had already touched these dates, so the split tests chronological persistence with limited independence.",
+        "value": "I carried 19 frozen rules into 943 New York calendar dates and allowed August for settlement. Fifteen paths were complete. Four had gaps. Related research had already touched these dates, so the split tests chronological persistence with limited independence.",
         "source": "RROR"
       },
       "valuebp": {
@@ -713,7 +714,7 @@ STUDIES = json.loads(r"""{
         "source": "RROR"
       },
       "valueck": {
-        "value": "One budget-R is the total risk shared across the rules. The baseline buys USDJPY and AUDJPY, risking half the budget on each. We deduct 0.05R per closed trade before applying those weights. Dropping the breakout requirement earned an extra 7.31 budget-R, but drawdown rose from 8.94 to 34.74. The filter may help most by changing when we take risk.",
+        "value": "One budget-R is the total risk shared across the rules. The baseline buys USDJPY and AUDJPY, risking half the budget on each. I deduct 0.05R per closed trade before applying those weights. Dropping the breakout requirement earned an extra 7.31 budget-R, but drawdown rose from 8.94 to 34.74. The filter may help most by changing when I take risk.",
         "source": "RROR"
       },
       "valuecl": {
@@ -721,7 +722,7 @@ STUDIES = json.loads(r"""{
         "source": "RROR"
       },
       "valuecm": {
-        "value": "We removed the need for breakout confirmation while keeping the clock. The control closed 679 trades against 671 and made 7.31 more budget-R. That undermines the simplest explanation for the profit. Buying the US and Australian dollars against the yen at those hours could already have captured much of the drift.",
+        "value": "I removed the need for breakout confirmation while keeping the clock. The control closed 679 trades against 671 and made 7.31 more budget-R. That undermines the simplest explanation for the profit. Buying the US and Australian dollars against the yen at those hours could already have captured much of the drift.",
         "source": "RROR"
       },
       "valuecn": {
@@ -741,15 +742,15 @@ STUDIES = json.loads(r"""{
         "source": "RROR"
       },
       "valuecr": {
-        "value": "The baseline’s longest losing streak was seven trades. When we shuffled the same trades 10,000 times, the 95th percentile was 13. In a separate Monte Carlo test, doubling the cost per trade raised the share of simulated years ending in loss from 4.20% to 15.30%.",
+        "value": "The baseline’s longest losing streak was seven trades. When I shuffled the same trades 10,000 times, the 95th percentile was 13. In a separate Monte Carlo test, doubling the cost per trade raised the share of simulated years ending in loss from 4.20% to 15.30%.",
         "source": "RROR"
       },
       "valuecs": {
-        "value": "A permutation keeps every gain and loss but changes the order. The 95th percentile of closed-trade drawdown was 14.67 budget-R at the primary debit. Random ordering breaks real streaks, so we also kept neighboring days together.",
+        "value": "A permutation keeps every gain and loss but changes the order. The 95th percentile of closed-trade drawdown was 14.67 budget-R at the primary debit. Random ordering breaks real streaks, so I also kept neighboring days together.",
         "source": "RROR"
       },
       "valuect": {
-        "value": "We resampled both pairs together in 28-day blocks. In 20,000 bootstrap draws the 95% interval for daily budget-R was +0.01330 to +0.07552 at the primary debit. Doubling costs widened the downside to −0.00436, with an upper bound of +0.05752.",
+        "value": "I resampled both pairs together in 28-day blocks. In 20,000 bootstrap draws the 95% interval for daily budget-R was +0.01330 to +0.07552 at the primary debit. Doubling costs widened the downside to −0.00436, with an upper bound of +0.05752.",
         "source": "RROR"
       },
       "valuecu": {
@@ -801,7 +802,7 @@ STUDIES = json.loads(r"""{
         "source": "RROR"
       },
       "valuedg": {
-        "value": "After seeing historical outcomes we compared the baseline (P0) with a second portfolio (P3). The new portfolio divides the same budget into thirds. It keeps AUDJPY, gives the original USDJPY signal a target of three average true ranges (ATR) and adds another USDJPY trade. ATR measures recent movement. The extra trade starts at 00:30, builds a 15-minute range and uses a 0.75 ATR stop with a 3 ATR target.",
+        "value": "After seeing historical outcomes I compared the baseline (P0) with a second portfolio (P3). The new portfolio divides the same budget into thirds. It keeps AUDJPY, gives the original USDJPY signal a target of three average true ranges (ATR) and adds another USDJPY trade. ATR measures recent movement. The extra trade starts at 00:30, builds a 15-minute range and uses a 0.75 ATR stop with a 3 ATR target.",
         "source": "RROR"
       },
       "valuedh": {
@@ -809,7 +810,7 @@ STUDIES = json.loads(r"""{
         "source": "RROR"
       },
       "valuedi": {
-        "value": "We then kept both allocations unchanged from September 1 to November 29. The comparison includes 90 matched dates, 13 without opening quotes. One rule lacked a complete window on November 30. Its calendar marks still count for drawdown.",
+        "value": "I then kept both allocations unchanged from September 1 to November 29. The comparison includes 90 matched dates, 13 without opening quotes. One rule lacked a complete window on November 30. Its calendar marks still count for drawdown.",
         "source": "RROR"
       },
       "valuedj": {
@@ -1013,15 +1014,15 @@ STUDIES = json.loads(r"""{
         "source": "RROR"
       },
       "valuefh": {
-        "value": "We compared 16 portfolios after seeing earlier results. When we excluded days near the boundaries between training and test periods, the share of winners that fell below the median rose from 15% to 38%.",
+        "value": "I compared 16 portfolios after seeing earlier results. When I excluded days near the boundaries between training and test periods, the share of winners that fell below the median rose from 15% to 38%.",
         "source": "RROR"
       },
       "valuefi": {
-        "value": "Probability of Backtest Overfitting (PBO) asks how often the training winner ranks poorly on the other half of the data. We divided setup dates into 12 blocks and tested all 924 overlapping half splits at the primary debit. Strict PBO counts a rank below the median. Ranking by mean gave 14.83%, rising to 37.99% with seven days stripped on either side of boundaries. Ranking by Sharpe gave 38.20% before stripping.",
+        "value": "Probability of Backtest Overfitting (PBO) asks how often the training winner ranks poorly on the other half of the data. I divided setup dates into 12 blocks and tested all 924 overlapping half splits at the primary debit. Strict PBO counts a rank below the median. Ranking by mean gave 14.83%, rising to 37.99% with seven days stripped on either side of boundaries. Ranking by Sharpe gave 38.20% before stripping.",
         "source": "RROR"
       },
       "valuefj": {
-        "value": "The Probabilistic Sharpe Ratio (PSR) scores evidence that average return per unit of volatility exceeds a benchmark, here zero. The Deflated Sharpe Ratio (DSR) raises the hurdle to account for trying multiple alternatives. We used 943 daily portfolio marks and assumed 16 trials. Neither primary DSR cleared the descriptive 95% reference. Earlier experiments make the full trial count unknown.",
+        "value": "The Probabilistic Sharpe Ratio (PSR) scores evidence that average return per unit of volatility exceeds a benchmark, here zero. The Deflated Sharpe Ratio (DSR) raises the hurdle to account for trying multiple alternatives. I used 943 daily portfolio marks and assumed 16 trials. Neither primary DSR cleared the descriptive 95% reference. Earlier experiments make the full trial count unknown.",
         "source": "RROR"
       },
       "valuefk": {
@@ -1069,7 +1070,7 @@ STUDIES = json.loads(r"""{
         "source": "RROR"
       },
       "valuefv": {
-        "value": "Neither portfolio has a convincing lead. The later period gave us three complete 28-day blocks. The planned comparison needed four.",
+        "value": "Neither portfolio has a convincing lead. The later period provided three complete 28-day blocks. The planned comparison needed four.",
         "source": "RROR"
       },
       "valuefw": {
@@ -1082,13 +1083,18 @@ STUDIES = json.loads(r"""{
       "Frozen stop comparison and same-clock benchmark. Each paired estimate uses the corresponding unchanged rule.",
       "Portfolio qualification and matched-date extension. The selection review, placebo comparisons and resampling tests use historical returns. The historical curves combine structural and ATR discovery records with the subsequent tests on the same rules. The portfolio choices used previously viewed outcomes."
     ],
-    "expanded": true
+    "expanded": true,
+    "market": "USDJPY and AUDJPY",
+    "verdict": "No clear winner",
+    "scope": "Retrospective portfolios",
+    "primary": "Compare the two allocations on matched dates after selection. The ranking reversed, but the later window was too short for the planned interval.",
+    "limits": "The same-clock comparison tests the entry rule. Random directions, shuffled trades and resampled paths cannot remove selection bias."
   },
   "noise-band-momentum": {
     "name": "Noise Band Momentum",
     "topic": "Index momentum and sizing",
     "subtitle": "A move that looks extreme half an hour after the open might be ordinary by lunchtime. Noise Band Momentum gives the market more room as the day goes on.",
-    "decision": "The signal stayed profitable after the split. One R is the initial risk per trade. Waiting one second to enter cut the combined result by about a third.",
+    "decision": "The Nasdaq rule stayed profitable on the originally reserved dates. Delaying entry by one second cut the combined result by about a third. One R is the initial risk per trade.",
     "caveat": "Missing quotes interrupt the history. The portfolio replay restarts after gaps.",
     "sections": [
       {
@@ -1103,10 +1109,10 @@ STUDIES = json.loads(r"""{
         "paper": true,
         "detail": [
           "{valueae}",
-          "Imagine independent half-hour moves of similar variance. After four steps the variance is four times as large, but the standard deviation only doubles. We use that square-root relationship as a starting point. Actual returns can be dependent, and average true range (ATR) is only a proxy for dispersion.",
+          "Imagine independent half-hour moves of similar variance. After four steps the variance is four times as large, but the standard deviation only doubles. I use that square-root relationship as a starting point. Actual returns can be dependent, and average true range (ATR) is only a proxy for dispersion.",
           "{valueaf}"
         ],
-        "label": "The paper’s rule and our square-root formula",
+        "label": "The paper’s rule and my square-root formula",
         "fold": false,
         "figure": "noise-band-momentum-entry.svg",
         "alt": "The same move matters more early in the day",
@@ -1177,7 +1183,7 @@ STUDIES = json.loads(r"""{
           "heading": [
             "Result in R",
             "Discovery",
-            "Out of sample",
+            "Originally reserved test",
             "Total"
           ],
           "rows": [
@@ -1293,7 +1299,7 @@ STUDIES = json.loads(r"""{
         ],
         "detail": [
           "{valueby}",
-          "We can sum returns across supported periods. We cannot tell how much an uninterrupted account would have lost during a gap. That is why a chart joining those periods into a continuous account balance would be misleading."
+          "I can sum returns across supported periods. I cannot tell how much an uninterrupted account would have lost during a gap. That is why a chart joining those periods into a continuous account balance would be misleading."
         ],
         "label": "Why incomplete days matter",
         "fold": false
@@ -1317,7 +1323,7 @@ STUDIES = json.loads(r"""{
       {
         "heading": "Would annual refitting help?",
         "paragraphs": [
-          "We chose new settings using past data, then tested them on the next year. The refitted version won twice in five attempts. Delaying entries by one second did much more damage."
+          "I chose new settings using past data, then tested them on the next year. The refitted version won twice in five attempts. Delaying entries by one second did much more damage."
         ],
         "sources": [
           "NBM"
@@ -1333,7 +1339,7 @@ STUDIES = json.loads(r"""{
         "caption": "The upper pair covers five walk-forward comparisons. The lower pair measures a one-second delay on the full matched replay. The two experiments use different support and costs."
       },
       {
-        "heading": "Did we pick lucky settings?",
+        "heading": "Did I pick lucky settings?",
         "paragraphs": [
           "{valuece}"
         ],
@@ -1379,6 +1385,7 @@ STUDIES = json.loads(r"""{
       {
         "heading": "What survived when orders had to fit a small account?",
         "paragraphs": [
+          "The question now changes from whether a Nasdaq signal works to whether a small account can trade two indices together. The following dollar results use overlapping dates and restart after gaps.",
           "{valuecu}"
         ],
         "sources": [
@@ -1494,7 +1501,7 @@ STUDIES = json.loads(r"""{
         "fold": false
       }
     ],
-    "title": "How far does the Nasdaq have to move before we follow it?",
+    "title": "How far must the Nasdaq move to signal a trend?",
     "cover": "noise-band-momentum.svg",
     "cover_alt": "Modeled USD across reset segments",
     "technical": "studies/noise-band-momentum.md",
@@ -1513,11 +1520,11 @@ STUDIES = json.loads(r"""{
         "source": "NBM"
       },
       "valuead": {
-        "value": "Zarattini, Aziz and Barbon asked how far the S&P 500 ETF normally moves by each time of day. We adapted that idea for the Nasdaq-100. Our threshold doubles when four times as much time has passed.",
+        "value": "Zarattini, Aziz and Barbon asked how far the S&P 500 ETF normally moves by each time of day. I adapted that idea for the Nasdaq-100. My threshold doubles when four times as much time has passed.",
         "source": "NBM"
       },
       "valueae": {
-        "value": "Zarattini, Aziz and Barbon’s study of the S&P 500 ETF asked how far price usually travels by a given time of day. Their band uses absolute moves at the same clock time over the preceding 14 sessions and accounts for the overnight gap. We borrowed the question and tested a different volatility measure on a Nasdaq-100 contract for difference.",
+        "value": "Zarattini, Aziz and Barbon’s study of the S&P 500 ETF asked how far price usually travels by a given time of day. Their band uses absolute moves at the same clock time over the preceding 14 sessions and accounts for the overnight gap. I borrowed the question and tested a different volatility measure on a Nasdaq-100 contract for difference.",
         "source": "NBM"
       },
       "valueaf": {
@@ -1533,11 +1540,11 @@ STUDIES = json.loads(r"""{
         "source": "NBM"
       },
       "valueai": {
-        "value": "The regular New York cash session provides eleven decision points. At each one we count back K bars from the completed bar to obtain the reference. We use bars that actually exist, including overnight history when estimating volatility. True range is the largest of the high minus low and the absolute distances from each extreme to the previous close. ATR is the simple average of the last 14 completed true ranges.",
+        "value": "The regular New York cash session provides eleven decision points. At each one I count back K bars from the completed bar to obtain the reference. I use bars that actually exist, including overnight history when estimating volatility. True range is the largest of the high minus low and the absolute distances from each extreme to the previous close. ATR is the simple average of the last 14 completed true ranges.",
         "source": "NBM"
       },
       "valueaj": {
-        "value": "For example, with a reference of 15,000 and ATR of 20 points, the fourth boundary sits 56 points away. A close of 15,062 qualifies. The buy pays the ask, so its initial 40-point risk is measured from the entry price. A short enters at the bid. We use the opposite side to exit.",
+        "value": "For example, with a reference of 15,000 and ATR of 20 points, the fourth boundary sits 56 points away. A close of 15,062 qualifies. The buy pays the ask, so its initial 40-point risk is measured from the entry price. A short enters at the bid. I use the opposite side to exit.",
         "source": "NBM"
       },
       "valueak": {
@@ -1585,7 +1592,7 @@ STUDIES = json.loads(r"""{
         "source": "NBM"
       },
       "valueav": {
-        "value": "Our first implementation had enough price history to calculate volatility at just four of 2,756 checkpoints in 2022. We corrected the history before evaluating the signal. Two discovery years still lost money.",
+        "value": "My first implementation had enough price history to calculate volatility at just four of 2,756 checkpoints in 2022. I corrected the history before evaluating the signal. Two discovery years still lost money.",
         "source": "NBM"
       },
       "valueaw": {
@@ -1593,11 +1600,11 @@ STUDIES = json.loads(r"""{
         "source": "NBM"
       },
       "valueax": {
-        "value": "In 2022 the initial reconstruction had a valid volatility estimate at only four of 2,756 checkpoints. The current bar could be present while the indicator lacked the preceding bars. We corrected the history used to warm the indicator. We also found instances where the platform received a quote but its configured session rejected trading. The corrected replay assumes permission during the research session.",
+        "value": "In 2022 the initial reconstruction had a valid volatility estimate at only four of 2,756 checkpoints. The current bar could be present while the indicator lacked the preceding bars. I corrected the history used to warm the indicator. I also found instances where the platform received a quote but its configured session rejected trading. The corrected replay assumes permission during the research session.",
         "source": "NBM"
       },
       "valueay": {
-        "value": "We read 79 monthly Exness USTEC2 archives containing about 198 million observations. We require an executable quote within five seconds at the cutoff. A gap over 60 seconds while exposed leaves the path unresolved. Of 1,653 scheduled dates across both periods, 18 predate the feed, 11 have no cash quotes and 26 are censored. A supported day with no trade adds zero. An unknown outcome stays unknown.",
+        "value": "I read 79 monthly Exness USTEC2 archives containing about 198 million observations. I require an executable quote within five seconds at the cutoff. A gap over 60 seconds while exposed leaves the path unresolved. Of 1,653 scheduled dates across both periods, 18 predate the feed, 11 have no cash quotes and 26 are censored. A supported day with no trade adds zero. An unknown outcome stays unknown.",
         "source": "NBM"
       },
       "valueaz": {
@@ -1609,7 +1616,7 @@ STUDIES = json.loads(r"""{
         "source": "NBM"
       },
       "valuebb": {
-        "value": "Out of sample · January 2025 to July 2026",
+        "value": "Originally reserved test · January 2025 to July 2026",
         "source": "NBM"
       },
       "valuebc": {
@@ -1617,7 +1624,7 @@ STUDIES = json.loads(r"""{
         "source": "NBM"
       },
       "valuebd": {
-        "value": "We originally reserved the later history. It was opened on November 16, 2026. We have since used it for diagnostics. A higher mean in the second column alone cannot establish that the underlying effect grew.",
+        "value": "I originally reserved the later history. It was opened on November 16, 2026. I have since used it for diagnostics. A higher mean in the second column alone cannot establish that the underlying effect grew.",
         "source": "NBM"
       },
       "valuebe": {
@@ -1697,7 +1704,7 @@ STUDIES = json.loads(r"""{
         "source": "NBM"
       },
       "valuebx": {
-        "value": "Adding every known exit gives +108.11R. Restricting the calculation to days we can fully reconstruct gives +99.46R. We use the second figure to compare signals.",
+        "value": "Adding every known exit gives +108.11R. Restricting the calculation to days I can fully reconstruct gives +99.46R. I use the second figure to compare signals.",
         "source": "NBM"
       },
       "valueby": {
@@ -1713,11 +1720,11 @@ STUDIES = json.loads(r"""{
         "source": "NBM"
       },
       "valuecb": {
-        "value": "We also flipped the signs of entire blocks of returns 40,000 times per block length. Under the assumption that either sign was equally likely, the one-sided tail fractions were 0.315% for five-date blocks and 0.275% for twenty. These checks use history already examined during development.",
+        "value": "I also flipped the signs of entire blocks of returns 40,000 times per block length. Under the assumption that either sign was equally likely, the one-sided tail fractions were 0.315% for five-date blocks and 0.275% for twenty. These checks use history already examined during development.",
         "source": "NBM"
       },
       "valuecc": {
-        "value": "We tried nine combinations of band width and ATR length on an expanding training window. Each time we took the training winner into the following held year and scored it against the original rule on common dates. All five rounds chose a multiplier of 1.6 and a 12-bar ATR. The refitted version won only two of five rounds at the two-point cost.",
+        "value": "I tried nine combinations of band width and ATR length on an expanding training window. Each time I took the training winner into the following held year and scored it against the original rule on common dates. All five rounds chose a multiplier of 1.6 and a 12-bar ATR. The refitted version won only two of five rounds at the two-point cost.",
         "source": "NBM"
       },
       "valuecd": {
@@ -1729,7 +1736,7 @@ STUDIES = json.loads(r"""{
         "source": "NBM"
       },
       "valuecf": {
-        "value": "For the Probability of Backtest Overfitting (PBO) check we compared nine band and ATR combinations on 1,591 shared dates. Each of 924 splits used six of twelve blocks for selection and the other six for evaluation. With two extra points of cost, the original return score penalized lost dates. Its winner fell below the median in 644 splits (69.70%). Sharpe ranking gave 188 (20.35%). The splits overlap.",
+        "value": "For the Probability of Backtest Overfitting (PBO) check I compared nine band and ATR combinations on 1,591 shared dates. Each of 924 splits used six of twelve blocks for selection and the other six for evaluation. With two extra points of cost, the original return score penalized lost dates. Its winner fell below the median in 644 splits (69.70%). Sharpe ranking gave 188 (20.35%). The splits overlap.",
         "source": "NBM"
       },
       "valuecg": {
@@ -1737,7 +1744,7 @@ STUDIES = json.loads(r"""{
         "source": "NBM"
       },
       "valuech": {
-        "value": "For the Monte Carlo check we removed each setting’s mean return and sampled the same blocks across all nine. In 20,000 draws per block length, how often did the best simulated Sharpe reach the actual frozen rule’s Sharpe? Across 5, 20 and 60 sessions the frequencies ranged from 2.01% to 3.26% at two points and from 6.38% to 8.30% at three. These are results under a specified zero-mean model.",
+        "value": "For the Monte Carlo check I removed each setting’s mean return and sampled the same blocks across all nine. In 20,000 draws per block length, how often did the best simulated Sharpe reach the actual frozen rule’s Sharpe? Across 5, 20 and 60 sessions the frequencies ranged from 2.01% to 3.26% at two points and from 6.38% to 8.30% at three. These are results under a specified zero-mean model.",
         "source": "NBM"
       },
       "valueci": {
@@ -1789,11 +1796,11 @@ STUDIES = json.loads(r"""{
         "source": "NBM"
       },
       "valuecu": {
-        "value": "We then split risk equally between the S&P 500 and Nasdaq-100. After a 0.10R charge per close, missing the five best wins turned both quote histories negative. Each stretch restarted at $10,000. The Nasdaq curve above uses a single index.",
+        "value": "I then split risk equally between the S&P 500 and Nasdaq-100. After a 0.10R charge per close, missing the five best wins turned both quote histories negative. Each stretch restarted at $10,000. The Nasdaq curve above uses a single index.",
         "source": "NBM"
       },
       "valuecv": {
-        "value": "We paired the S&P 500 and Nasdaq-100 with half the nominal risk assigned to each. This later experiment, D003, asks whether a portfolio can implement the signal with minimum lot sizes. It reuses earlier dates. Each supported stretch starts flat with USD 10,000 and targets 0.20% combined nominal risk. Rounding can leave the legs with different actual cash risk.",
+        "value": "I paired the S&P 500 and Nasdaq-100 with half the nominal risk assigned to each. This later experiment, D003, asks whether a portfolio can implement the signal with minimum lot sizes. It reuses earlier dates. Each supported stretch starts flat with USD 10,000 and targets 0.20% combined nominal risk. Rounding can leave the legs with different actual cash risk.",
         "source": "NBM"
       },
       "valuecw": {
@@ -1954,14 +1961,19 @@ STUDIES = json.loads(r"""{
       "{valueab}",
       "{valueac}"
     ],
-    "expanded": true
+    "expanded": true,
+    "market": "Nasdaq and S&P indices",
+    "verdict": "Sensitive to execution",
+    "scope": "Originally reserved test",
+    "primary": "Check the unchanged Nasdaq signal on fully supported dates after the split. The result stayed positive.",
+    "limits": "The later tests reuse those dates. Random controls and refitting probe the signal. The two-index replay separately tests account constraints."
   },
   "usdjpy-london-orb": {
     "name": "London Breakout",
     "topic": "FX session timing",
     "subtitle": "A simple USDJPY rule gives the market one hour to break out and the rest of the London day to keep going. There is no profit target.",
     "decision": "{valueaa}",
-    "caveat": "A few large wins carry most of the later return. Higher costs weaken the statistical evidence.",
+    "caveat": "{valueau} Related yen research had already used some of the later history.",
     "sections": [
       {
         "heading": "A one-hour window in London",
@@ -1995,7 +2007,7 @@ STUDIES = json.loads(r"""{
           "heading": [
             "Result in R",
             "Discovery",
-            "Out of sample",
+            "Later test with prior exposure",
             "Total"
           ],
           "rows": [
@@ -2027,7 +2039,7 @@ STUDIES = json.loads(r"""{
         ],
         "chapter": "{valuean}",
         "detail": [
-          "Each London date starts hypothetically flat. Before scoring a trade we check whether Exness Raw Spread quotes can support that day’s range, entry and exit rules. This gives the return on an eligible day. It leaves continuous account exposure during outages unanswered.",
+          "Each London date starts hypothetically flat. Before scoring a trade I check whether Exness Raw Spread quotes can support that day’s range, entry and exit rules. This gives the return on an eligible day. It leaves continuous account exposure during outages unanswered.",
           "{valueao}",
           "{valueap}"
         ],
@@ -2103,7 +2115,7 @@ STUDIES = json.loads(r"""{
         "caption": "{valuebf}"
       },
       {
-        "heading": "Could we have picked a better hour?",
+        "heading": "Could I have picked a better hour?",
         "paragraphs": [
           "{valuebg}"
         ],
@@ -2273,14 +2285,14 @@ STUDIES = json.loads(r"""{
       {
         "heading": "What would count as new evidence?",
         "paragraphs": [
-          "We still need genuinely new dates and real execution costs. A few missed breakouts could change the conclusion."
+          "I still need genuinely new dates and real execution costs. A few missed breakouts could change the conclusion."
         ],
         "sources": [
           "LORB"
         ],
         "chapter": "Verdict",
         "detail": [
-          "The later period finished positive at both cost levels. The much weaker middle year, the dependence on a few winners and the uncertain stressed mean make execution central to the next test. We would need unseen dates with the clock unchanged, including rejected orders, missed breakouts and realized costs. We have no completed prospective sample to append.",
+          "The later period finished positive at both cost levels. The much weaker middle year, the dependence on a few winners and the uncertain stressed mean make execution central to the next test. I would need unseen dates with the clock unchanged, including rejected orders, missed breakouts and realized costs. I have no completed prospective sample to append.",
           "The reconstruction and chronological evaluation provide the daily and cost ledgers. The interval estimates and local schedule rankings come from separate reports. Financing, actual account access and fills remain unresolved. The monthly curve represents hypothetical trades starting flat each day."
         ],
         "label": "What the historical records can establish",
@@ -2302,11 +2314,11 @@ STUDIES = json.loads(r"""{
         "source": "LORB"
       },
       "valueac": {
-        "value": "From 06:00 up to 09:00 London time, record the highest and lowest bid. From 09:00 up to 10:00 enter once on the first bid strictly outside that range. A touch leaves us flat. A break above buys at the ask. A break below sells at the bid. Historical London daylight saving determines both windows.",
+        "value": "From 06:00 up to 09:00 London time, record the highest and lowest bid. From 09:00 up to 10:00 enter once on the first bid strictly outside that range. A touch does not trigger an entry. A break above buys at the ask. A break below sells at the bid. Historical London daylight saving determines both windows.",
         "source": "LORB"
       },
       "valuead": {
-        "value": "The opposite edge is the stop. We accept the available exit price if the market jumps past it. If the trade survives, close on the first supported quote from 18:00. One R is the distance from the executable entry to the original stop. A small opening range can make an ordinary afternoon move worth several R.",
+        "value": "The opposite edge is the stop. I accept the available exit price if the market jumps past it. If the trade survives, close on the first supported quote from 18:00. One R is the distance from the executable entry to the original stop. A small opening range can make an ordinary afternoon move worth several R.",
         "source": "LORB"
       },
       "valueae": {
@@ -2342,7 +2354,7 @@ STUDIES = json.loads(r"""{
         "source": "LORB"
       },
       "valueam": {
-        "value": "We could evaluate 963 weekdays. On 386 the price stayed inside the range during the entry hour. Counting those days at zero, the rule made +0.09579R per day.",
+        "value": "I could evaluate 963 weekdays. On 386 the price stayed inside the range during the entry hour. Counting those days at zero, the rule made +0.09579R per day.",
         "source": "LORB"
       },
       "valuean": {
@@ -2350,7 +2362,7 @@ STUDIES = json.loads(r"""{
         "source": "LORB"
       },
       "valueao": {
-        "value": "From January 29, 2020 through December 29, 2023 we admitted 963 of 1,023 weekdays. On 386 of those days the market never broke the range in time. Those zeros belong in the average. The remaining 577 trades earned +92.24R after observed spreads and a modeled commission of USD 3.50 per 100,000 units per side.",
+        "value": "From January 29, 2020 through December 29, 2023 I admitted 963 of 1,023 weekdays. On 386 of those days the market never broke the range in time. Those zeros belong in the average. The remaining 577 trades earned +92.24R after observed spreads and a modeled commission of USD 3.50 per 100,000 units per side.",
         "source": "LORB"
       },
       "valueap": {
@@ -2362,11 +2374,11 @@ STUDIES = json.loads(r"""{
         "source": "LORB"
       },
       "valuear": {
-        "value": "Out of sample · January 2024 to November 2026",
+        "value": "Later test with prior exposure · January 2024 to November 2026",
         "source": "LORB"
       },
       "valueas": {
-        "value": "We froze the rule before evaluating January 1, 2024 through November 30, 2026. The first usable date was January 2. Of 761 weekdays, 749 qualified and 313 had no breakout. The win rate barely changed, but mean return fell to +0.07976R per admitted date. Other USDJPY work had already used related history. This is a chronological check with prior exposure.",
+        "value": "I froze the rule before evaluating January 1, 2024 through November 30, 2026. The first usable date was January 2. Of 761 weekdays, 749 qualified and 313 had no breakout. The win rate barely changed, but mean return fell to +0.07976R per admitted date. Other USDJPY work had already used related history. This is a chronological check with prior exposure.",
         "source": "LORB"
       },
       "valueat": {
@@ -2378,11 +2390,11 @@ STUDIES = json.loads(r"""{
         "source": "LORB"
       },
       "valueav": {
-        "value": "In the later sample, 432 of 436 entry quotes showed zero spread. Observed prices enter the base model directly and assume zero latency. What if a trader consistently paid more? We replaced the recorded spread with a fixed 1.2 pips, kept commission, then added another pip of round-trip slippage.",
+        "value": "In the later sample, 432 of 436 entry quotes showed zero spread. Observed prices enter the base model directly and assume zero latency. What if a trader consistently paid more? I replaced the recorded spread with a fixed 1.2 pips, kept commission, then added another pip of round-trip slippage.",
         "source": "LORB"
       },
       "valueaw": {
-        "value": "Using 20,000 block draws, we varied the sign of centered daily returns together within 28-calendar-day blocks. This preserves some dependence between nearby dates. The conditional 95% intervals for base mean R per admitted day were [0.02807, 0.16418] in discovery and [0.00703, 0.15268] later. The reported later interval under combined stress includes zero. A positive stressed total alone cannot settle the question.",
+        "value": "Using 20,000 block draws, I varied the sign of centered daily returns together within 28-calendar-day blocks. This preserves some dependence between nearby dates. The conditional 95% intervals for base mean R per admitted day were [0.02807, 0.16418] in discovery and [0.00703, 0.15268] later. The reported later interval under combined stress includes zero. A positive stressed total alone cannot settle the question.",
         "source": "LORB"
       },
       "valueax": {
@@ -2414,7 +2426,7 @@ STUDIES = json.loads(r"""{
         "source": "LORB"
       },
       "valuebe": {
-        "value": "We ranked the settled trades separately within each cost model and removed the largest gains without replacing them. Dropping a single winner left +46.29R in the base case. Dropping ten removed roughly 98.5% of the net gain. At higher costs, removing just five already pushed the total below zero.",
+        "value": "I ranked the settled trades separately within each cost model and removed the largest gains without replacing them. Dropping a single winner left +46.29R in the base case. Dropping ten removed roughly 98.5% of the net gain. At higher costs, removing just five already pushed the total below zero.",
         "source": "LORB"
       },
       "valuebf": {
@@ -2422,11 +2434,11 @@ STUDIES = json.loads(r"""{
         "source": "LORB"
       },
       "valuebg": {
-        "value": "We compared 27 nearby schedules. With higher costs, the schedule chosen on one half of the data lost money on the other half in roughly one split out of five.",
+        "value": "I compared 27 nearby schedules. With higher costs, the schedule chosen on one half of the data lost money on the other half in roughly one split out of five.",
         "source": "LORB"
       },
       "valuebh": {
-        "value": "We went back to discovery history and varied range start, range end and exit across 27 nearby schedules. Requiring usable quotes for every schedule left 929 common dates. We trimmed the last one to form 16 consecutive blocks of 58. Each of the 12,870 ways to choose eight blocks for training leaves eight for comparison.",
+        "value": "I went back to discovery history and varied range start, range end and exit across 27 nearby schedules. Requiring usable quotes for every schedule left 929 common dates. I trimmed the last one to form 16 consecutive blocks of 58. Each of the 12,870 ways to choose eight blocks for training leaves eight for comparison.",
         "source": "LORB"
       },
       "valuebi": {
@@ -2615,19 +2627,24 @@ STUDIES = json.loads(r"""{
       "{valueab}",
       "The local schedule study uses discovery dates only. Its training and comparison splits overlap. The confidence intervals come from the archived evaluation."
     ],
-    "expanded": true
+    "expanded": true,
+    "market": "USDJPY",
+    "verdict": "Dependent on a few wins",
+    "scope": "Prior exposure",
+    "primary": "Check the unchanged London session on later dates. Profit stayed positive, but the interval under higher costs included zero.",
+    "limits": "The schedule search and removal of large wins measure sensitivity. A prospective test would need new dates and observed execution costs."
   },
   "orb-setup-filters": {
-    "name": "ORB Setup and Filters",
-    "title": "Do opening-range breakouts hold up?",
+    "name": "US Cash Open Breakouts",
+    "title": "Can a filter improve a breakout at the US open?",
     "technical": "studies/orb-setup-filters.md",
     "appendix": "studies/orb-setup-filters-appendix.md",
     "data": "data/orb-setup-filters-public.json",
     "cover": "orb-setup-filters-comparison.svg",
     "cover_alt": "The same four opening-range setups compared on average gross risk units per close in discovery and two later historical cohorts",
-    "subtitle": "I tested filters around the New York open, then looked for breakout opportunities throughout the day.",
-    "decision": "Both studies looked better in discovery than in later tests. I decided against trading the selected setups.",
-    "caveat": "These are historical CFD tests. Some data was incomplete or had been examined in other research. The timing study uses Python quote replay without qualified native execution; historical broker net is unknown.",
+    "subtitle": "I tested whether volatility and trend filters could help distinguish a lasting move from a false start.",
+    "decision": "The cash-open filters looked promising in discovery, but their later returns weakened. The small remaining profit was sensitive to costs.",
+    "caveat": "Related research had already used some dates. Incomplete quotes limited the first evaluation, and only the S&P contract qualified for later testing.",
     "facts": {
       "range": {
         "value": "15",
@@ -2909,270 +2926,6 @@ STUDIES = json.loads(r"""{
         "value": "+0.0870",
         "source": "ORBF2"
       },
-      "timing_claim_a": {
-        "value": "Part II: a separate US500 timing study",
-        "source": "US5D"
-      },
-      "timing_claim_l": {
-        "value": "418",
-        "source": "US5O"
-      },
-      "timing_claim_m": {
-        "value": "320",
-        "source": "US5O"
-      },
-      "timing_claim_n": {
-        "value": "+70.57R",
-        "source": "US5O"
-      },
-      "timing_claim_o": {
-        "value": "+12.49R",
-        "source": "US5O"
-      },
-      "timing_claim_p": {
-        "value": "After 0.05R per trade",
-        "source": "US5O"
-      },
-      "timing_claim_q": {
-        "value": "+49.67R",
-        "source": "US5O"
-      },
-      "timing_claim_r": {
-        "value": "-3.51R",
-        "source": "US5O"
-      },
-      "timing_claim_s": {
-        "value": "45.22%",
-        "source": "US5O"
-      },
-      "timing_claim_t": {
-        "value": "40.00%",
-        "source": "US5O"
-      },
-      "timing_claim_x": {
-        "value": "109/189 (57.67%)",
-        "source": "US5M"
-      },
-      "timing_claim_y": {
-        "value": "70/135 (51.85%)",
-        "source": "US5M"
-      },
-      "timing_claim_z": {
-        "value": "80/229 (34.93%)",
-        "source": "US5M"
-      },
-      "timing_claim_aa": {
-        "value": "58/185 (31.35%)",
-        "source": "US5M"
-      },
-      "plain_aa": {
-        "value": "M5",
-        "source": "US5D"
-      },
-      "plain_ab": {
-        "value": "96",
-        "source": "US5D"
-      },
-      "plain_ac": {
-        "value": "5, 15, 30 and 60",
-        "source": "US5D"
-      },
-      "plain_ad": {
-        "value": "1,152",
-        "source": "US5D"
-      },
-      "plain_ae": {
-        "value": "1 February 2020 to 30 November 2023",
-        "source": "US5D"
-      },
-      "plain_af": {
-        "value": "32,405,629",
-        "source": "US5D"
-      },
-      "plain_ag": {
-        "value": "1,152",
-        "source": "US5D"
-      },
-      "plain_ah": {
-        "value": "1,137",
-        "source": "US5D"
-      },
-      "plain_ai": {
-        "value": "15",
-        "source": "US5D"
-      },
-      "plain_aj": {
-        "value": "36",
-        "source": "US5D"
-      },
-      "plain_ak": {
-        "value": "171",
-        "source": "US5D"
-      },
-      "plain_al": {
-        "value": "54",
-        "source": "US5D"
-      },
-      "plain_am": {
-        "value": "0.05R",
-        "source": "US5D"
-      },
-      "plain_an": {
-        "value": "82",
-        "source": "US5D"
-      },
-      "plain_ao": {
-        "value": "846",
-        "source": "US5D"
-      },
-      "plain_ap": {
-        "value": "93",
-        "source": "US5O"
-      },
-      "plain_aq": {
-        "value": "09:45 NY OR60 LONG",
-        "source": "US5O"
-      },
-      "plain_ar": {
-        "value": "1 January 2024 to 30 September 2026",
-        "source": "US5O"
-      },
-      "plain_as": {
-        "value": "86",
-        "source": "US5O"
-      },
-      "plain_at": {
-        "value": "23",
-        "source": "US5O"
-      },
-      "plain_au": {
-        "value": "3",
-        "source": "US5O"
-      },
-      "plain_av": {
-        "value": "0.05R",
-        "source": "US5O"
-      },
-      "plain_aw": {
-        "value": "76",
-        "source": "US5O"
-      },
-      "plain_ax": {
-        "value": "+49.67R",
-        "source": "US5O"
-      },
-      "plain_ay": {
-        "value": "-3.51R",
-        "source": "US5O"
-      },
-      "plain_az": {
-        "value": "-25.82R",
-        "source": "US5O"
-      },
-      "plain_ba": {
-        "value": "-45.00R",
-        "source": "US5O"
-      },
-      "plain_bb": {
-        "value": "-0.00350R",
-        "source": "US5O"
-      },
-      "plain_bc": {
-        "value": "95%",
-        "source": "US5O"
-      },
-      "plain_bd": {
-        "value": "[-0.04048, +0.03384]",
-        "source": "US5O"
-      },
-      "plain_be": {
-        "value": "45.22%",
-        "source": "US5M"
-      },
-      "plain_bf": {
-        "value": "40.00%",
-        "source": "US5M"
-      },
-      "plain_bg": {
-        "value": "-0.13783R",
-        "source": "US5M"
-      },
-      "plain_bh": {
-        "value": "-0.12981R",
-        "source": "US5M"
-      },
-      "plain_bi": {
-        "value": "[-12.08, +1.27]",
-        "source": "US5M"
-      },
-      "plain_bj": {
-        "value": "0.25R",
-        "source": "US5M"
-      },
-      "plain_bk": {
-        "value": "-0.65",
-        "source": "US5M"
-      },
-      "plain_bl": {
-        "value": "-4.56",
-        "source": "US5M"
-      },
-      "plain_bm": {
-        "value": "10:45",
-        "source": "US5M"
-      },
-      "plain_bn": {
-        "value": "0.09758",
-        "source": "US5M"
-      },
-      "plain_bo": {
-        "value": "0.05297",
-        "source": "US5M"
-      },
-      "plain_bp": {
-        "value": "0.04461",
-        "source": "US5M"
-      },
-      "plain_bq": {
-        "value": "[-0.01154, +0.09857]",
-        "source": "US5M"
-      },
-      "plain_br": {
-        "value": "2021",
-        "source": "US5M"
-      },
-      "plain_bs": {
-        "value": "-0.0774R/trade",
-        "source": "US5M"
-      },
-      "plain_bt": {
-        "value": "500,000",
-        "source": "US5S"
-      },
-      "plain_bu": {
-        "value": "9 of 10",
-        "source": "US5S"
-      },
-      "plain_bv": {
-        "value": "1%",
-        "source": "US5S"
-      },
-      "plain_bw": {
-        "value": "95%",
-        "source": "US5S"
-      },
-      "plain_bx": {
-        "value": "13.186%",
-        "source": "US5S"
-      },
-      "plain_by": {
-        "value": "62.718%",
-        "source": "US5S"
-      },
-      "plain_bz": {
-        "value": "4 December 2026",
-        "source": "US5S"
-      },
       "native_net_discovery": {
         "value": "$118.77",
         "source": "ORBN1"
@@ -3237,10 +2990,6 @@ STUDIES = json.loads(r"""{
         "value": "October 16, 2025",
         "source": "ORBN1"
       },
-      "timing_revision": {
-        "value": "R1",
-        "source": "ORBN1"
-      },
       "scorecard_a": {
         "value": "377",
         "source": "ORBF1"
@@ -3301,30 +3050,6 @@ STUDIES = json.loads(r"""{
         "value": "7.07R",
         "source": "ORBF2"
       },
-      "scorecard_ah": {
-        "value": "418",
-        "source": "US5D"
-      },
-      "scorecard_ai": {
-        "value": "320",
-        "source": "US5O"
-      },
-      "scorecard_aj": {
-        "value": "45.22%",
-        "source": "US5D"
-      },
-      "scorecard_ak": {
-        "value": "40.00%",
-        "source": "US5O"
-      },
-      "scorecard_al": {
-        "value": "+70.57R",
-        "source": "US5D"
-      },
-      "scorecard_am": {
-        "value": "+12.49R",
-        "source": "US5O"
-      },
       "headline_cash_payoff_d": {
         "value": "+0.187",
         "source": "ORBF1"
@@ -3337,37 +3062,9 @@ STUDIES = json.loads(r"""{
         "value": "+0.056",
         "source": "ORBF2"
       },
-      "headline_timing_pf_d": {
-        "value": "1.301",
-        "source": "US5D"
-      },
-      "headline_timing_pf_o": {
-        "value": "1.064",
-        "source": "US5O"
-      },
-      "headline_timing_payoff_d": {
-        "value": "+0.169",
-        "source": "US5D"
-      },
-      "headline_timing_payoff_o": {
-        "value": "+0.039",
-        "source": "US5O"
-      },
-      "headline_timing_dd_d": {
-        "value": "15.56",
-        "source": "US5D"
-      },
-      "headline_timing_dd_o": {
-        "value": "12.22",
-        "source": "US5O"
-      },
       "chart_note_a": {
         "value": "The US500 primary earned +70.55R in discovery, then +4.69R and +2.22R. The gaps separate tests. The line sums verified closes, including a trade from an incompletely observed session.",
         "source": "ORBF1"
-      },
-      "chart_note_b": {
-        "value": "After the January 2024 split, the same trades made +12.49R gross and lost 3.51R with an extra 0.05R charged per close.",
-        "source": "US5D"
       }
     },
     "sections": [
@@ -3701,7 +3398,7 @@ STUDIES = json.loads(r"""{
         "fold": true
       },
       {
-        "heading": "Why I stopped the first study",
+        "heading": "Why I stopped",
         "paragraphs": [
           "I kept the rules fixed and did not promote any setup. The remaining positive result had too little margin for costs."
         ],
@@ -3709,18 +3406,327 @@ STUDIES = json.loads(r"""{
           "ORBF1",
           "ORBF2"
         ],
-        "label": "Limits of the first test",
+        "label": "Execution and missing data",
         "detail": [
           "Execution details mattered: {off_grid} of {signals} discovery signals in the selected bidirectional ATR setup were rejected because stops or targets fell off the price grid. Only {admitted} became trades.",
           "Discovery counted missing-data sessions as zero recorded execution; the later test left incomplete outcomes missing. The appendix explains these conventions and the native execution checks."
         ],
         "fold": false
+      }
+    ],
+    "verification": [
+      "The account replays start separately. Their dollar results cannot be added into one account history."
+    ],
+    "expanded": true,
+    "reading_paths": [
+      {
+        "section": 1,
+        "title": "The setup",
+        "description": "Opening range, volatility and trend"
       },
       {
-        "chapter": "{us} timing search",
-        "heading": "{timing_claim_a}",
+        "section": 5,
+        "title": "The evidence",
+        "description": "Filter comparisons and trading costs"
+      }
+    ],
+    "quick_read": [
+      "The cash-open filters looked promising in discovery, but their later returns weakened. The small remaining profit was sensitive to costs.",
+      "R measures returns in units of a trade’s initial price risk. I kept the rules fixed and closed the study."
+    ],
+    "market": "US equity indices",
+    "verdict": "Rejected",
+    "scope": "Partial historical coverage",
+    "primary": "Compare fixed setups across the later windows after costs. The surviving margin was small and the first window had incomplete coverage.",
+    "limits": "Filter comparisons reuse the same history. A positive sum of known trades cannot resolve missing outcomes."
+  },
+  "us500-breakout-timing": {
+    "name": "US Index Breakout Timing",
+    "title": "Does the time of a breakout matter?",
+    "technical": "studies/orb-setup-filters.md",
+    "appendix": "studies/orb-setup-filters-appendix.md",
+    "data": "data/us500-timing-public.json",
+    "cover": "us500-timing-surface.svg",
+    "cover_alt": "The same four opening-range setups compared on average gross risk units per close in discovery and two later historical cohorts",
+    "subtitle": "I searched the full trading day for a reliable opening window on the S&P index, then froze a shortlist for later testing.",
+    "decision": "For {us}, I tested {plain_ad} configurations and froze {plain_ap} for later evaluation. None passed my statistical screen. Here, R measures returns in units of a trade's initial price risk. After a hypothetical {plain_av} cost per trade, the primary's total went from {plain_ax} in discovery to {plain_ay} later.",
+    "caveat": "The later dates test fixed settings on historical quotes. The replay lacks native execution confirmation. The failure analysis reuses the evaluation dates.",
+    "facts": {
+      "us": {
+        "value": "US500",
+        "source": "ORBF1"
+      },
+      "timing_claim_x": {
+        "value": "109/189 (57.67%)",
+        "source": "US5M"
+      },
+      "timing_claim_y": {
+        "value": "70/135 (51.85%)",
+        "source": "US5M"
+      },
+      "timing_claim_z": {
+        "value": "80/229 (34.93%)",
+        "source": "US5M"
+      },
+      "timing_claim_aa": {
+        "value": "58/185 (31.35%)",
+        "source": "US5M"
+      },
+      "plain_aa": {
+        "value": "M5",
+        "source": "US5D"
+      },
+      "plain_ab": {
+        "value": "96",
+        "source": "US5D"
+      },
+      "plain_ac": {
+        "value": "5, 15, 30 and 60",
+        "source": "US5D"
+      },
+      "plain_ad": {
+        "value": "1,152",
+        "source": "US5D"
+      },
+      "plain_ae": {
+        "value": "1 February 2020 to 30 November 2023",
+        "source": "US5D"
+      },
+      "plain_af": {
+        "value": "32,405,629",
+        "source": "US5D"
+      },
+      "plain_ag": {
+        "value": "1,152",
+        "source": "US5D"
+      },
+      "plain_ah": {
+        "value": "1,137",
+        "source": "US5D"
+      },
+      "plain_ai": {
+        "value": "15",
+        "source": "US5D"
+      },
+      "plain_aj": {
+        "value": "36",
+        "source": "US5D"
+      },
+      "plain_ak": {
+        "value": "171",
+        "source": "US5D"
+      },
+      "plain_al": {
+        "value": "54",
+        "source": "US5D"
+      },
+      "plain_am": {
+        "value": "0.05R",
+        "source": "US5D"
+      },
+      "plain_an": {
+        "value": "82",
+        "source": "US5D"
+      },
+      "plain_ao": {
+        "value": "846",
+        "source": "US5D"
+      },
+      "plain_ap": {
+        "value": "93",
+        "source": "US5O"
+      },
+      "plain_aq": {
+        "value": "09:45 NY OR60 LONG",
+        "source": "US5O"
+      },
+      "plain_ar": {
+        "value": "1 January 2024 to 30 September 2026",
+        "source": "US5O"
+      },
+      "plain_as": {
+        "value": "86",
+        "source": "US5O"
+      },
+      "plain_at": {
+        "value": "23",
+        "source": "US5O"
+      },
+      "plain_au": {
+        "value": "3",
+        "source": "US5O"
+      },
+      "plain_av": {
+        "value": "0.05R",
+        "source": "US5O"
+      },
+      "plain_aw": {
+        "value": "76",
+        "source": "US5O"
+      },
+      "plain_ax": {
+        "value": "+49.67R",
+        "source": "US5O"
+      },
+      "plain_ay": {
+        "value": "-3.51R",
+        "source": "US5O"
+      },
+      "plain_az": {
+        "value": "-25.82R",
+        "source": "US5O"
+      },
+      "plain_ba": {
+        "value": "-45.00R",
+        "source": "US5O"
+      },
+      "plain_bb": {
+        "value": "-0.00350R",
+        "source": "US5O"
+      },
+      "plain_bc": {
+        "value": "95%",
+        "source": "US5O"
+      },
+      "plain_bd": {
+        "value": "[-0.04048, +0.03384]",
+        "source": "US5O"
+      },
+      "plain_be": {
+        "value": "45.22%",
+        "source": "US5M"
+      },
+      "plain_bf": {
+        "value": "40.00%",
+        "source": "US5M"
+      },
+      "plain_bg": {
+        "value": "-0.13783R",
+        "source": "US5M"
+      },
+      "plain_bh": {
+        "value": "-0.12981R",
+        "source": "US5M"
+      },
+      "plain_bi": {
+        "value": "[-12.08, +1.27]",
+        "source": "US5M"
+      },
+      "plain_bj": {
+        "value": "0.25R",
+        "source": "US5M"
+      },
+      "plain_bk": {
+        "value": "-0.65",
+        "source": "US5M"
+      },
+      "plain_bl": {
+        "value": "-4.56",
+        "source": "US5M"
+      },
+      "plain_bm": {
+        "value": "10:45",
+        "source": "US5M"
+      },
+      "plain_br": {
+        "value": "2021",
+        "source": "US5M"
+      },
+      "plain_bt": {
+        "value": "500,000",
+        "source": "US5S"
+      },
+      "plain_bu": {
+        "value": "9 of 10",
+        "source": "US5S"
+      },
+      "plain_bv": {
+        "value": "1%",
+        "source": "US5S"
+      },
+      "plain_bw": {
+        "value": "95%",
+        "source": "US5S"
+      },
+      "plain_bx": {
+        "value": "13.186%",
+        "source": "US5S"
+      },
+      "plain_by": {
+        "value": "62.718%",
+        "source": "US5S"
+      },
+      "plain_bz": {
+        "value": "4 December 2026",
+        "source": "US5S"
+      },
+      "native_tester_name": {
+        "value": "MT5",
+        "source": "ORBN1"
+      },
+      "timing_revision": {
+        "value": "R1",
+        "source": "ORBN1"
+      },
+      "scorecard_ah": {
+        "value": "418",
+        "source": "US5D"
+      },
+      "scorecard_ai": {
+        "value": "320",
+        "source": "US5O"
+      },
+      "scorecard_aj": {
+        "value": "45.22%",
+        "source": "US5D"
+      },
+      "scorecard_ak": {
+        "value": "40.00%",
+        "source": "US5O"
+      },
+      "scorecard_al": {
+        "value": "+70.57R",
+        "source": "US5D"
+      },
+      "scorecard_am": {
+        "value": "+12.49R",
+        "source": "US5O"
+      },
+      "headline_timing_pf_d": {
+        "value": "1.301",
+        "source": "US5D"
+      },
+      "headline_timing_pf_o": {
+        "value": "1.064",
+        "source": "US5O"
+      },
+      "headline_timing_payoff_d": {
+        "value": "+0.169",
+        "source": "US5D"
+      },
+      "headline_timing_payoff_o": {
+        "value": "+0.039",
+        "source": "US5O"
+      },
+      "headline_timing_dd_d": {
+        "value": "15.56",
+        "source": "US5D"
+      },
+      "headline_timing_dd_o": {
+        "value": "12.22",
+        "source": "US5O"
+      },
+      "chart_note_b": {
+        "value": "After the January 2024 split, the same trades made +12.49R gross and lost 3.51R with an extra 0.05R charged per close.",
+        "source": "US5D"
+      }
+    },
+    "sections": [
+      {
+        "chapter": "The strategy",
+        "heading": "How the timing test works",
         "paragraphs": [
-          "I then ran a different breakout strategy to see whether other times of day worked better. It uses Bid prices for the range, a completed {plain_aa} breakout, a midpoint stop and a target one range width beyond the break. New entries are allowed for up to two hours after the range ends. Positions can carry into the next day."
+          "This experiment varies the start of the opening range. It uses Bid prices for the range, a completed {plain_aa} breakout, a midpoint stop and a target one range width beyond the break. New entries are allowed for up to two hours after the range ends. Positions can carry into the next day."
         ],
         "sources": [
           "US5D",
@@ -3958,36 +3964,38 @@ STUDIES = json.loads(r"""{
       }
     ],
     "verification": [
-      "Both datasets reproduce the charts and the displayed return calculations. The private quotes and daily return series are needed to rerun the original backtests and statistical tests.",
-      "ORBINDEX is a separate study."
+      "The quote replay and the cash-open experiment use different entry rules and costs. The full research record covers both."
     ],
     "expanded": true,
     "reading_paths": [
       {
         "section": 1,
-        "title": "Cash-open filters",
-        "description": "The original setup, ATR and EMA filters, and the cost of trading."
+        "title": "The search",
+        "description": "Start times and rule selection"
       },
       {
-        "section": 8,
-        "title": "{us} timing search",
-        "description": "Which opening times worked in discovery, and what happened later."
+        "section": 4,
+        "title": "The later test",
+        "description": "Costs, trade outcomes and uncertainty"
       }
     ],
-    "extension_data": "data/us500-timing-public.json",
     "quick_read": [
-      "The cash-open filters looked promising in discovery, but their later returns weakened. The small remaining profit was sensitive to costs.",
-      "In the separate {us} timing study, I tested {plain_ad} configurations and froze {plain_ap} for later evaluation. None passed my statistical screen. Here, R measures returns in units of a trade's initial price risk. After a hypothetical {plain_av} cost per trade, the primary's total went from {plain_ax} in discovery to {plain_ay} later.",
+      "For {us}, I tested {plain_ad} configurations and froze {plain_ap} for later evaluation. None passed my statistical screen. Here, R measures returns in units of a trade's initial price risk. After a hypothetical {plain_av} cost per trade, the primary's total went from {plain_ax} in discovery to {plain_ay} later.",
       "The win rate fell from {plain_be} to {plain_bf}, but I couldn't establish why. The proposed future statistical test also failed a synthetic stress test. I closed the study rather than spend another two years collecting data."
-    ]
+    ],
+    "market": "S&P index",
+    "verdict": "Rejected",
+    "scope": "Frozen historical test",
+    "primary": "Test the frozen shortlist for a positive mean after costs and correction for multiple comparisons. No setup passed.",
+    "limits": "Win rates and market benchmarks help explain the decline. They do not provide another independent test."
   },
   "orbindex": {
-    "name": "ORBINDEX",
-    "title": "ORBINDEX: promising timings, later losses",
+    "name": "Global Index Breakouts",
+    "title": "Do opening range breakouts transfer across markets?",
     "technical": "studies/orbindex.md",
     "cover": "orbindex-economics.svg",
     "cover_alt": "Fixed-volume EUR outcomes in discovery and the later historical comparison",
-    "subtitle": "An opening-range timing search tested neighbouring configurations, cross-market robustness and portfolio interactions before a later economic comparison.",
+    "subtitle": "I tested opening windows in Germany, Japan and the UK. Only the German market produced a group of promising timings.",
     "decision": "None of the frozen portfolios was promoted. Each lost fixed-volume EUR in the later historical comparison before additional commission or financing.",
     "caveat": "The later period may already have been inspected in other German-index research, so it cannot be treated as a completely fresh independent test. Broker-net returns also remain unverified.",
     "facts": {
@@ -4130,15 +4138,20 @@ STUDIES = json.loads(r"""{
       }
     ],
     "data": "data/orbindex-public.json",
-    "expanded": true
+    "expanded": true,
+    "market": "Germany, Japan and the UK",
+    "verdict": "Rejected",
+    "scope": "Possible prior exposure",
+    "primary": "Check whether the frozen portfolios made money at fixed contract volume. All lost euros before additional commission or financing.",
+    "limits": "Normalized returns explain the trade pattern. The economic decision uses money at risk, which varied with the stop distance."
   },
   "macroimpulse": {
-    "name": "News-Release Trading",
-    "title": "News-Release Trading: poor live execution",
+    "name": "Trading Economic News",
+    "title": "Why I stopped trading news releases",
     "technical": "studies/news-research.md",
     "cover": "macro-mechanics.svg",
     "cover_alt": "Conceptual buy-stop and sell-stop triggers around an economic release",
-    "subtitle": "A scheduled-news strategy tested historical momentum, then confronted the spreads, slippage and fills available around real releases.",
+    "subtitle": "A backtest assumed fills at the quoted prices. Around economic announcements, the price I could actually get was often worse.",
     "decision": "Shelved because live spreads, fills and slippage across brokers made the trading conditions unworkable.",
     "caveat": "This is a practical execution decision, not a verified broker-by-broker measurement of live trading costs. The historical tests used narrower cost assumptions.",
     "facts": {
@@ -4273,6 +4286,11 @@ STUDIES = json.loads(r"""{
       }
     ],
     "data": "data/macro-public.json",
-    "expanded": true
+    "expanded": true,
+    "market": "Foreign exchange",
+    "verdict": "Shelved",
+    "scope": "Separate historical samples",
+    "primary": "Ask whether the fills assumed around announcements were attainable. My execution experience led me to stop.",
+    "limits": "The earlier filter comparison tests a different question. The historical records cannot quantify a live execution penalty across brokers."
   }
 }""")

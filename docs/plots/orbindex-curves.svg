@@ -9,7 +9,7 @@
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
     <dc:title>03  |  Discovery and later-period cumulative gross price R</dc:title>
     <dc:description>Quarter-end snapshots, plus final burnoff totals; straight segments omit intraperiod drawdowns. Each sample starts at zero.
-Discovery and OOS spans differ, so raw total-R heights are not annualized performance. 2026* has Jul signal cutoff and Aug burnoff only.</dc:description>
+Discovery and later spans differ, so raw total-R heights are not annualized performance. 2026* has Jul signal cutoff and Aug burnoff only.</dc:description>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -704,7 +704,7 @@ L 940.032 372.06
     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b85258" x="782.475725" y="349.4088" transform="rotate(-0 782.475725 349.4088)">2025</text>
    </g>
    <g id="text_33">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #213442" x="559.947789" y="76.92" transform="rotate(-0 559.947789 76.92)">OOS | Jan 2024 to Aug 2026*</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #213442" x="559.947789" y="76.92" transform="rotate(-0 559.947789 76.92)">Later | Jan 2024 to Aug 2026*</text>
    </g>
    <g id="legend_2">
     <g id="line2d_50">
@@ -750,7 +750,7 @@ L 586.047789 127.129219
   </g>
   <g id="text_38">
    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; fill: #657684" transform="translate(63.648 436.661171)">Quarter-end snapshots, plus final burnoff totals; straight segments omit intraperiod drawdowns. Each sample starts at zero.</text>
-   <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; fill: #657684" transform="translate(63.648 447.924954)">Discovery and OOS spans differ, so raw total-R heights are not annualized performance. 2026* has Jul signal cutoff and Aug burnoff only.</text>
+   <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; fill: #657684" transform="translate(63.648 447.924954)">Discovery and later spans differ, so raw total-R heights are not annualized performance. 2026* has Jul signal cutoff and Aug burnoff only.</text>
   </g>
  </g>
  <defs>
