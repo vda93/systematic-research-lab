@@ -18,7 +18,7 @@ class SiteRenderingTests(unittest.TestCase):
         curves = json.loads((ROOT / "data/period-curves.json").read_text(encoding="utf-8"))
         for name, slug, boundary, totals in [
             ("orb-cash", "orb-setup-filters", "202506", [77.46]),
-            ("orb-timing", "orb-setup-filters", "202401", [83.06, 46.16]),
+            ("orb-timing", "us500-breakout-timing", "202401", [83.06, 46.16]),
             ("orbindex", "orbindex", "202401", [200.81, 269.71, 231.07]),
             ("macro", "macroimpulse", "202301", [2733.57, 4250.48]),
         ]:
@@ -28,7 +28,8 @@ class SiteRenderingTests(unittest.TestCase):
             self.assertGreater(page.count("<details>"), 2)
             spec = curves[filename]
             self.assertEqual(spec["boundary"], boundary)
-            self.assertEqual("OUT OF SAMPLE" in spec["periods"], name != "macro")
+            self.assertNotIn("OUT OF SAMPLE", spec["periods"])
+            self.assertEqual(spec["periods"][-1], {"macro": "BASELINE", "orb-timing": "FROZEN TEST"}.get(name, "LATER TEST"))
             for line, total in zip(spec["series"], totals, strict=True):
                 segments = line["segments"]
                 self.assertEqual(segments[0][0][1], 0)
@@ -41,6 +42,23 @@ class SiteRenderingTests(unittest.TestCase):
         news = curves["macro-history.svg"]
         self.assertIn("USD", news["title"])
         self.assertEqual(news["series"][1]["segments"][0][0], ["202301", 0])
+
+    def test_selection_labels_and_reader_controls(self):
+        for slug, study in STUDIES.items():
+            page = (ROOT / "docs" / (slug + ".html")).read_text(encoding="utf-8")
+            self.assertIn("How I judged the result", page)
+            self.assertIn('<details class="mobile-contents">', page)
+            self.assertNotIn("TradingBotHQ", page)
+            self.assertNotIn("ORBINDEX", page)
+            self.assertNotRegex(page, r"\b(P0|P3|C001|C002|D003)\b")
+            self.assertEqual(page.count('href="#zoom-'), page.count('class="figure-block"'))
+            self.assertEqual(page.count('class="fit-chart"'), page.count('class="figure-block"'))
+            self.assertIn(study["verdict"], page)
+        for name, phase in (("fx", "RETROSPECTIVE"), ("nasdaq", "RESERVED TEST"),
+                            ("london", "PRIOR EXPOSURE")):
+            chart = (ROOT / "docs/plots" / (name + "-history.svg")).read_text(encoding="utf-8")
+            self.assertIn(phase, chart)
+            self.assertNotIn("OUT OF SAMPLE", chart)
 
     def test_social_metadata_and_linkedin_identity_are_present(self):
         base = 'https://vda93.github.io/systematic-research-lab/'
@@ -95,7 +113,7 @@ class SiteRenderingTests(unittest.TestCase):
             self.assertLess(len(re.sub(r"<[^>]+>", " ", html).split()), word_limit)
         self.assertIn("cannot be treated as a completely fresh independent test", orb)
         self.assertIn("None of the frozen portfolios was promoted", orb)
-        self.assertIn("News-Release Trading", news)
+        self.assertIn("Trading Economic News", news)
         self.assertIn("Why I shelved this", news)
         self.assertIn("slippage", news)
         self.assertNotIn("MacroImpulse", news)
@@ -150,7 +168,7 @@ class SiteRenderingTests(unittest.TestCase):
             {name for name in outputs if name.endswith(".html")},
             {"docs/index.html", "docs/orbindex.html", "docs/macroimpulse.html",
              "docs/orb-setup-filters.html", "docs/ror-retest.html", "docs/noise-band-momentum.html",
-             "docs/usdjpy-london-orb.html"},
+             "docs/usdjpy-london-orb.html", "docs/us500-breakout-timing.html"},
         )
         for path, payload in outputs.items():
             with self.subTest(path=path):
@@ -160,12 +178,12 @@ class SiteRenderingTests(unittest.TestCase):
                         (ROOT / "figures" / Path(path).name).read_bytes(), payload
                     )
 
-    def test_six_public_studies_and_plain_english_decisions(self):
+    def test_seven_public_studies_and_plain_english_decisions(self):
         landing = (ROOT / "docs/index.html").read_text(encoding="utf-8")
-        self.assertIn("ORBINDEX", landing)
-        self.assertIn("News-Release Trading", landing)
-        self.assertIn("ORB Setup and Filters", landing)
-        self.assertEqual(landing.count('<article class="card">'), 6)
+        self.assertIn("Global Index Breakouts", landing)
+        self.assertIn("Trading Economic News", landing)
+        self.assertIn("US Cash Open Breakouts", landing)
+        self.assertEqual(landing.count('<article class="card">'), 7)
         self.assertNotIn("MacroImpulse", landing)
         self.assertNotIn("NOWICK", landing)
         self.assertNotIn("Engulfing", landing)
@@ -180,7 +198,7 @@ class SiteRenderingTests(unittest.TestCase):
             self.assertIn(study["name"], index)
             page = (ROOT / "docs" / (slug + ".html")).read_text(encoding="utf-8")
             self.assertIn("<details><summary>", page)
-            self.assertEqual(page.count("<details>"), page.count("</details>"))
+            self.assertEqual(page.count("<details"), page.count("</details>"))
             self.assertIn("PBO", page)
             self.assertIn("DSR", page)
             data = json.loads((ROOT / study["data"]).read_text(encoding="utf-8"))
@@ -213,10 +231,14 @@ class SiteRenderingTests(unittest.TestCase):
                     self.assertNotIn(f'{render_site.REPO}/blob/main/{other}', page)
         filters = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
         self.assertIn("studies/orb-setup-filters-appendix.md", filters)
-        self.assertIn("data/us500-timing-public.json", filters)
-        self.assertIn("Part II: a separate US500 timing study", filters)
+        timing = (ROOT / "docs/us500-breakout-timing.html").read_text(encoding="utf-8")
+        self.assertIn("data/us500-timing-public.json", timing)
+        self.assertIn('href="us500-breakout-timing.html"', filters)
+        self.assertIn('href="orb-setup-filters.html"', timing)
+        self.assertNotIn('src="plots/us500-timing-', filters)
+        self.assertNotIn('src="plots/orb-setup-filters-', timing)
         for panel in ("surface", "transfer", "annual", "decomposition", "passage", "benchmark", "calibration"):
-            self.assertEqual(filters.count(f'src="plots/us500-timing-{panel}.svg"'), 1)
+            self.assertEqual(timing.count(f'src="plots/us500-timing-{panel}.svg"'), 1)
 
     def test_reading_paths_reject_bad_targets_and_unbound_claims(self):
         ledger = json.loads((ROOT / "data/claim-registry.json").read_text(encoding="utf-8"))
@@ -237,8 +259,8 @@ class SiteRenderingTests(unittest.TestCase):
         self.assertLessEqual(len(summary.split()), 140)
         self.assertIn("R measures returns in units of a trade", summary)
         page = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
-        self.assertEqual(page.count("In 60 seconds"), 1)
-        self.assertLess(page.index("In 60 seconds"), page.index('class="reading-paths"'))
+        self.assertEqual(page.count("<strong>Rejected</strong>"), 1)
+        self.assertLess(page.index("<strong>Rejected</strong>"), page.index('class="reading-paths"'))
         study["quick_read"].append("Unreviewed return 999.9%")
         with self.assertRaises(ValueError):
             render_site.validate_study(ROOT, "orb-setup-filters", study, ledger)
@@ -254,9 +276,10 @@ class SiteRenderingTests(unittest.TestCase):
         data = json.loads((ROOT / "data/orb-primary-scorecards.json").read_text(encoding="utf-8"))
         page = (ROOT / "docs/orb-setup-filters.html").read_text(encoding="utf-8")
         self.assertIn('aria-label="Cash-open primary performance by period"', page)
-        self.assertIn('aria-label="Full-day timing primary performance by period"', page)
-        for index in (5, 10):
-            scorecard = STUDIES["orb-setup-filters"]["sections"][index]["table"]
+        timing = (ROOT / "docs/us500-breakout-timing.html").read_text(encoding="utf-8")
+        self.assertIn('aria-label="Full-day timing primary performance by period"', timing)
+        for slug, index in (("orb-setup-filters", 5), ("us500-breakout-timing", 3)):
+            scorecard = STUDIES[slug]["sections"][index]["table"]
             self.assertEqual(len(scorecard["rows"]), 6)
             self.assertFalse(any("Sharpe" in row[0] or "Recovery" in row[0]
                                  for row in scorecard["rows"]))

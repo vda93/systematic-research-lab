@@ -2,7 +2,7 @@
 <title>Did ordinary market behaviour change?</title>
 <rect x="0" y="0" width="1120" height="596" fill="#ffffff" stroke="none"/>
 <text x="34" y="44" font-size="31" fill="#182737" font-weight="700" text-anchor="start">Did ordinary market behaviour change?</text>
-<text x="34" y="76" font-size="19" fill="#455b69" font-weight="400" text-anchor="start">60-minute OOS minus discovery | opening-range widths | exploratory date-block intervals</text>
+<text x="34" y="76" font-size="19" fill="#455b69" font-weight="400" text-anchor="start">60-minute later test minus discovery | opening-range widths | exploratory date-block intervals</text>
 <line x1="375" y1="119" x2="375" y2="520" stroke="#d7e1e7" stroke-width="1"/>
 <text x="375" y="110" font-size="17" fill="#455b69" font-weight="400" text-anchor="middle">-0.18000</text>
 <line x1="510" y1="119" x2="510" y2="520" stroke="#d7e1e7" stroke-width="1"/>

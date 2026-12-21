@@ -180,7 +180,7 @@ def bars(title,subtitle,rows,lo,hi,ticks,digits,series,foot,unit=""):
 
 
 def forest(d):
-    a=start(596,"Did ordinary market behaviour change?","60-minute OOS minus discovery | opening-range widths | exploratory date-block intervals")
+    a=start(596,"Did ordinary market behaviour change?","60-minute later test minus discovery | opening-range widths | exploratory date-block intervals")
 
     def x_pos(v):
         return scale(v,-18000,12000,375,1050)

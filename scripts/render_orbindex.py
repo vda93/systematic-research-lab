@@ -142,7 +142,7 @@ def _cumulative(data):
                       [('Feb 2020' if phase=='discovery' else 'Jan 2024')] +
                       ["'" + qs[i][2:] for i in tick[1:]])
         _ax_style(ax,ylabel='Cumulative gross price R (reset at start)')
-        ax.set_title('Discovery | Feb 2020 to Dec 2023' if phase=='discovery' else 'OOS | Jan 2024 to Aug 2026*',loc='left',fontsize=12,color=INK,pad=12)
+        ax.set_title('Discovery | Feb 2020 to Dec 2023' if phase=='discovery' else 'Later | Jan 2024 to Aug 2026*',loc='left',fontsize=12,color=INK,pad=12)
         ax.legend(loc='upper left',frameon=False,fontsize=9)
         low, high = ax.get_ylim()
         ax.set_ylim(low, high + (high-low)*.30)
@@ -151,7 +151,7 @@ def _cumulative(data):
             ax.axvspan(min(inds)-.45,max(inds)+.45,color=RED,alpha=.07,zorder=-1)
             ax.text((min(inds)+max(inds))/2,ax.get_ylim()[0]+(ax.get_ylim()[1]-ax.get_ylim()[0])*.08,'2025',color=RED,fontsize=9,ha='center')
     note=('Quarter-end snapshots, plus final burnoff totals; straight segments omit intraperiod drawdowns. Each sample starts at zero.\n'
-          'Discovery and OOS spans differ, so raw total-R heights are not annualized performance. 2026* has Jul signal cutoff and Aug burnoff only.')
+          'Discovery and later spans differ, so raw total-R heights are not annualized performance. 2026* has Jul signal cutoff and Aug burnoff only.')
     return _finish(fig,'03  |  Discovery and later-period cumulative gross price R',note)
 
 
@@ -160,7 +160,7 @@ def _economics(data):
     ks=list('ABC');xx=np.arange(3)
     disc=np.array([data['portfolio'][k]['discovery']['eur'] for k in ks]);oos=np.array([data['portfolio'][k]['oos']['eur'] for k in ks])
     a.bar(xx-.18,disc,width=.35,color=BLUE,label='Discovery gross EUR')
-    a.bar(xx+.18,oos,width=.35,color=RED,label='OOS gross EUR')
+    a.bar(xx+.18,oos,width=.35,color=RED,label='Later gross EUR')
     a.set_xticks(xx,[f'Portfolio {k}' for k in ks]);a.axhline(0,color=INK,lw=1)
     a.set_ylim(min(oos)-65, max(disc)+55)
     a.set_title('Fixed volume gross EUR, before extra charges',loc='left',fontsize=11,color=INK,pad=12)
@@ -174,8 +174,8 @@ def _economics(data):
         vals=[data['portfolio'][k]['oos'][scenario] for k in ks]
         b.bar(xx+(j-1)*width,vals,width=width,color=color,label=['S0 recorded gross','S1 fee proxy','S2 conservative stress'][j])
     b.axhline(0,color=INK,lw=1);b.set_xticks(xx,[f'Portfolio {k}' for k in ks])
-    _ax_style(b,ylabel='OOS EUR at 0.07 lots')
-    b.set_title('Every frozen OOS economic scenario is negative',loc='left',fontsize=11,color=INK,pad=12)
+    _ax_style(b,ylabel='Later EUR at 0.07 lots')
+    b.set_title('Every later economic scenario is negative',loc='left',fontsize=11,color=INK,pad=12)
     b.legend(frameon=False,fontsize=8.8,loc='lower left')
     note=('Same fixed 0.07-lot size; returns are from historical simulation, not verified broker cash postings.\n'
           'S1 uses a current commission proxy; S2 includes financing and adverse-fill stress. Spread is already embedded in source Bid/Ask.')

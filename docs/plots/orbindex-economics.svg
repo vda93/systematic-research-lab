@@ -282,7 +282,7 @@ z
 " style="fill: #b85258"/>
     </g>
     <g id="text_19">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #213442" x="105.66" y="356.364281" transform="rotate(-0 105.66 356.364281)">OOS gross EUR</text>
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #213442" x="105.66" y="356.364281" transform="rotate(-0 105.66 356.364281)">Later gross EUR</text>
     </g>
    </g>
   </g>
@@ -464,7 +464,7 @@ L 926.208 87.552
      </g>
     </g>
     <g id="text_32">
-     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #213442" x="513.913107" y="226.944" transform="rotate(-90 513.913107 226.944)">OOS EUR at 0.07 lots</text>
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #213442" x="513.913107" y="226.944" transform="rotate(-90 513.913107 226.944)">Later EUR at 0.07 lots</text>
     </g>
    </g>
    <g id="patch_14">
@@ -555,7 +555,7 @@ L 926.208 366.336
 " style="fill: none; stroke: #b5c2c9; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_33">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #213442" x="551.713263" y="75.552" transform="rotate(-0 551.713263 75.552)">Every frozen OOS economic scenario is negative</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #213442" x="551.713263" y="75.552" transform="rotate(-0 551.713263 75.552)">Every later economic scenario is negative</text>
    </g>
    <g id="legend_2">
     <g id="patch_25">

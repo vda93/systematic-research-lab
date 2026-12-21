@@ -74,7 +74,19 @@ E1 to E4 describe the maintained tooling checkout. Older research branches were 
 
 ## Interpreting reported numbers
 
-Historical figures use selected source aggregates rather than reconstructed equity curves or invented daily data. No confidence interval is manufactured for an aggregate lacking one. Price-space R, net R under the source cost model, monetary PF and account-model probabilities remain distinct. Rounding in figure labels is presentational; the machine-readable table retains transcribed precision.
+Cumulative charts plot selected aggregate observations. The line between points does not show intraperiod drawdowns or a continuous funded account. The [period data](../data/period-curves.json) uses the next month boundary for each completed month. A repeated level after a gap starts a separately initialised test. The other three studies store month-end totals in their individual public datasets.
+
+**US cash open.** I grouped the discovery ledger by entry month and used verified monthly natural closes for the later windows. One incomplete session still has a verified trade. Including that close does not establish full coverage. The curve sums gross price risk before separate charges. The dollar accounts restart independently.
+
+**Breakout timing.** I grouped the primary trade paths by signal month and checked the gross and debited totals against the scorecards. The settlement month separates the two windows. I used the same trades for both lines.
+
+**Global indices.** Each line carries the discovery total forward and adds the separately reported quarterly cumulative returns for the frozen portfolio. The last partial quarter includes settlement. The euro comparison uses fixed volume.
+
+**Economic news.** For the new chart I checked the baseline exit records against the currency and year summaries and aggregated the earlier filter exits separately. Each line sums realised spread-only dollars by exit month from zero. The boundary is a reset between different tests.
+
+**Selection and timing.** The FX allocations were selected retrospectively. The London and German index comparisons may share history with related work. The Nasdaq rule had an originally reserved period, subsequently reused for diagnostics. A dated split describes when returns occurred. Only the research record can establish when choices were made.
+
+**Reproduction scope.** The public aggregates reproduce the figures. Underlying quotes, order records and execution code stay private. No confidence interval is manufactured for an aggregate lacking one. Price-space R, net R under the source cost model, monetary PF and account-model probabilities remain distinct. Rounding in figure labels is presentational; the machine-readable table retains transcribed precision.
 
 The [research atlas](research-atlas.md) connects the studies to their decision records. Each result belongs to its own setup, sample and cost assumptions.
 
@@ -88,7 +100,7 @@ Inspected the current controlled-parity and timestamp-qualification research sum
 
 **Baseline bridge and spread-filter validation.**
 
-Inspected the current baseline and frozen-filter validation summaries, including their recorded archive-integrity references. The portfolio pass did not recompute the original trade files. Baseline and treatment values retain their spread-only accounting, and the filter's rejected decision is preserved.
+Inspected the current baseline and frozen-filter validation summaries, including their recorded archive-integrity references. The original portfolio pass used summaries. The later cumulative chart check used exit records as described above. Baseline and treatment values retain their spread-only accounting, and the filter's rejected decision is preserved.
 
 ## B10
 

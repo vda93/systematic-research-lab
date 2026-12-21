@@ -29,6 +29,21 @@ OLD_STYLESHEET_BLOB = '1638c07bc8273ac7bec4b4b989e9c200c9e28f45'
 LAST_PRE_EXPANSION_STYLE_HEAD = '5d1b3496ed4242b6f05c0122ac7717cad8a477d7'
 PRE_EXPANSION_STYLESHEET_BLOB = '6e81a20bcd72b180d3d429c7297f7b49c61340bd'
 LAST_PRE_REVIEW_SITE_HEAD = '09c963222567ccd9494e1b9043f48585e5248e32'
+LAST_COMBINED_STUDY_HEAD = 'b516eff45e7b53d3327d4ab9741ff23c8e5102a4'
+COMBINED_STUDY_BLOBS = {
+    'docs/plots/fx-history.svg': '35ab37d13066c218c359355aec5814bbd453edc1',
+    'docs/plots/london-history.svg': 'da16cccf640f03f2bea65cba84752a632e8faa7b',
+    'docs/plots/macro-history.svg': 'd6ae62055083396d104200cf8310f16c114d38da',
+    'docs/plots/nasdaq-history.svg': 'ca16693716d4439910b1c352bc189b665f038a35',
+    'docs/plots/orb-cash-history.svg': '70d3c91d3efb2cbfe2c0b125c4dfcde3b272d5ed',
+    'docs/plots/orb-timing-history.svg': '8133156f97dcc931e9d7117afa5717ceddcc4667',
+    'docs/plots/orbindex-curves.svg': '75735d7b42a536f30a0b374b1fcb2358f91dac73',
+    'docs/plots/orbindex-economics.svg': '6480c037ea7fd62574df7c5eddb5506d5ca599f6',
+    'docs/plots/orbindex-history.svg': '27af7a7ce168b6cb2b2b9e980325ee25b718fca1',
+    'docs/plots/ror-retest.svg': '65432815c7135c6c87742ceb604721cd7a6e6c48',
+    'docs/plots/us500-timing-benchmark.svg': '9998b84bc2e96d76ab6788e88f4404890a9f9b1f',
+    'docs/site.css': '42278646aa62b807435da727b17317f774cfc55f',
+}
 LAST_CARD_LAYOUT_HEAD = 'ff2354ed66ec2ae28dfe40858f0bc62cd40072a0'
 CARD_LAYOUT_CSS_BLOB = '9dfcbbcdc34751bf90446ada34f9005535606aa2'
 LAST_PRE_REDESIGN_HEAD = '4905fd05a9ee298ed5448984b32bdfc366271d19'
@@ -303,6 +318,7 @@ def audit_git(root: Path) -> dict:
             git('rev-list', LAST_PRE_REVIEW_SITE_HEAD).decode().splitlines())
         pre_responsive_style_revisions = set(
             git('rev-list', LAST_PRE_RESPONSIVE_STYLE_HEAD).decode().splitlines())
+        combined_revisions = set(git('rev-list', LAST_COMBINED_STUDY_HEAD).decode().splitlines())
         card_layout_revisions = set(git('rev-list', LAST_CARD_LAYOUT_HEAD).decode().splitlines())
         pre_redesign_revisions = set(git('rev-list', LAST_PRE_REDESIGN_HEAD).decode().splitlines())
         original_retired_names = archived_names - {'docs/ownership.md'}
@@ -332,6 +348,8 @@ def audit_git(root: Path) -> dict:
                                                pre_expansion_style_revisions=pre_expansion_style_revisions,
                                                pre_review_site_revisions=pre_review_site_revisions,
                                                pre_responsive_style_revisions=pre_responsive_style_revisions)
+                if revision in combined_revisions and COMBINED_STUDY_BLOBS.get(name) == oid:
+                    legacy = True
                 # Path-specific rules must still run when a blob appears at a new path.
                 key = (name, oid, legacy)
                 if key not in checked_blobs:

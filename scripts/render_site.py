@@ -30,12 +30,14 @@ META = {
     'usdjpy-london-orb': ('London Breakout · USDJPY | Andrew Vu', 'A USDJPY morning breakout tested across two historical samples. Ten winning trades accounted for nearly all the later profit.'),
     "index": ("Systematic Trading Research | Andrew Vu",
               "Robustness, validation and execution in systematic trading research. Selected studies by Andrew Vu."),
-    "orbindex": ("ORBINDEX | Robustness and Later Validation",
+    "us500-breakout-timing": ("US500 Breakout Timing | Andrew Vu",
+                              "A full-day search for breakout signals and a frozen test of the shortlist."),
+    "orbindex": ("Global Index Breakouts | Andrew Vu",
                  "A timing search, frozen index portfolios and later economic evaluation, with source evidence and limitations."),
-    "macroimpulse": ("News-Release Trading | Execution Research",
+    "macroimpulse": ("Trading Economic News | Andrew Vu",
                       "News-release backtests met the reality of spreads, poor fills and slippage. Why the research was shelved."),
     "orb-setup-filters": ("Opening-Range Breakout | Filters and Later Performance",
-                          "Two US-index ORB studies: cash-open filters, a full-day timing search, failed historical evaluation and failure-mechanism research."),
+                          "How trend and volatility filters performed on US index breakouts after the cash open."),
 }
 
 
@@ -43,12 +45,28 @@ def source(path: str, label: str) -> str:
     return f'<a href="{REPO}/blob/main/{escape(path, quote=True)}">{escape(label)}</a>'
 
 
+def display_names(text: str) -> str:
+    """Retain original identifiers in the evidence records and use descriptive labels for readers."""
+    return (text.replace(" (P0)", "").replace(" (P3)", "")
+            .replace("in P0 and three in P3", "in the baseline and three in the alternative")
+            .replace("P0 added", "the baseline added").replace("P3 added", "the alternative added")
+            .replace("P3 led historically. P0 led", "The alternative led historically. The baseline led")
+            .replace("P0", "Baseline").replace("P3", "Alternative")
+            .replace("Three-way challenger", "Three-rule alternative")
+            .replace("Two-way baseline", "Two-rule baseline")
+            .replace("The challenger", "The alternative")
+            .replace("experiment, D003, asks", "experiment asks")
+            .replace("D003 synchronized", "Synchronized")
+            .replace("C001 discovery and C002 chronological evaluation", "Discovery and chronological evaluation")
+            .replace("US Index Breakout Timing", "US500 Breakout Timing"))
+
+
 def public_text(template: str, facts: dict[str, str]) -> str:
     """Only verified numeric placeholders may introduce digits into website prose."""
     if re.search(r"\d", template):
         raise ValueError(f"Unbound numeric claim in public copy: {template[:75]}")
     try:
-        return escape(template.format_map(facts), quote=True)
+        return escape(display_names(template.format_map(facts)), quote=True)
     except KeyError as exc:
         raise ValueError(f"Undefined public fact: {exc}") from exc
 
@@ -109,7 +127,7 @@ def validate_study(root: Path, slug: str, study: dict, ledger: dict) -> dict[str
             for row in [section["table"]["heading"], *section["table"]["rows"]]:
                 for cell in row:
                     public_text(cell, values)
-    for key in ("name", "title", "subtitle", "decision", "caveat"):
+    for key in ("name", "title", "subtitle", "decision", "caveat", "market", "scope", "verdict", "primary", "limits"):
         public_text(study[key], values)
     for paragraph in study.get("verification", []):
         public_text(paragraph, values)
@@ -134,7 +152,10 @@ def figure(root: Path, name: str, alt: str, *, linked: bool = True) -> str:
     _, _, width, height = map(float, node.attrib["viewBox"].split())
     img = (f'<img src="plots/{name}" width="{round(width)}" '
            f'height="{round(height)}" alt="{escape(alt, quote=True)}" loading="lazy">')
-    return f'<a class="chart" href="plots/{name}">{img}</a>' if linked else img
+    if not linked:
+        return img
+    target = "zoom-" + Path(name).stem
+    return f'<a class="chart" href="#{target}">{img}</a>'
 
 
 def shell(title: str, content: str, *, page: str) -> bytes:
@@ -155,7 +176,7 @@ def shell(title: str, content: str, *, page: str) -> bytes:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} | TradingBotHQ</title>
+<title>{escape(title)} | Andrew Vu</title>
 {meta}
 <link rel="stylesheet" href="site.css">
 </head>
@@ -163,14 +184,14 @@ def shell(title: str, content: str, *, page: str) -> bytes:
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="shell nav">
 <a class="wordmark" href="index.html">Andrew Vu <span>Research</span></a>
-<nav aria-label="Main navigation"><a href="index.html#research">Studies</a>
+<nav aria-label="Main navigation"><a href="index.html#about">About</a><a href="index.html#research">Studies</a>
 <a href="index.html#method">Methods</a>
 {source("docs/evidence.md", "Evidence")} <a href="{REPO}">GitHub</a></nav>
 </div></header>
 <main id="content" tabindex="-1" class="shell">
 {content}
 </main>
-<footer><div class="shell foot"><span>TradingBotHQ · Public research</span>
+<footer><div class="shell foot"><span>Andrew Vu · Systematic trading research</span>
 <nav aria-label="Publication information"><a href="{LINKEDIN}">Andrew Vu on LinkedIn</a> {source("docs/provenance.md", "Provenance")} {source("docs/limitations.md", "Limitations")}</nav></div></footer>
 </body>
 </html>
@@ -227,13 +248,14 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
         if section.get("fold"):
             parts.append("</details>")
         if "figure" in section:
+            stem = Path(section["figure"]).stem
             parts.append('<figure class="figure-block">')
-            hint = ("Scroll within the figure to explore it at a readable size."
-                    if study.get("topic") else "Scroll sideways for detail.")
-            parts.append(f'<p class="figure-note">{hint}</p>')
-            parts.append(f'<section class="figure-scroll" tabindex="0" aria-label="Figure: {heading}">')
+            parts.append(f'<span id="fit-{stem}"></span>')
+            parts.append('<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>')
+            parts.append(f'<section class="figure-scroll" tabindex="0" aria-label="Figure: {heading}" id="zoom-{stem}">')
             parts.append(figure(root, section["figure"], section["alt"]))
             parts.append('</section>')
+            parts.append(f'<a class="fit-chart" href="#fit-{stem}">Fit chart to screen</a>')
             parts.append(f'<figcaption>{public_text(section["caption"], values)} '
                          f'<a href="plots/{section["figure"]}">Open full-size figure</a></figcaption></figure>')
         parts.append("</section>")
@@ -274,7 +296,7 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
     )
     links.append('<li><a href="#verification">Data and verification</a></li>')
     related = " · ".join(
-        f'<a href="{other_slug}.html">{escape(other["name"])}</a>'
+        f'<a href="{other_slug}.html">{escape(display_names(other["name"]))}</a>'
         for other_slug, other in STUDIES.items() if other_slug != slug
     )
     article_class = ' class="study-expanded"' if study.get("expanded", False) else ""
@@ -286,7 +308,20 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
     )
     if reading_paths:
         reading_paths = '<nav class="reading-paths" aria-label="Choose a research study">' + reading_paths + '</nav>'
-    summary_title = "In 60 seconds" if study.get("quick_read") else "Decision."
+    summary_title = public_text(study["verdict"], values)
+    companion = ""
+    if slug == "orb-setup-filters":
+        # Preserve incoming anchors from the original combined article.
+        moved = "".join(f'<span id="section-{i}"></span>' for i in range(8, 16))
+        companion = (f'<section>{moved}<h2>Looking for the timing study?</h2>'
+                     '<p><a href="us500-breakout-timing.html">US500 Breakout Timing</a> covers the '
+                     'full trading day, the frozen shortlist and the follow-up tests.</p></section>')
+    elif slug == "us500-breakout-timing":
+        companion = ('<section><h2>Related experiment</h2><p>'
+                     '<a href="orb-setup-filters.html">US Cash Open Breakouts</a> tests trend and '
+                     'volatility filters at the opening bell.</p></section>')
+    contents = "".join(links)
+
     summary_paragraphs = "\n".join(
         f'<p>{public_text(paragraph, values)}</p>'
         for paragraph in study.get("quick_read", [study["decision"]])
@@ -294,45 +329,50 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
     html = f"""<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#research">Studies</a>
 <span aria-hidden="true"> / </span><span aria-current="page">{label}</span></nav>
 <article{article_class}><div class="article-head">
-<p class="kicker">Rules, results and research decisions</p>
+<p class="study-meta">{public_text(study["market"], values)} · {public_text(study["scope"], values)}</p>
 <h1>{public_text(study["title"], values)}</h1>
 <p class="lead">{public_text(study["subtitle"], values)}</p>
 <div class="study-summary"><div class="decision-panel"><p><strong>{summary_title}</strong></p>
 {summary_paragraphs}</div>
 <div class="limitation-panel"><p><strong>Main limitation.</strong></p>
 <p>{public_text(study["caveat"], values)}</p></div></div>
+<details><summary>How I judged the result</summary>
+<p>{public_text(study["primary"], values)}</p><p>{public_text(study["limits"], values)}</p></details>
 {reading_paths}</div><div class="article-layout">
 <nav class="contents" aria-label="Article contents"><strong>In this study</strong>
-<ul>{"".join(links)}</ul></nav>
-<div class="reading">{"".join(sections)}{verification}</div>
+<ul>{contents}</ul></nav>
+<details class="mobile-contents"><summary>In this study</summary><ul>{contents}</ul></details>
+<div class="reading">{"".join(sections)}{companion}{verification}</div>
 </div></article>
 <nav class="related" aria-label="Study navigation">{related}</nav>"""
-    return shell(study["name"], html, page=slug)
+    return shell(display_names(study["name"]), html, page=slug)
 
 
 def landing(root: Path, studies: dict[str, dict[str, str]]) -> bytes:
     summaries = {
-        "ror-retest": "Buying without a breakout earned more, but the decline from peak to trough was nearly four times as deep.",
+        "ror-retest": "Buying without confirmation earned more but had nearly four times the closed drawdown. The two portfolios later swapped places.",
         "noise-band-momentum": "The Nasdaq signal survived the later test. A one-second entry delay cut the combined return by about a third.",
         "usdjpy-london-orb": "Ten winning trades accounted for almost all the later profit on USDJPY.",
-        "orb-setup-filters": "US index breakouts looked promising in discovery. Both the filter and timing studies weakened on later data.",
-        "orbindex": "Every index portfolio lost money in the later comparison, even before additional costs.",
-        "macroimpulse": "Spreads widened and orders slipped around news releases. I shelved the strategy after comparing fills across brokers.",
+        "orb-setup-filters": "Long-only setups lost money in both later windows. Trading both directions left a small margin after costs.",
+        "us500-breakout-timing": "I tested start times throughout the day. None of the shortlisted setups passed the statistical screen.",
+        "orbindex": "All three German portfolios lost money at fixed volume, even though two gained in risk units.",
+        "macroimpulse": "The historical test assumed fills I struggled to get around announcements. Wider spreads and slippage led me to stop.",
     }
     cards = []
     for slug, study in STUDIES.items():
         cards.append(
-            f'<article class="card"><h3><a href="{slug}.html">'
+            f'<article class="card"><div><h3><a href="{slug}.html">'
             f'{public_text(study["name"], studies[slug])}</a></h3>'
+            f'<p class="study-meta">{escape(study["market"])} · {escape(study["verdict"])}</p></div>'
             f'<p>{public_text(summaries[slug], {})}</p></article>'
         )
-    body = f"""<section class="intro">
+    body = f"""<section class="intro" id="about">
 <h1>Systematic trading research</h1>
-<p>I test trading ideas on historical prices, then check what survives on later data and after trading costs.</p>
+<p>I’m Andrew Vu, a mathematics undergraduate at the University of Western Australia. I test trading ideas on historical tick data and check what happens on later dates, after costs and when orders are hard to fill. I publish the failures too.</p>
 </section>
 <section id="research"><h2>Studies</h2>{"".join(cards)}</section>
 <section class="method" id="method"><h2>Methods and evidence</h2>
-<p>Historical results are not live fills. Each study distinguishes what was tested, what failed and which uncertainties remain.</p>
+<p>A vertical line separates test periods. Only a reserved sample was set aside before the first evaluation. A chronological comparison can include previously seen dates or rules chosen with hindsight. The charts show simulations, not live account returns.</p>
 <nav aria-label="Methods and sources">{source("docs/empirical-methods.md", "Research methods")} {source("docs/evidence.md", "Evidence register")} {source("docs/security.md#reproduce-the-checks", "Reproduce figures")}</nav>
 </section>"""
     return shell("Research library", body, page="index")
@@ -357,7 +397,7 @@ def comparison_chart(payload: dict) -> bytes:
     for j, column in enumerate(columns):
         x = 16 + j * 180
         svg.append(f'<rect x="{x}" y="40" width="12" height="12" fill="{colors[j]}"/>'
-                   f'<text x="{x + 18}" y="51">{escape(column)}</text>')
+                   f'<text x="{x + 18}" y="51">{escape(display_names(column))}</text>')
     svg.append(f'<path d="M{origin:.2f} 64V{height - 14}" stroke="#718098"/>')
     for i, (label, cells) in enumerate(series):
         y = 75 + i * 70

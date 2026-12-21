@@ -151,7 +151,8 @@ def history_chart(spec):
     text(25,34,title,size=23,bold=True)
     bits.append(f'<rect x="{x:.2f}" y="82" width="{771-x:.2f}" height="321" fill="#eef6fc"/>')
     text(72,109,'DISCOVERY',size=15,bold=True)
-    text(x+12,109,'OUT OF SAMPLE',size=15,bold=True)
+    phase = {'fx': 'RETROSPECTIVE', 'nasdaq': 'RESERVED TEST', 'london': 'PRIOR EXPOSURE'}
+    text(x+12,109,phase[key],size=15,bold=True)
     text(x-14,109,f'1 Jan {cut}',color='#9a431a',size=16,anchor='end',bold=True)
     for tick in ticks:
         text(56,my(tick)+6,str(tick),anchor='end',size=16)
@@ -161,6 +162,8 @@ def history_chart(spec):
         text(mx(pos),431,str(2020+pos//12) if pos!=stop else ('Jul 26' if stop==79 else 'Nov 26'),anchor='middle',size=15)
     line(x,83,x,405,'#a44414',2.3,'6 4')
     for j,(label,ledger) in enumerate(lines):
+        label = {"Two-way baseline (P0)": "Two-rule baseline",
+                 "Three-way challenger (P3)": "Three-rule alternative"}.get(label, label)
         col=colors[j]
         line(25+362*j,60,53+362*j,60,col,4)
         text(64+362*j,66,label,col,17,bold=True)
@@ -179,7 +182,10 @@ def history_chart(spec):
         else:path(vals.items())
         dot(x,my(d),col);dot(mx(stop),my(vals[stop]),col)
         text(783,my(vals[stop])+6,f'{vals[stop]:+.2f}',col,18,bold=True)
-    text(25,469,'Cumulative '+unit+' at month-end   /   '+('December 2023 reserved for settlement' if key=='fx' else 'The line carries forward at the split. No reset.'),color='#53657b',size=16)
+    scope = {'fx': 'Weights chosen with hindsight. December 2023 was for settlement.',
+             'nasdaq': 'Originally reserved, then reused for diagnostics.',
+             'london': 'Related yen research had used some of the later dates.'}
+    text(25,469,'Cumulative '+unit+' at month-end. '+scope[key],color=GREY,size=16)
     return ("".join(bits)+"</g></svg>").encode()
 
 
