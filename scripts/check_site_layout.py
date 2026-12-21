@@ -219,6 +219,16 @@ PROBE = r"""(async () => {
   if (document.querySelector(".mobile-contents") && innerWidth <= 768) {
     for (const chart of document.querySelectorAll(".figure-scroll")) {
       if (chart.scrollWidth > chart.clientWidth + 1) issues.push("Chart overview clipped");
+      chart.querySelector("a.chart").click();
+      await new Promise(requestAnimationFrame);
+      if (chart.scrollWidth <= chart.clientWidth || root.scrollWidth > innerWidth + 1)
+        issues.push("Zoomed chart must scroll within its frame");
+      const fit = chart.nextElementSibling;
+      if (!fit.matches("a.fit-chart") || !fit.getClientRects().length)
+        issues.push("Missing chart reset");
+      fit.click();
+      await new Promise(requestAnimationFrame);
+      if (chart.scrollWidth > chart.clientWidth + 1) issues.push("Chart reset failed");
     }
   }
   const disclosures = [...document.querySelectorAll("details")];

@@ -350,7 +350,7 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
 
 def landing(root: Path, studies: dict[str, dict[str, str]]) -> bytes:
     summaries = {
-        "ror-retest": "Buying without confirmation earned more but had nearly four times the closed drawdown. The two portfolios later swapped places.",
+        "ror-retest": "Buying at the same time without waiting for a breakout earned more, but the drawdown on closed trades was nearly four times as deep.",
         "noise-band-momentum": "The Nasdaq signal survived the later test. A one-second entry delay cut the combined return by about a third.",
         "usdjpy-london-orb": "Ten winning trades accounted for almost all the later profit on USDJPY.",
         "orb-setup-filters": "Long-only setups lost money in both later windows. Trading both directions left a small margin after costs.",
