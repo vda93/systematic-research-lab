@@ -1,0 +1,82 @@
+{
+  "study": "London ORB · USDJPY",
+  "source": "LORB",
+  "basis": "Historical simulation. See the study for costs, sample definitions and limitations.",
+  "columns": [
+    "Comparison",
+    "Discovery",
+    "Later test"
+  ],
+  "rows": [
+    [
+      "Admitted / weekdays",
+      "963 / 1,023",
+      "749 / 761"
+    ],
+    [
+      "Closes",
+      "577",
+      "436"
+    ],
+    [
+      "Win rate (%)",
+      "46.79",
+      "46.33"
+    ],
+    [
+      "PF",
+      "1.342",
+      "1.307"
+    ],
+    [
+      "Net R",
+      "+92.24",
+      "+59.74"
+    ],
+    [
+      "R per admitted day",
+      "+0.09579",
+      "+0.07976"
+    ],
+    [
+      "Closed DD (R)",
+      "13.07",
+      "11.00"
+    ],
+    [
+      "Net R excluding ten largest wins",
+      "+25.52",
+      "+0.91"
+    ],
+    [
+      "Combined stress · net R",
+      "+41.87",
+      "+32.42"
+    ],
+    [
+      "Combined stress · PF",
+      "1.146",
+      "1.159"
+    ],
+    [
+      "Combined stress · closed DD (R)",
+      "17.79",
+      "17.12"
+    ]
+  ],
+  "chart_title": "Modeled net R by historical sample",
+  "chart_rows": [
+    [
+      "Observed + commission",
+      4
+    ],
+    [
+      "Combined stress",
+      8
+    ],
+    [
+      "Base less top ten",
+      7
+    ]
+  ]
+}

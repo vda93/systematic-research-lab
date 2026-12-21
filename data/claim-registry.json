@@ -2065,6 +2065,145 @@
           "US5O"
         ]
       }
+    ],
+    "studies/ror-retest.md": [
+      {
+        "sha256": "e42ff29f4c84db75f06d0b08fb2a1c6ac440c4d79154b85666df105ff3566931",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "88f4e87a16638b19b88350208ba6318f9716588e19b37d5d4e46e71c1d38329b",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "ed4adfdfc287a9269efa1596be48cb3a8ba0d84b8826e1b41369be238136a15c",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "5e2e8b0b7448ba04198b2cf16b8d612827525111db079a74345bf9cd6309924e",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "d6c1ca9a2f460f39b1876fa4a7ec4b0e35660b5b38993d8e64d22ca9459b56ae",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      },
+      {
+        "sha256": "54dca6390d4d5c8f84a14d96fed72dbd001c5de6e08329231d7092a14132f09f",
+        "kind": "historical_report",
+        "source_ids": [
+          "RROR"
+        ]
+      }
+    ],
+    "studies/noise-band-momentum.md": [
+      {
+        "sha256": "e190cfc52cc7f6aea894c0092060e48669b3d565066cc1c886d10e2d82026df9",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "e4c574c5d22e08ebfcb6a4f96934b65341573e9f064a00c9c44247e138063653",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "bc41e6e4a3e688edfb6cd8e3797595e4ec1e4c12f5573265275c59d01353675a",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "ef7d49cf2dd3af61ec673987d5afb294c639b93fdc3dd7c48093f10f4d096102",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "190da19d20c7c5fb4b35e8ca25296f9b16be24278f008de453b9b2c28430408a",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "d7a19636651260990442ac7e6091030e903dbb336b2ad26997f2baceb4f86749",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      },
+      {
+        "sha256": "3da854a6d402ea12a3c8ad641b9b4e97743d1fe0b939deed30e34a5ac73c7d49",
+        "kind": "historical_report",
+        "source_ids": [
+          "NBM"
+        ]
+      }
+    ],
+    "studies/usdjpy-london-orb.md": [
+      {
+        "sha256": "01c259c7cbf86d4bf0c94e9ada3a8764885fc281891789de4fa4a81fc96b4013",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "af89e8f89ca662e491b0d0983c24caced504dedd57cdabdd4e43ea8ec758e38e",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "4ec7e40a30512f4ba158ed9a5c117d7441b48f456281f996eed2b81dfc2c4708",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "658f531aeac46f870efbb6fa030f81f7d2ced8fd8c96f0b4a7462adedb82832a",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "54b9575aacdd0b9715193f77ca92076bcff83ee9ae8cc9f134ac99978f24a20a",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      },
+      {
+        "sha256": "5b9fdb3d1b933b8b1acd94994728a5e891a6cbb2a8f86da1821df49e6af9c990",
+        "kind": "historical_report",
+        "source_ids": [
+          "LORB"
+        ]
+      }
     ]
   },
   "figures": [
@@ -2381,6 +2520,36 @@
         "US5S"
       ],
       "scope": "SYNTHETIC_REPORTED_CALIBRATION"
+    },
+    {
+      "path": "figures/ror-retest.svg",
+      "inputs": {
+        "data/ror-retest-public.json": "fd81ab52de28969532fb6e39029a2ceda380b4e3f8446f9198ea86ca56735f76"
+      },
+      "renderer": "scripts/render_site.py",
+      "source_ids": [
+        "RROR"
+      ]
+    },
+    {
+      "path": "figures/noise-band-momentum.svg",
+      "inputs": {
+        "data/noise-band-momentum-public.json": "2d048a5f5306cb958c2d0cfadfa5d51e29224998bb57e4a65021b8ce836a439c"
+      },
+      "renderer": "scripts/render_site.py",
+      "source_ids": [
+        "NBM"
+      ]
+    },
+    {
+      "path": "figures/usdjpy-london-orb.svg",
+      "inputs": {
+        "data/usdjpy-london-orb-public.json": "6321d7366dea479a0ac7927f39054892913ea21e71328b4a472ca9229ca5d3b8"
+      },
+      "renderer": "scripts/render_site.py",
+      "source_ids": [
+        "LORB"
+      ]
     }
   ],
   "reviewed_on": "2026-12-04",
@@ -2573,6 +2742,27 @@
       "disclosure": "approved",
       "evidence_kind": "synthetic",
       "sample_role": "synthetic_calibration_not_released"
+    },
+    {
+      "id": "RROR",
+      "kind": "retained_private_report",
+      "disclosure": "approved",
+      "evidence_kind": "historical",
+      "sample_role": "retrospective_spent"
+    },
+    {
+      "id": "NBM",
+      "kind": "retained_private_report",
+      "disclosure": "approved",
+      "evidence_kind": "historical",
+      "sample_role": "retrospective_spent"
+    },
+    {
+      "id": "LORB",
+      "kind": "retained_private_report",
+      "disclosure": "approved",
+      "evidence_kind": "historical",
+      "sample_role": "retrospective_spent"
     }
   ],
   "version": 1

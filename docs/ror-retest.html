@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RROR · Two FX opening-range portfolios | TradingBotHQ</title>
+<meta name="description" content="Two long-only opening-range breakout portfolios trade USDJPY and AUDJPY. The portfolio with the higher historical return fell behind in the later comparison.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RROR · Two FX opening-range portfolios | Andrew Vu">
+<meta property="og:description" content="Two long-only opening-range breakout portfolios trade USDJPY and AUDJPY. The portfolio with the higher historical return fell behind in the later comparison.">
+<meta property="og:url" content="https://vda93.github.io/systematic-research-lab/ror-retest.html">
+<meta property="og:image" content="https://vda93.github.io/systematic-research-lab/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Systematic trading research: robustness, validation and execution">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="shell nav">
+<a class="wordmark" href="index.html">Andrew Vu <span>Research</span></a>
+<nav aria-label="Main navigation"><a href="index.html#research">Studies</a>
+<a href="index.html#method">Methods</a>
+<a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md">Evidence</a> <a href="https://github.com/vda93/systematic-research-lab">GitHub</a></nav>
+</div></header>
+<main id="content" tabindex="-1" class="shell">
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#research">Studies</a>
+<span aria-hidden="true"> / </span><span aria-current="page">RROR · Two FX opening-range portfolios</span></nav>
+<article><div class="article-head">
+<p class="kicker">Rules, results and research decisions</p>
+<h1>RROR · Two FX opening-range portfolios</h1>
+<p class="lead">Two long-only opening-range breakout portfolios trade USDJPY and AUDJPY. The portfolio with the higher historical return fell behind in the later comparison.</p>
+<div class="study-summary"><div class="decision-panel"><p><strong>Decision.</strong></p>
+<p>Retest. The earlier advantage for the challenger reversed in the later matched sample.</p></div>
+<div class="limitation-panel"><p><strong>Main limitation.</strong></p>
+<p>The portfolios share trades and market regimes. The earlier sample informed selection, and the later sample is too short for the registered primary interval.</p></div></div>
+</div><div class="article-layout">
+<nav class="contents" aria-label="Article contents"><strong>In this study</strong>
+<ul><li><a href="#section-1">Hypothesis and design</a></li><li><a href="#section-2">Paired results</a></li><li><a href="#section-3">What the reversal tells us</a></li><li><a href="#verification">Data and verification</a></li></ul></nav>
+<div class="reading"><section id="section-1">
+<h2>Hypothesis and design</h2>
+<p>The research asked whether volatility-based exits and an extra USDJPY sleeve could improve on a structural opening-range baseline at the same nominal portfolio risk budget.</p>
+<p>The baseline (P0) splits its budget between a USDJPY structural-exit sleeve and the shared AUDJPY sleeve. The challenger (P3) assigns one third each to the shared AUDJPY sleeve and two USDJPY sleeves. The baseline USDJPY sleeve and its ATR-target counterpart share entry intent. The additional sleeve applies its own ATR stop and target geometry.</p>
+<p>A five-minute bid close above the range high signals a potential entry. If less than one unit of structural reward remains per unit of risk, the strategy waits for a retest of the high. ATR stands for average true range, a measure of recent volatility. The first two USDJPY variants share a 03:15 New York anchor and a 20-minute range. The shared AUDJPY sleeve uses 21:45 and a 45-minute range. The third USDJPY variant uses 00:30 and a 15-minute range. Idle sleeve risk stays idle. Stop and target studies followed. Portfolio selection used previously exposed outcomes, so the subsequent qualification could test the frozen construct but could not restore sample independence.</p>
+<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#rror">Portfolio comparison and extension</a></p>
+</section><section id="section-2">
+<h2>Paired results</h2>
+<p>Exness bid and ask prices include the spread. One R is the distance from the requested entry to the initial stop. Subtract 0.05R per close, or 0.10R in the stress test, then multiply by the rule’s budget weight. Summing these weighted returns gives budget-R. All non-stress rows use the primary debit. Profit factor divides positive weighted trade returns by absolute negative weighted trade returns.</p>
+<p>The historical comparison covers 943 New York start dates from January 2024 through July 2026. August stays separate so earlier trades can settle. The later sample covers 90 matched dates from September 1 to November 29, 2026, including thirteen days without opening quotes. Returns follow the setup date. Calendar drawdown includes eligible marks on November 30, a date excluded from the matched returns because one rule lacked a complete window.</p>
+<section class="table-scroll" tabindex="0" aria-label="Paired results"><table class="compact-table">
+<thead><tr><th scope="col">Comparison</th><th scope="col">P0</th><th scope="col">P3</th></tr></thead><tbody>
+<tr><td>Jan 2024–Jul 2026 · closes</td><td>671</td><td>1043</td></tr>
+<tr><td>Jan 2024–Jul 2026 · win rate (%)</td><td>46.05</td><td>31.35</td></tr>
+<tr><td>Jan 2024–Jul 2026 · weighted PF</td><td>1.226</td><td>1.206</td></tr>
+<tr><td>Jan 2024–Jul 2026 · budget-R at 0.05R debit</td><td>+43.25</td><td>+52.06</td></tr>
+<tr><td>Jan 2024–Jul 2026 · longest losing run</td><td>7</td><td>22</td></tr>
+<tr><td>Jan 2024–Jul 2026 · mean budget-R per close</td><td>+0.06445</td><td>+0.04992</td></tr>
+<tr><td>Sep–Nov 2026 · closes</td><td>67</td><td>105</td></tr>
+<tr><td>Sep–Nov 2026 · win rate (%)</td><td>52.24</td><td>28.57</td></tr>
+<tr><td>Sep–Nov 2026 · weighted PF</td><td>1.610</td><td>1.075</td></tr>
+<tr><td>Sep–Nov 2026 · budget-R at 0.05R debit</td><td>+10.25</td><td>+1.96</td></tr>
+<tr><td>Sep–Nov 2026 · longest losing run</td><td>5</td><td>9</td></tr>
+<tr><td>Sep–Nov 2026 · mean budget-R per close</td><td>+0.15295</td><td>+0.01871</td></tr>
+<tr><td>Historical · budget-R at 0.10R debit</td><td>+26.47</td><td>+34.68</td></tr>
+<tr><td>Later · budget-R at 0.10R debit</td><td>+8.57</td><td>+0.21</td></tr>
+<tr><td>Historical · reported marked drawdown (budget-R)</td><td>9.77</td><td>9.58</td></tr>
+<tr><td>Later calendar · reported marked drawdown (budget-R)</td><td>4.87</td><td>4.33</td></tr>
+</tbody></table></section>
+<figure class="figure-block">
+<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Paired results">
+<a class="chart" href="plots/ror-retest.svg"><img src="plots/ror-retest.svg" width="780" height="230" alt="Budget-R after 0.05R sleeve debit" loading="lazy"></a>
+</section>
+<figcaption>Bars show the table totals for each sample. Compare like periods and cost assumptions. <a href="plots/ror-retest.svg">Open full-size figure</a></figcaption></figure>
+<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#rror">Portfolio comparison and extension</a></p>
+</section><section id="section-3">
+<h2>What the reversal tells us</h2>
+<p>The archived attribution traced most of the later shortfall to the additional USDJPY rule. The ATR-target counterpart was close to the structural sleeve on the same entries. Keeping the allocations frozen prevents the observed shortfall from becoming a retrospective sleeve deletion.</p>
+<p>Using unrounded totals, the challenger led by 8.82 budget-R historically and trailed by 8.28 later. The historical paired intervals include zero. A selection check compared 16 portfolios. Removing dates near split boundaries increased the estimated risk of selecting a weak portfolio. The unknown full search universe and overlapping blocks limit the inference. The later sample supplied three complete 28-day blocks where the registered interval required four. The shorter 14-day sensitivity interval for challenger minus baseline was [−0.245, +0.136] budget-R per matched day. Both rankings remain uncertain. Overlap and simultaneous sleeve exposure matter for account risk. A proxy challenge simulation also changed rank when the sizing cap was removed.</p>
+<p>This comparison uses retained historical quote-model returns. Broker cash net and live economics remain unknown. Any separate demo history needs its own accounting and attribution.</p>
+<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#rror">Portfolio comparison and extension</a></p>
+</section><section id="verification"><h2>Data and verification</h2><p>Published aggregates reproduce the charts. Backtests require private quotes and strategy code.</p><p>Sources: RROR portfolio qualification and the separate matched-date extension. The ledger review recalculated trade statistics and weighted returns from the retained ledgers. Marked drawdowns come from saved reports. The audit checked the later peak and trough without rebuilding the full price path. Interval and selection results come from the archived analyses.</p><p>These historical models do not establish live returns.</p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/ror-retest.md">Complete research record</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/ror-retest-public.json">Published aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/security.md#reproduce-the-checks">Reproduce the figures</a></p></section></div>
+</div></article>
+<nav class="related" aria-label="Study navigation"><a href="noise-band-momentum.html">Noise Band Momentum</a> · <a href="usdjpy-london-orb.html">London ORB · USDJPY</a> · <a href="orb-setup-filters.html">ORB Setup and Filters</a> · <a href="orbindex.html">ORBINDEX</a> · <a href="macroimpulse.html">News-Release Trading</a></nav>
+</main>
+<footer><div class="shell foot"><span>TradingBotHQ · Public research</span>
+<nav aria-label="Publication information"><a href="https://www.linkedin.com/in/andrew-vu-4861b9191/">Andrew Vu on LinkedIn</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/provenance.md">Provenance</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/limitations.md">Limitations</a></nav></div></footer>
+</body>
+</html>

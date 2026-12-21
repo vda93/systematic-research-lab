@@ -17,7 +17,7 @@ class SiteRenderingTests(unittest.TestCase):
     def test_social_metadata_and_linkedin_identity_are_present(self):
         base = 'https://vda93.github.io/systematic-research-lab/'
         linkedin = 'https://www.linkedin.com/in/andrew-vu-4861b9191/'
-        for page in ('index', 'orbindex', 'macroimpulse', 'orb-setup-filters'):
+        for page in ('index', *STUDIES):
             with self.subTest(page=page):
                 html = (ROOT / 'docs' / f'{page}.html').read_text(encoding='utf-8')
                 expected_url = base if page == 'index' else base + f'{page}.html'
@@ -121,7 +121,8 @@ class SiteRenderingTests(unittest.TestCase):
         self.assertEqual(
             {name for name in outputs if name.endswith(".html")},
             {"docs/index.html", "docs/orbindex.html", "docs/macroimpulse.html",
-             "docs/orb-setup-filters.html"},
+             "docs/orb-setup-filters.html", "docs/ror-retest.html", "docs/noise-band-momentum.html",
+             "docs/usdjpy-london-orb.html"},
         )
         for path, payload in outputs.items():
             with self.subTest(path=path):
@@ -131,12 +132,12 @@ class SiteRenderingTests(unittest.TestCase):
                         (ROOT / "figures" / Path(path).name).read_bytes(), payload
                     )
 
-    def test_three_public_studies_and_plain_english_decisions(self):
+    def test_six_public_studies_and_plain_english_decisions(self):
         landing = (ROOT / "docs/index.html").read_text(encoding="utf-8")
         self.assertIn("ORBINDEX", landing)
         self.assertIn("News-Release Trading", landing)
         self.assertIn("ORB Setup and Filters", landing)
-        self.assertEqual(landing.count('<article class="card">'), 3)
+        self.assertEqual(landing.count('<article class="card">'), 6)
         self.assertNotIn("MacroImpulse", landing)
         self.assertNotIn("NOWICK", landing)
         self.assertNotIn("Engulfing", landing)
@@ -144,6 +145,9 @@ class SiteRenderingTests(unittest.TestCase):
 
     def test_each_study_links_its_own_aggregate_data(self):
         expected = {
+            "ror-retest": "data/ror-retest-public.json",
+            "noise-band-momentum": "data/noise-band-momentum-public.json",
+            "usdjpy-london-orb": "data/usdjpy-london-orb-public.json",
             "orbindex": "data/orbindex-public.json",
             "macroimpulse": "data/macro-public.json",
             "orb-setup-filters": "data/orb-setup-filters-public.json",

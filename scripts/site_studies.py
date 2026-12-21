@@ -5,6 +5,1025 @@ from __future__ import annotations
 import json
 
 STUDIES = json.loads(r"""{
+  "ror-retest": {
+    "name": "RROR · Two FX opening-range portfolios",
+    "topic": "FX breakout comparison",
+    "subtitle": "Two long-only opening-range breakout portfolios trade USDJPY and AUDJPY. The portfolio with the higher historical return fell behind in the later comparison.",
+    "decision": "Retest. The earlier advantage for the challenger reversed in the later matched sample.",
+    "caveat": "The portfolios share trades and market regimes. The earlier sample informed selection, and the later sample is too short for the registered primary interval.",
+    "sections": [
+      {
+        "heading": "Hypothesis and design",
+        "paragraphs": [
+          "The research asked whether volatility-based exits and an extra USDJPY sleeve could improve on a structural opening-range baseline at the same nominal portfolio risk budget.",
+          "The baseline ({baseline}) splits its budget between a USDJPY structural-exit sleeve and the shared AUDJPY sleeve. The challenger ({challenger}) assigns one third each to the shared AUDJPY sleeve and two USDJPY sleeves. The baseline USDJPY sleeve and its ATR-target counterpart share entry intent. The additional sleeve applies its own ATR stop and target geometry.",
+          "A five-minute bid close above the range high signals a potential entry. If less than one unit of structural reward remains per unit of risk, the strategy waits for a retest of the high. ATR stands for average true range, a measure of recent volatility. The first two USDJPY variants share a {early} New York anchor and a {shortor} range. The shared AUDJPY sleeve uses {late} and a {longor} range. The third USDJPY variant uses {extraanchor} and a {extraor} range. Idle sleeve risk stays idle. Stop and target studies followed. Portfolio selection used previously exposed outcomes, so the subsequent qualification could test the frozen construct but could not restore sample independence."
+        ],
+        "sources": [
+          "RROR"
+        ]
+      },
+      {
+        "heading": "Paired results",
+        "paragraphs": [
+          "Exness bid and ask prices include the spread. One R is the distance from the requested entry to the initial stop. Subtract {basecost} per close, or {adverse} in the stress test, then multiply by the rule’s budget weight. Summing these weighted returns gives budget-R. All non-stress rows use the primary debit. Profit factor divides positive weighted trade returns by absolute negative weighted trade returns.",
+          "The historical comparison covers {origins} New York start dates from January {startyear} through July {endyear}. August stays separate so earlier trades can settle. The later sample covers {matched} matched dates from {window}, including thirteen days without opening quotes. Returns follow the setup date. Calendar drawdown includes eligible marks on {fence}, a date excluded from the matched returns because one rule lacked a complete window."
+        ],
+        "sources": [
+          "RROR"
+        ],
+        "table": {
+          "heading": [
+            "Comparison",
+            "{cellaw}",
+            "{cellax}"
+          ],
+          "rows": [
+            [
+              "{cellay}",
+              "{cellaz}",
+              "{cellba}"
+            ],
+            [
+              "{cellbb}",
+              "{cellbc}",
+              "{cellbd}"
+            ],
+            [
+              "{cellbe}",
+              "{cellbf}",
+              "{cellbg}"
+            ],
+            [
+              "{cellbh}",
+              "{cellbi}",
+              "{cellbj}"
+            ],
+            [
+              "{cellbk}",
+              "{cellbl}",
+              "{cellbm}"
+            ],
+            [
+              "{cellbn}",
+              "{cellbo}",
+              "{cellbp}"
+            ],
+            [
+              "{cellbq}",
+              "{cellbr}",
+              "{cellbs}"
+            ],
+            [
+              "{cellbt}",
+              "{cellbu}",
+              "{cellbv}"
+            ],
+            [
+              "{cellbw}",
+              "{cellbx}",
+              "{cellby}"
+            ],
+            [
+              "{cellbz}",
+              "{cellca}",
+              "{cellcb}"
+            ],
+            [
+              "{cellcc}",
+              "{cellcd}",
+              "{cellce}"
+            ],
+            [
+              "{cellcf}",
+              "{cellcg}",
+              "{cellch}"
+            ],
+            [
+              "{cellci}",
+              "{cellcj}",
+              "{cellck}"
+            ],
+            [
+              "{cellcl}",
+              "{cellcm}",
+              "{cellcn}"
+            ],
+            [
+              "Historical · reported marked drawdown (budget-R)",
+              "{cellco}",
+              "{cellcp}"
+            ],
+            [
+              "Later calendar · reported marked drawdown (budget-R)",
+              "{cellcq}",
+              "{cellcr}"
+            ]
+          ],
+          "compact": true
+        },
+        "figure": "ror-retest.svg",
+        "alt": "Budget-R after 0.05R sleeve debit",
+        "caption": "Bars show the table totals for each sample. Compare like periods and cost assumptions."
+      },
+      {
+        "heading": "What the reversal tells us",
+        "paragraphs": [
+          "The archived attribution traced most of the later shortfall to the additional USDJPY rule. The ATR-target counterpart was close to the structural sleeve on the same entries. Keeping the allocations frozen prevents the observed shortfall from becoming a retrospective sleeve deletion.",
+          "Using unrounded totals, the challenger led by {lead} budget-R historically and trailed by {lag} later. The historical paired intervals include zero. A selection check compared {basket} portfolios. Removing dates near split boundaries increased the estimated risk of selecting a weak portfolio. The unknown full search universe and overlapping blocks limit the inference. The later sample supplied three complete {blocks} blocks where the registered interval required four. The shorter {small} sensitivity interval for challenger minus baseline was {ci} budget-R per matched day. Both rankings remain uncertain. Overlap and simultaneous sleeve exposure matter for account risk. A proxy challenge simulation also changed rank when the sizing cap was removed.",
+          "This comparison uses retained historical quote-model returns. Broker cash net and live economics remain unknown. Any separate demo history needs its own accounting and attribution."
+        ],
+        "sources": [
+          "RROR"
+        ]
+      }
+    ],
+    "title": "RROR · Two FX opening-range portfolios",
+    "cover": "ror-retest.svg",
+    "cover_alt": "Budget-R after 0.05R sleeve debit",
+    "technical": "studies/ror-retest.md",
+    "data": "data/ror-retest-public.json",
+    "facts": {
+      "baseline": {
+        "value": "P0",
+        "source": "RROR"
+      },
+      "challenger": {
+        "value": "P3",
+        "source": "RROR"
+      },
+      "origins": {
+        "value": "943",
+        "source": "RROR"
+      },
+      "matched": {
+        "value": "90",
+        "source": "RROR"
+      },
+      "window": {
+        "value": "September 1 to November 29, 2026",
+        "source": "RROR"
+      },
+      "fence": {
+        "value": "November 30",
+        "source": "RROR"
+      },
+      "basecost": {
+        "value": "0.05R",
+        "source": "RROR"
+      },
+      "adverse": {
+        "value": "0.10R",
+        "source": "RROR"
+      },
+      "lead": {
+        "value": "8.82",
+        "source": "RROR"
+      },
+      "lag": {
+        "value": "8.28",
+        "source": "RROR"
+      },
+      "blocks": {
+        "value": "28-day",
+        "source": "RROR"
+      },
+      "small": {
+        "value": "14-day",
+        "source": "RROR"
+      },
+      "ci": {
+        "value": "[−0.245, +0.136]",
+        "source": "RROR"
+      },
+      "startyear": {
+        "value": "2024",
+        "source": "RROR"
+      },
+      "endyear": {
+        "value": "2026",
+        "source": "RROR"
+      },
+      "early": {
+        "value": "03:15",
+        "source": "RROR"
+      },
+      "shortor": {
+        "value": "20-minute",
+        "source": "RROR"
+      },
+      "late": {
+        "value": "21:45",
+        "source": "RROR"
+      },
+      "longor": {
+        "value": "45-minute",
+        "source": "RROR"
+      },
+      "extraanchor": {
+        "value": "00:30",
+        "source": "RROR"
+      },
+      "extraor": {
+        "value": "15-minute",
+        "source": "RROR"
+      },
+      "basket": {
+        "value": "16",
+        "source": "RROR"
+      },
+      "cellaw": {
+        "value": "P0",
+        "source": "RROR"
+      },
+      "cellax": {
+        "value": "P3",
+        "source": "RROR"
+      },
+      "cellay": {
+        "value": "Jan 2024–Jul 2026 · closes",
+        "source": "RROR"
+      },
+      "cellaz": {
+        "value": "671",
+        "source": "RROR"
+      },
+      "cellba": {
+        "value": "1043",
+        "source": "RROR"
+      },
+      "cellbb": {
+        "value": "Jan 2024–Jul 2026 · win rate (%)",
+        "source": "RROR"
+      },
+      "cellbc": {
+        "value": "46.05",
+        "source": "RROR"
+      },
+      "cellbd": {
+        "value": "31.35",
+        "source": "RROR"
+      },
+      "cellbe": {
+        "value": "Jan 2024–Jul 2026 · weighted PF",
+        "source": "RROR"
+      },
+      "cellbf": {
+        "value": "1.226",
+        "source": "RROR"
+      },
+      "cellbg": {
+        "value": "1.206",
+        "source": "RROR"
+      },
+      "cellbh": {
+        "value": "Jan 2024–Jul 2026 · budget-R at 0.05R debit",
+        "source": "RROR"
+      },
+      "cellbi": {
+        "value": "+43.25",
+        "source": "RROR"
+      },
+      "cellbj": {
+        "value": "+52.06",
+        "source": "RROR"
+      },
+      "cellbk": {
+        "value": "Jan 2024–Jul 2026 · longest losing run",
+        "source": "RROR"
+      },
+      "cellbl": {
+        "value": "7",
+        "source": "RROR"
+      },
+      "cellbm": {
+        "value": "22",
+        "source": "RROR"
+      },
+      "cellbn": {
+        "value": "Jan 2024–Jul 2026 · mean budget-R per close",
+        "source": "RROR"
+      },
+      "cellbo": {
+        "value": "+0.06445",
+        "source": "RROR"
+      },
+      "cellbp": {
+        "value": "+0.04992",
+        "source": "RROR"
+      },
+      "cellbq": {
+        "value": "Sep–Nov 2026 · closes",
+        "source": "RROR"
+      },
+      "cellbr": {
+        "value": "67",
+        "source": "RROR"
+      },
+      "cellbs": {
+        "value": "105",
+        "source": "RROR"
+      },
+      "cellbt": {
+        "value": "Sep–Nov 2026 · win rate (%)",
+        "source": "RROR"
+      },
+      "cellbu": {
+        "value": "52.24",
+        "source": "RROR"
+      },
+      "cellbv": {
+        "value": "28.57",
+        "source": "RROR"
+      },
+      "cellbw": {
+        "value": "Sep–Nov 2026 · weighted PF",
+        "source": "RROR"
+      },
+      "cellbx": {
+        "value": "1.610",
+        "source": "RROR"
+      },
+      "cellby": {
+        "value": "1.075",
+        "source": "RROR"
+      },
+      "cellbz": {
+        "value": "Sep–Nov 2026 · budget-R at 0.05R debit",
+        "source": "RROR"
+      },
+      "cellca": {
+        "value": "+10.25",
+        "source": "RROR"
+      },
+      "cellcb": {
+        "value": "+1.96",
+        "source": "RROR"
+      },
+      "cellcc": {
+        "value": "Sep–Nov 2026 · longest losing run",
+        "source": "RROR"
+      },
+      "cellcd": {
+        "value": "5",
+        "source": "RROR"
+      },
+      "cellce": {
+        "value": "9",
+        "source": "RROR"
+      },
+      "cellcf": {
+        "value": "Sep–Nov 2026 · mean budget-R per close",
+        "source": "RROR"
+      },
+      "cellcg": {
+        "value": "+0.15295",
+        "source": "RROR"
+      },
+      "cellch": {
+        "value": "+0.01871",
+        "source": "RROR"
+      },
+      "cellci": {
+        "value": "Historical · budget-R at 0.10R debit",
+        "source": "RROR"
+      },
+      "cellcj": {
+        "value": "+26.47",
+        "source": "RROR"
+      },
+      "cellck": {
+        "value": "+34.68",
+        "source": "RROR"
+      },
+      "cellcl": {
+        "value": "Later · budget-R at 0.10R debit",
+        "source": "RROR"
+      },
+      "cellcm": {
+        "value": "+8.57",
+        "source": "RROR"
+      },
+      "cellcn": {
+        "value": "+0.21",
+        "source": "RROR"
+      },
+      "cellco": {
+        "value": "9.77",
+        "source": "RROR"
+      },
+      "cellcp": {
+        "value": "9.58",
+        "source": "RROR"
+      },
+      "cellcq": {
+        "value": "4.87",
+        "source": "RROR"
+      },
+      "cellcr": {
+        "value": "4.33",
+        "source": "RROR"
+      }
+    },
+    "verification": [
+      "Sources: RROR portfolio qualification and the separate matched-date extension. The ledger review recalculated trade statistics and weighted returns from the retained ledgers. Marked drawdowns come from saved reports. The audit checked the later peak and trough without rebuilding the full price path. Interval and selection results come from the archived analyses.",
+      "These historical models do not establish live returns."
+    ]
+  },
+  "noise-band-momentum": {
+    "name": "Noise Band Momentum",
+    "topic": "Index momentum and sizing",
+    "subtitle": "The same S&P and Nasdaq momentum rules were tested on Vantage and Exness quotes. Higher trading costs left both results dependent on a handful of large wins.",
+    "decision": "Keep the equal nominal split as the research benchmark. The cost and winner-removal tests expose how small the remaining margin is.",
+    "caveat": "Lot thresholds changed realized risk weights, gaps reset the account, and the model projected current Vantage terms back through both histories.",
+    "sections": [
+      {
+        "heading": "Hypothesis and benchmark",
+        "paragraphs": [
+          "The {version} portfolio splits target risk equally between S&P {sp} and Nasdaq {nas} index CFDs. A move beyond the band triggers a trade in its direction. At eleven half-hour New York cash checkpoints the signal compares completed Bid closes across the frozen lookback. The threshold is {factor} times the square root of the lookback in bars times the arithmetic average of the last {period} true ranges. The frozen settings came from earlier research. A synchronized replay asked whether shifting more nominal risk to SP improved on the equal-risk anchor after executable sizing constraints.",
+          "Five allocation arms shared each venue-specific support mask. Minimum lots made equal nominal risk different from equal deployed cash exposure. SP-only earned the most modeled dollars at the observed quote cost in both histories. The equal split had a higher daily Sharpe than the S&P-only model on both feeds. In the Vantage comparison, the interval for the difference between a {tilt} S&P tilt and equal weights included zero after the smaller cost stress."
+        ],
+        "sources": [
+          "NBM"
+        ]
+      },
+      {
+        "heading": "Paired account model",
+        "paragraphs": [
+          "Each supported stretch starts flat with {reset} and targets {risk} aggregate nominal risk. The dollar totals sum separate segments. The drawdown row gives the maximum of the retained within-segment marked drawdowns.",
+          "The Vantage sample begins {vstart} and ends {vend}. The Exness attempt spans {estart} to {eend}, with the first supported date on {efirst}. The Exness panel uses Exness quotes under the Vantage monetary assumptions. Unusually frequent zero spreads in the SP feed limit what this comparison can say about executable costs. Both histories share market regimes and the same account model."
+        ],
+        "sources": [
+          "NBM"
+        ],
+        "table": {
+          "heading": [
+            "Comparison",
+            "Vantage",
+            "Exness quotes"
+          ],
+          "rows": [
+            [
+              "Period",
+              "{cellap}",
+              "{cellaq}"
+            ],
+            [
+              "Supported / scheduled",
+              "{cellar}",
+              "{cellas}"
+            ],
+            [
+              "Reset segments",
+              "{cellat}",
+              "{cellau}"
+            ],
+            [
+              "Reported maximum segment drawdown (marked)",
+              "{cellav}",
+              "{cellaw}"
+            ],
+            [
+              "Closes",
+              "{cellax}",
+              "{cellay}"
+            ],
+            [
+              "Win rate (%)",
+              "{cellaz}",
+              "{cellba}"
+            ],
+            [
+              "Cash profit factor",
+              "{cellbb}",
+              "{cellbc}"
+            ],
+            [
+              "Observed quotes · USD",
+              "{cellbd}",
+              "{cellbe}"
+            ],
+            [
+              "Observed quotes · Sharpe",
+              "{cellbf}",
+              "{cellbg}"
+            ],
+            [
+              "{cellbh}",
+              "{cellbi}",
+              "{cellbj}"
+            ],
+            [
+              "{cellbk}",
+              "{cellbl}",
+              "{cellbm}"
+            ],
+            [
+              "{cellbn}",
+              "{cellbo}",
+              "{cellbp}"
+            ],
+            [
+              "{cellbq}",
+              "{cellbr}",
+              "{cellbs}"
+            ],
+            [
+              "{cellbt}",
+              "{cellbu}",
+              "{cellbv}"
+            ]
+          ],
+          "compact": true
+        },
+        "figure": "noise-band-momentum.svg",
+        "alt": "Modeled USD across reset segments",
+        "caption": "Bars show the table totals for each sample. Compare like periods and cost assumptions."
+      },
+      {
+        "heading": "Costs and selection",
+        "paragraphs": [
+          "The base model uses bid and ask prices with no additional booked commission. Cash profit factor divides winning dollars by absolute losing dollars. Sharpe divides mean daily modeled profit by its sample standard deviation over supported dates and multiplies by the square root of {annual}. The stress test deducts a fraction of each opening trade's actual dollar risk from the saved closing cash result. Fills, lots and admission stay fixed. At the higher debit, removing the largest five stressed winners leaves both samples negative.",
+          "Retrospective diagnostics tested the known band and volatility grid and the separate allocation family. Results varied with the scoring objective, block length and deflation assumptions. The wider discovery search remains only partly known. These data have been used for selection or diagnostics.",
+          "The separate Tester Lite report contains {lite} trades and uses a different starting equity and risk model. Standalone legs, ideal fixed-dollar controls and runtime sizing are separate records. The replay target cannot be used to interpret runtime leverage or demo and live performance."
+        ],
+        "sources": [
+          "NBM"
+        ]
+      }
+    ],
+    "title": "Noise Band Momentum",
+    "cover": "noise-band-momentum.svg",
+    "cover_alt": "Modeled USD across reset segments",
+    "technical": "studies/noise-band-momentum.md",
+    "data": "data/noise-band-momentum-public.json",
+    "facts": {
+      "tilt": {
+        "value": "70%",
+        "source": "NBM"
+      },
+      "factor": {
+        "value": "1.4",
+        "source": "NBM"
+      },
+      "period": {
+        "value": "14",
+        "source": "NBM"
+      },
+      "version": {
+        "value": "D003",
+        "source": "NBM"
+      },
+      "sp": {
+        "value": "500",
+        "source": "NBM"
+      },
+      "nas": {
+        "value": "100",
+        "source": "NBM"
+      },
+      "annual": {
+        "value": "252",
+        "source": "NBM"
+      },
+      "reset": {
+        "value": "USD 10,000",
+        "source": "NBM"
+      },
+      "risk": {
+        "value": "0.20%",
+        "source": "NBM"
+      },
+      "vstart": {
+        "value": "March 28, 2022",
+        "source": "NBM"
+      },
+      "vend": {
+        "value": "December 4, 2026",
+        "source": "NBM"
+      },
+      "estart": {
+        "value": "January 2, 2020",
+        "source": "NBM"
+      },
+      "eend": {
+        "value": "October 23, 2026",
+        "source": "NBM"
+      },
+      "efirst": {
+        "value": "January 30, 2020",
+        "source": "NBM"
+      },
+      "lite": {
+        "value": "1,168",
+        "source": "NBM"
+      },
+      "cellap": {
+        "value": "Mar 2022–Dec 2026",
+        "source": "NBM"
+      },
+      "cellaq": {
+        "value": "Jan 2020–Oct 2026",
+        "source": "NBM"
+      },
+      "cellar": {
+        "value": "1,142 / 1,178",
+        "source": "NBM"
+      },
+      "cellas": {
+        "value": "1,598 / 1,712",
+        "source": "NBM"
+      },
+      "cellat": {
+        "value": "34",
+        "source": "NBM"
+      },
+      "cellau": {
+        "value": "79",
+        "source": "NBM"
+      },
+      "cellav": {
+        "value": "1.18%",
+        "source": "NBM"
+      },
+      "cellaw": {
+        "value": "1.51%",
+        "source": "NBM"
+      },
+      "cellax": {
+        "value": "1,193",
+        "source": "NBM"
+      },
+      "cellay": {
+        "value": "1,649",
+        "source": "NBM"
+      },
+      "cellaz": {
+        "value": "50.38",
+        "source": "NBM"
+      },
+      "cellba": {
+        "value": "51.79",
+        "source": "NBM"
+      },
+      "cellbb": {
+        "value": "1.272",
+        "source": "NBM"
+      },
+      "cellbc": {
+        "value": "1.277",
+        "source": "NBM"
+      },
+      "cellbd": {
+        "value": "+1,156.41",
+        "source": "NBM"
+      },
+      "cellbe": {
+        "value": "+1,610.75",
+        "source": "NBM"
+      },
+      "cellbf": {
+        "value": "1.236",
+        "source": "NBM"
+      },
+      "cellbg": {
+        "value": "1.267",
+        "source": "NBM"
+      },
+      "cellbh": {
+        "value": "+0.05R · USD",
+        "source": "NBM"
+      },
+      "cellbi": {
+        "value": "+653.13",
+        "source": "NBM"
+      },
+      "cellbj": {
+        "value": "+919.17",
+        "source": "NBM"
+      },
+      "cellbk": {
+        "value": "+0.05R · Sharpe",
+        "source": "NBM"
+      },
+      "cellbl": {
+        "value": "0.701",
+        "source": "NBM"
+      },
+      "cellbm": {
+        "value": "0.726",
+        "source": "NBM"
+      },
+      "cellbn": {
+        "value": "+0.10R · USD",
+        "source": "NBM"
+      },
+      "cellbo": {
+        "value": "+149.86",
+        "source": "NBM"
+      },
+      "cellbp": {
+        "value": "+227.59",
+        "source": "NBM"
+      },
+      "cellbq": {
+        "value": "+0.10R · Sharpe",
+        "source": "NBM"
+      },
+      "cellbr": {
+        "value": "0.161",
+        "source": "NBM"
+      },
+      "cellbs": {
+        "value": "0.181",
+        "source": "NBM"
+      },
+      "cellbt": {
+        "value": "+0.10R · USD excluding top five stressed wins",
+        "source": "NBM"
+      },
+      "cellbu": {
+        "value": "-81.49",
+        "source": "NBM"
+      },
+      "cellbv": {
+        "value": "-25.28",
+        "source": "NBM"
+      }
+    },
+    "verification": [
+      "Sources: synchronized Vantage and Exness portfolio replays. The ledger review recomputed cash results and cost scenarios from saved fills. It read the largest marked drawdown from each set of segment reports. Neither drawdown describes a continuous account. The standalone test and selection diagnostics come from separate reports.",
+      "These historical models do not establish live returns."
+    ]
+  },
+  "usdjpy-london-orb": {
+    "name": "London ORB · USDJPY",
+    "topic": "FX session timing",
+    "subtitle": "A reconstruction of a fixed creator-supplied rule followed by a chronological historical evaluation.",
+    "decision": "Keep the original rule as the research comparator. Stressed returns and concentration limit the evidence for deployment.",
+    "caveat": "The later sample shares prior USDJPY exposure, and most of its observed-cost profit came from the ten best trades.",
+    "sections": [
+      {
+        "heading": "Original rule and reconstruction",
+        "paragraphs": [
+          "The starting point was TradingSteady’s video “I Backtested the London Breakout Strategy – Here’s What Worked”, which presented the fixed USDJPY London breakout. The reconstruction froze the creator's chosen schedule and protective stop. Exact trigger comparisons, zero latency and quote-side fills were engineering conventions.",
+          "Build the Bid range from six to nine in London local time, with historical daylight saving transitions. Enter on the first strict Bid break before ten, buying at Ask or selling at Bid. Use the opposite range edge as the stop and the first available exit quote at or after {exit} London time if the stop has not fired.",
+          "Discovery ({first}) covers {disc}. The chronological comparison ({second}) covers {later}, with the first admitted session on {admitted}. Each London date starts flat. R measures the original executable fill-to-stop distance. Profit factor divides positive net R by absolute negative net R. Drawdown uses closed daily results and excludes open-position losses. Flat no-breakout dates count in daily expectancy. Dates without enough coverage are excluded under the contract."
+        ],
+        "sources": [
+          "LORB"
+        ]
+      },
+      {
+        "heading": "Discovery and later test",
+        "paragraphs": [
+          "The main model uses observed Bid and Ask and a commission of {fee} per {volume} units per side. The stress combines a {spread} counterfactual fixed spread, the same commission and {extra} extra round-trip slippage.",
+          "Zero spread appears at {zeros} later-sample entries, making the fixed-spread panel important. The ten largest winners accounted for {share} of later net R. Removing them measures concentration. It does not simulate a tradable filter. The stressed later interval includes zero."
+        ],
+        "sources": [
+          "LORB"
+        ],
+        "table": {
+          "heading": [
+            "Comparison",
+            "Discovery",
+            "Later test"
+          ],
+          "rows": [
+            [
+              "Admitted / weekdays",
+              "{cellap}",
+              "{cellaq}"
+            ],
+            [
+              "Closes",
+              "{cellar}",
+              "{cellas}"
+            ],
+            [
+              "Win rate (%)",
+              "{cellat}",
+              "{cellau}"
+            ],
+            [
+              "PF",
+              "{cellav}",
+              "{cellaw}"
+            ],
+            [
+              "Net R",
+              "{cellax}",
+              "{cellay}"
+            ],
+            [
+              "R per admitted day",
+              "{cellaz}",
+              "{cellba}"
+            ],
+            [
+              "Closed DD (R)",
+              "{cellbb}",
+              "{cellbc}"
+            ],
+            [
+              "Net R excluding ten largest wins",
+              "{cellbd}",
+              "{cellbe}"
+            ],
+            [
+              "Combined stress · net R",
+              "{cellbf}",
+              "{cellbg}"
+            ],
+            [
+              "Combined stress · PF",
+              "{cellbh}",
+              "{cellbi}"
+            ],
+            [
+              "Combined stress · closed DD (R)",
+              "{cellbj}",
+              "{cellbk}"
+            ]
+          ],
+          "compact": true
+        },
+        "figure": "usdjpy-london-orb.svg",
+        "alt": "Modeled net R by historical sample",
+        "caption": "Bars show the table totals for each sample. Compare like periods and cost assumptions."
+      },
+      {
+        "heading": "What the local search tested",
+        "paragraphs": [
+          "The discovery analysis compared {choices} nearby start, end and exit schedules on common dates. Ranking by mean return, the estimated probability of backtest overfitting rose from {pbo} to {stresspbo} under stress. This measures how often the training winner ranked at or below the median on the complementary sample. Split overlap and highly correlated variants limit interpretation.",
+          "Across complementary splits, the original schedule generally beat the schedule selected on the training half. The creator's wider search is unknown. Both chronological samples are spent, and the later dates had prior exposure through other USDJPY work.",
+          "The results describe a historical quote model with assumed costs. Actual account fills, periods of venue unavailability and broker cash economics require separate evidence."
+        ],
+        "sources": [
+          "LORB"
+        ]
+      }
+    ],
+    "title": "London ORB · USDJPY",
+    "cover": "usdjpy-london-orb.svg",
+    "cover_alt": "Modeled net R by historical sample",
+    "technical": "studies/usdjpy-london-orb.md",
+    "data": "data/usdjpy-london-orb-public.json",
+    "facts": {
+      "exit": {
+        "value": "18:00",
+        "source": "LORB"
+      },
+      "choices": {
+        "value": "27",
+        "source": "LORB"
+      },
+      "pbo": {
+        "value": "39.21%",
+        "source": "LORB"
+      },
+      "stresspbo": {
+        "value": "41.52%",
+        "source": "LORB"
+      },
+      "first": {
+        "value": "C001",
+        "source": "LORB"
+      },
+      "second": {
+        "value": "C002",
+        "source": "LORB"
+      },
+      "disc": {
+        "value": "January 29, 2020 to December 29, 2023",
+        "source": "LORB"
+      },
+      "later": {
+        "value": "January 1, 2024 to November 30, 2026",
+        "source": "LORB"
+      },
+      "admitted": {
+        "value": "January 2, 2024",
+        "source": "LORB"
+      },
+      "share": {
+        "value": "98.5%",
+        "source": "LORB"
+      },
+      "fee": {
+        "value": "USD 3.50",
+        "source": "LORB"
+      },
+      "volume": {
+        "value": "100,000",
+        "source": "LORB"
+      },
+      "spread": {
+        "value": "1.2 pip",
+        "source": "LORB"
+      },
+      "extra": {
+        "value": "1 pip",
+        "source": "LORB"
+      },
+      "zeros": {
+        "value": "432 of 436",
+        "source": "LORB"
+      },
+      "cellap": {
+        "value": "963 / 1,023",
+        "source": "LORB"
+      },
+      "cellaq": {
+        "value": "749 / 761",
+        "source": "LORB"
+      },
+      "cellar": {
+        "value": "577",
+        "source": "LORB"
+      },
+      "cellas": {
+        "value": "436",
+        "source": "LORB"
+      },
+      "cellat": {
+        "value": "46.79",
+        "source": "LORB"
+      },
+      "cellau": {
+        "value": "46.33",
+        "source": "LORB"
+      },
+      "cellav": {
+        "value": "1.342",
+        "source": "LORB"
+      },
+      "cellaw": {
+        "value": "1.307",
+        "source": "LORB"
+      },
+      "cellax": {
+        "value": "+92.24",
+        "source": "LORB"
+      },
+      "cellay": {
+        "value": "+59.74",
+        "source": "LORB"
+      },
+      "cellaz": {
+        "value": "+0.09579",
+        "source": "LORB"
+      },
+      "cellba": {
+        "value": "+0.07976",
+        "source": "LORB"
+      },
+      "cellbb": {
+        "value": "13.07",
+        "source": "LORB"
+      },
+      "cellbc": {
+        "value": "11.00",
+        "source": "LORB"
+      },
+      "cellbd": {
+        "value": "+25.52",
+        "source": "LORB"
+      },
+      "cellbe": {
+        "value": "+0.91",
+        "source": "LORB"
+      },
+      "cellbf": {
+        "value": "+41.87",
+        "source": "LORB"
+      },
+      "cellbg": {
+        "value": "+32.42",
+        "source": "LORB"
+      },
+      "cellbh": {
+        "value": "1.146",
+        "source": "LORB"
+      },
+      "cellbi": {
+        "value": "1.159",
+        "source": "LORB"
+      },
+      "cellbj": {
+        "value": "17.79",
+        "source": "LORB"
+      },
+      "cellbk": {
+        "value": "17.12",
+        "source": "LORB"
+      }
+    },
+    "verification": [
+      "Sources: TradingSteady’s original rule and the discovery and later London episode ledgers. The ledger review recomputed returns, concentration and closed drawdowns from the retained scenarios. It did not rerun order execution from ticks or recalculate the archived intervals. The later interval under combined stress includes zero, so the historical result remains inconclusive under that assumption.",
+      "These historical models do not establish live returns."
+    ]
+  },
   "orb-setup-filters": {
     "name": "ORB Setup and Filters",
     "title": "Do opening-range breakouts hold up?",

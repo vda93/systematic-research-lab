@@ -161,3 +161,21 @@ Inspected the preserved native-intent qualification report, including exact fiel
 ## US5S
 
 **Prospective method calibration and owner closeout (synthetic, not market evidence).** V001 preflight ZIP SHA-256 `0b356a613435b3d275a113b1dc57cc938db2eb268ab11c39fe313520989971dd`; V002 review ZIP SHA-256 `0625c80ba596b1de2a72061596bde691151e46abc32d5ce991aa07088ec3a51f`. V002 failed its joint qualification on the long-regime challenge despite nine passing families. The simulation counts and method limits are reported in the appendix; the public graph reproduces reported counts rather than rerunning the 500,000 validation paths. The calibration archives predate closeout and preserve the proposed, unreleased state. I subsequently closed the branch on 4 December 2026 and withdrew Stage 4 before release. No prospective strategy observations or orders were made. [Calibration and closure](../studies/orb-setup-filters-appendix.md#prospective-methodology-and-decision-to-stop).
+
+## RROR
+
+**RROR opening-range portfolios.** The qualification and matched-date extension use overlapping USDJPY and AUDJPY rules. The review recalculated portfolio returns from weighted trade ledgers after spreads and modeled debits. The four historical and later marked drawdowns are saved statistics. Later peak and trough observations were checked separately. Paired uncertainty and selection results come from the archived studies. The later comparison lacked enough full blocks for its primary interval.
+
+[Study](../studies/ror-retest.md) · [Published table](../data/ror-retest-public.json)
+
+## NBM
+
+**Noise Band Momentum.** The paired account simulations use separate Vantage and Exness price histories under common Vantage monetary assumptions. Recalculation covered supported days, trade results, daily Sharpe ratios and fixed-fill stresses. Maximum marked drawdowns come from segment reports. The separate standalone simulation does not contribute to portfolio results.
+
+[Study](../studies/noise-band-momentum.md) · [Published table](../data/noise-band-momentum-public.json)
+
+## LORB
+
+**London ORB.** The USDJPY reconstruction follows the fixed rule described by TradingSteady. The review checked admitted dates, trade returns, benchmark charges, concentration and closed drawdowns against the discovery and chronological episode ledgers. Cost scenarios use saved execution paths. The later history had prior related exposure. Confidence intervals and schedule selection diagnostics come from the archived analysis.
+
+[Study](../studies/usdjpy-london-orb.md) · [Published table](../data/usdjpy-london-orb-public.json)
