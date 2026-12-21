@@ -258,6 +258,8 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
             parts.append(f'<a class="fit-chart" href="#fit-{stem}">Fit chart to screen</a>')
             parts.append(f'<figcaption>{public_text(section["caption"], values)} '
                          f'<a href="plots/{section["figure"]}">Open full-size figure</a></figcaption></figure>')
+        if section.get("figure", "").endswith("-history.svg"):
+            parts.append('<p><a href="index.html#evidence">How to read the chart and its test periods</a></p>')
         parts.append("</section>")
         sections.append("\n".join(parts))
     technical = source(study["technical"], "Complete research record")
@@ -300,14 +302,21 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
         for other_slug, other in STUDIES.items() if other_slug != slug
     )
     article_class = ' class="study-expanded"' if study.get("expanded", False) else ""
-    reading_paths = "".join(
-        f'<a class="reading-path" href="#section-{route["section"]}">'
-        f'<strong>{public_text(route["title"], values)}</strong>'
-        f'<span>{public_text(route["description"], values)}</span></a>'
+    # Link to the chart itself, even if its section starts with a long rules table.
+    history, = (Path(item["figure"]).stem for item in study["sections"]
+                if item.get("figure", "").endswith("-history.svg"))
+    rules = 2 if slug in {"macroimpulse", "orb-setup-filters", "noise-band-momentum"} else 1
+    reading_paths = (
+        '<nav class="study-links" aria-label="Study shortcuts">'
+        f'<a href="#section-{rules}">Trading rules</a>'
+        f'<a href="#fit-{history}">Performance chart</a>'
+        '<a href="#verification">Data and sources</a></nav>'
+    )
+    extra_links = "".join(
+        f'<li><a href="#section-{route["section"]}">{public_text(route["title"], values)}'
+        f' · {public_text(route["description"], values)}</a></li>'
         for route in study.get("reading_paths", [])
     )
-    if reading_paths:
-        reading_paths = '<nav class="reading-paths" aria-label="Choose a research study">' + reading_paths + '</nav>'
     summary_title = public_text(study["verdict"], values)
     companion = ""
     if slug == "orb-setup-filters":
@@ -337,7 +346,8 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
 <div class="limitation-panel"><p><strong>Main limitation.</strong></p>
 <p>{public_text(study["caveat"], values)}</p></div></div>
 <details><summary>How I judged the result</summary>
-<p>{public_text(study["primary"], values)}</p><p>{public_text(study["limits"], values)}</p></details>
+<p>{public_text(study["primary"], values)}</p><p>{public_text(study["limits"], values)}</p>
+{"<ul>" + extra_links + "</ul>" if extra_links else ""}</details>
 {reading_paths}</div><div class="article-layout">
 <nav class="contents" aria-label="Article contents"><strong>In this study</strong>
 <ul>{contents}</ul></nav>
@@ -350,13 +360,13 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
 
 def landing(root: Path, studies: dict[str, dict[str, str]]) -> bytes:
     summaries = {
-        "ror-retest": "Buying at the same time without waiting for a breakout earned more, but the drawdown on closed trades was nearly four times as deep.",
-        "noise-band-momentum": "The Nasdaq signal survived the later test. A one-second entry delay cut the combined return by about a third.",
+        "ror-retest": "Buying at a fixed time earned more than waiting for a breakout. The drop from peak to trough on closed trades was nearly four times as large.",
+        "noise-band-momentum": "The Nasdaq rule stayed profitable on the reserved dates. Across both periods, waiting one second to enter cut the gain by about a third.",
         "usdjpy-london-orb": "Ten winning trades accounted for almost all the later profit on USDJPY.",
-        "orb-setup-filters": "Long-only setups lost money in both later windows. Trading both directions left a small margin after costs.",
-        "us500-breakout-timing": "I tested start times throughout the day. None of the shortlisted setups passed the statistical screen.",
-        "orbindex": "All three German portfolios lost money at fixed volume, even though two gained in risk units.",
-        "macroimpulse": "The historical test assumed fills I struggled to get around announcements. Wider spreads and slippage led me to stop.",
+        "orb-setup-filters": "Buying breakouts lost money in both later tests. Allowing short trades as well left a small gain after modeled commission.",
+        "us500-breakout-timing": "Several start times looked promising. After costs, none of the shortlisted rules showed convincing evidence of a positive average return.",
+        "orbindex": "Two portfolios gained when measured in units of risk. With the same number of contracts on every trade, all three lost euros.",
+        "macroimpulse": "The backtest looked profitable. Around announcements, I often had to pay more to buy or accept less to sell.",
     }
     cards = []
     for slug, study in STUDIES.items():
@@ -368,11 +378,30 @@ def landing(root: Path, studies: dict[str, dict[str, str]]) -> bytes:
         )
     body = f"""<section class="intro" id="about">
 <h1>Systematic trading research</h1>
-<p><a href="{LINKEDIN}">LinkedIn</a></p>
+<p>I study short-term trading rules in currencies and stock indices. When a backtest shows a profit, does the rule still work on different dates and after trading costs?</p>
+<nav aria-label="Research links"><a href="#research">Browse studies</a>
+<a href="#evidence">Reading the charts</a><a href="{LINKEDIN}">LinkedIn</a></nav>
+</section>
+<section id="method" class="method"><h2>How I test a strategy</h2>
+<p>I write down the entry and exit rules, then replay trades using the prices available to buyers and sellers. Where the data allows, I keep the rules fixed on later dates, compare them with simpler alternatives and test slower or more expensive execution.</p>
+<details><summary>Would buying without a breakout have worked too?</summary>
+<p>A breakout rule buys only after the price clears the morning high. To see whether waiting helped, I compared it with buying on a schedule regardless of price.</p>
+<p>In the <a href="ror-retest.html#section-6">yen comparison</a>, buying without confirmation earned more. It also suffered a much deeper decline. The two rules had different numbers of rejected orders, so the test cannot tell us how much protection came from waiting alone.</p>
+</details>
 </section>
 <section id="research"><h2>Studies</h2>{"".join(cards)}</section>
-<section class="method" id="method"><h2>Methods and evidence</h2>
-<p>A vertical line separates test periods. Only a reserved sample was set aside before the first evaluation. A chronological comparison can include previously seen dates or rules chosen with hindsight. The charts show simulations, not live account returns.</p>
+<section class="method" id="evidence"><h2>Reading the results</h2>
+<p>These are historical simulations. Each study explains what I tested, what I concluded and what the evidence leaves open.</p>
+<details><summary>What does the vertical line mean?</summary>
+<p>Read the label above the line. A reserved test uses dates held back during development. A later test can include dates seen in related work. A retrospective comparison applies choices made with hindsight. The news study resets between two separate tests.</p>
+</details>
+<details><summary>What are R and drawdown?</summary>
+<p>R measures profit or loss relative to a trade’s initial risk. A gain of one R equals the amount initially at risk. In a portfolio, budget-R refers to the risk shared across the positions. A rising R curve can still correspond to a dollar loss if the losing trades risked more money.</p>
+<p>Drawdown measures the fall from a previous peak. A chart of closed trades can miss losses while a position is open. Monthly or quarterly points can also hide declines between observations.</p>
+</details>
+<details><summary>How do I check whether a result could be luck?</summary>
+<p>Trying many settings gives even a weak idea chances to look good. Depending on the study, I compare random trading rules, check whether the best settings still rank well on other dates, or resample groups of nearby days to estimate uncertainty. These checks reuse history. They cannot create fresh test data.</p>
+</details>
 <nav aria-label="Methods and sources">{source("docs/empirical-methods.md", "Research methods")} {source("docs/evidence.md", "Evidence register")} {source("docs/security.md#reproduce-the-checks", "Reproduce figures")}</nav>
 </section>"""
     return shell("Research library", body, page="index")
