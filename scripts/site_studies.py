@@ -6,456 +6,1393 @@ import json
 
 STUDIES = json.loads(r"""{
   "ror-retest": {
-    "name": "RROR · Two FX opening-range portfolios",
+    "name": "FX Opening Range Breakouts",
     "topic": "FX breakout comparison",
-    "subtitle": "Two long-only opening-range breakout portfolios trade USDJPY and AUDJPY. The portfolio with the higher historical return fell behind in the later comparison.",
-    "decision": "Retest. The earlier advantage for the challenger reversed in the later matched sample.",
-    "caveat": "The portfolios share trades and market regimes. The earlier sample informed selection, and the later sample is too short for the registered primary interval.",
+    "subtitle": "Should you buy when the clock says so, or wait for price to break the morning range? We tested both on USDJPY and AUDJPY.",
+    "decision": "Buying without confirmation earned more, but the largest decline in closed results was nearly four times as deep. Waiting helped limit losses in this sample.",
+    "caveat": "Portfolio selection used previously seen outcomes. The later comparison is too short to establish a winner.",
     "sections": [
       {
-        "heading": "Hypothesis and design",
+        "heading": "How far is too far to chase?",
         "paragraphs": [
-          "The research asked whether volatility-based exits and an extra USDJPY sleeve could improve on a structural opening-range baseline at the same nominal portfolio risk budget.",
-          "The baseline ({baseline}) splits its budget between a USDJPY structural-exit sleeve and the shared AUDJPY sleeve. The challenger ({challenger}) assigns one third each to the shared AUDJPY sleeve and two USDJPY sleeves. The baseline USDJPY sleeve and its ATR-target counterpart share entry intent. The additional sleeve applies its own ATR stop and target geometry.",
-          "A five-minute bid close above the range high signals a potential entry. If less than one unit of structural reward remains per unit of risk, the strategy waits for a retest of the high. ATR stands for average true range, a measure of recent volatility. The first two USDJPY variants share a {early} New York anchor and a {shortor} range. The shared AUDJPY sleeve uses {late} and a {longor} range. The third USDJPY variant uses {extraanchor} and a {extraor} range. Idle sleeve risk stays idle. Stop and target studies followed. Portfolio selection used previously exposed outcomes, so the subsequent qualification could test the frozen construct but could not restore sample independence."
+          "{valueaa}",
+          "{valueab}",
+          "That test uses the original range geometry even when we later change the exit. Otherwise, a more distant target could let extra trades through the entry filter and we would be comparing different signals."
         ],
         "sources": [
           "RROR"
-        ]
+        ],
+        "chapter": "The trade",
+        "figure": "ror-retest-entry.svg",
+        "alt": "A close above the range still has to pass a price test",
+        "caption": "Illustrative prices. A wick above the range does not qualify. The close triggers the check and the ask determines whether there is room to enter."
       },
       {
-        "heading": "Paired results",
+        "heading": "How did the portfolios perform across the split?",
         "paragraphs": [
-          "Exness bid and ask prices include the spread. One R is the distance from the requested entry to the initial stop. Subtract {basecost} per close, or {adverse} in the stress test, then multiply by the rule’s budget weight. Summing these weighted returns gives budget-R. All non-stress rows use the primary debit. Profit factor divides positive weighted trade returns by absolute negative weighted trade returns.",
-          "The historical comparison covers {origins} New York start dates from January {startyear} through July {endyear}. August stays separate so earlier trades can settle. The later sample covers {matched} matched dates from {window}, including thirteen days without opening quotes. Returns follow the setup date. Calendar drawdown includes eligible marks on {fence}, a date excluded from the matched returns because one rule lacked a complete window."
+          "{valueac}"
         ],
         "sources": [
           "RROR"
         ],
+        "chapter": "Performance",
+        "detail": [
+          "Returns are added before rounding. The vertical marker shows the first calendar day of the later test. Monthly totals hide fluctuations within each month."
+        ],
+        "label": "Returns by period and how to read the line",
+        "fold": true,
         "table": {
           "heading": [
-            "Comparison",
-            "{cellaw}",
-            "{cellax}"
+            "Result in budget-R",
+            "Discovery",
+            "Out of sample",
+            "Total"
           ],
           "rows": [
             [
-              "{cellay}",
-              "{cellaz}",
-              "{cellba}"
+              "{valuead}",
+              "{valueae}",
+              "{valueaf}",
+              "{valueag}"
             ],
             [
-              "{cellbb}",
-              "{cellbc}",
-              "{cellbd}"
-            ],
-            [
-              "{cellbe}",
-              "{cellbf}",
-              "{cellbg}"
-            ],
-            [
-              "{cellbh}",
-              "{cellbi}",
-              "{cellbj}"
-            ],
-            [
-              "{cellbk}",
-              "{cellbl}",
-              "{cellbm}"
-            ],
-            [
-              "{cellbn}",
-              "{cellbo}",
-              "{cellbp}"
-            ],
-            [
-              "{cellbq}",
-              "{cellbr}",
-              "{cellbs}"
-            ],
-            [
-              "{cellbt}",
-              "{cellbu}",
-              "{cellbv}"
-            ],
-            [
-              "{cellbw}",
-              "{cellbx}",
-              "{cellby}"
-            ],
-            [
-              "{cellbz}",
-              "{cellca}",
-              "{cellcb}"
-            ],
-            [
-              "{cellcc}",
-              "{cellcd}",
-              "{cellce}"
-            ],
-            [
-              "{cellcf}",
-              "{cellcg}",
-              "{cellch}"
-            ],
-            [
-              "{cellci}",
-              "{cellcj}",
-              "{cellck}"
-            ],
-            [
-              "{cellcl}",
-              "{cellcm}",
-              "{cellcn}"
-            ],
-            [
-              "Historical · reported marked drawdown (budget-R)",
-              "{cellco}",
-              "{cellcp}"
-            ],
-            [
-              "Later calendar · reported marked drawdown (budget-R)",
-              "{cellcq}",
-              "{cellcr}"
+              "{valueah}",
+              "{valueai}",
+              "{valueaj}",
+              "{valueak}"
             ]
-          ],
-          "compact": true
+          ]
         },
-        "figure": "ror-retest.svg",
-        "alt": "Budget-R after 0.05R sleeve debit",
-        "caption": "Bars show the table totals for each sample. Compare like periods and cost assumptions."
+        "figure": "fx-history.svg",
+        "alt": "FX opening ranges  /  Cumulative budget-R",
+        "caption": "{valueal}"
       },
       {
-        "heading": "What the reversal tells us",
+        "heading": "What happens if we let winners run?",
         "paragraphs": [
-          "The archived attribution traced most of the later shortfall to the additional USDJPY rule. The ATR-target counterpart was close to the structural sleeve on the same entries. Keeping the allocations frozen prevents the observed shortfall from becoming a retrospective sleeve deletion.",
-          "Using unrounded totals, the challenger led by {lead} budget-R historically and trailed by {lag} later. The historical paired intervals include zero. A selection check compared {basket} portfolios. Removing dates near split boundaries increased the estimated risk of selecting a weak portfolio. The unknown full search universe and overlapping blocks limit the inference. The later sample supplied three complete {blocks} blocks where the registered interval required four. The shorter {small} sensitivity interval for challenger minus baseline was {ci} budget-R per matched day. Both rankings remain uncertain. Overlap and simultaneous sleeve exposure matter for account risk. A proxy challenge simulation also changed rank when the sizing cap was removed.",
-          "This comparison uses retained historical quote-model returns. Broker cash net and live economics remain unknown. Any separate demo history needs its own accounting and attribution."
+          "{valueam}"
         ],
         "sources": [
           "RROR"
-        ]
+        ],
+        "chapter": "{valuean}",
+        "detail": [
+          "{valueao}",
+          "{valueap}",
+          "{valueaq}"
+        ],
+        "label": "{valuear}",
+        "fold": false,
+        "table": {
+          "heading": [
+            "Target",
+            "Mean R per trade",
+            "Closed drawdown",
+            "Longest losing run"
+          ],
+          "rows": [
+            [
+              "{valueas}",
+              "{valueat}",
+              "{valueau}",
+              "{valueav}"
+            ],
+            [
+              "{valueaw}",
+              "{valueax}",
+              "{valueay}",
+              "{valueaz}"
+            ],
+            [
+              "{valueba}",
+              "{valuebb}",
+              "{valuebc}",
+              "{valuebd}"
+            ],
+            [
+              "{valuebe}",
+              "{valuebf}",
+              "{valuebg}",
+              "{valuebh}"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Why the longer targets became harder to judge",
+        "paragraphs": [
+          "{valuebi}"
+        ],
+        "sources": [
+          "RROR"
+        ],
+        "detail": [
+          "{valuebj}",
+          "{valuebk}"
+        ],
+        "label": "{valuebl}",
+        "fold": false,
+        "figure": "ror-retest-coverage.svg",
+        "alt": "Complete price histories become scarce at distant targets",
+        "caption": "The stricter reconstruction changed the denominator. Bars count fully observed rules, including losing ones. They do not measure profitability."
+      },
+      {
+        "heading": "Would a wider stop survive the next period?",
+        "paragraphs": [
+          "{valuebm}"
+        ],
+        "sources": [
+          "RROR"
+        ],
+        "chapter": "{valuebn}",
+        "detail": [
+          "{valuebo}",
+          "{valuebp}",
+          "We required evidence of improvement after accounting for five attempts. Every one-sided Bonferroni-adjusted lower bound was negative. All five wider stops also increased drawdown when open positions were marked to market. We kept the original stop."
+        ],
+        "label": "Five paired tests, uncertainty and prior exposure",
+        "fold": true,
+        "table": {
+          "heading": [
+            "New York start and exit",
+            "Discovery Δ",
+            "Later Δ",
+            "Later lower bound"
+          ],
+          "rows": [
+            [
+              "{valuebq}",
+              "{valuebr}",
+              "{valuebs}",
+              "{valuebt}"
+            ],
+            [
+              "{valuebu}",
+              "{valuebv}",
+              "{valuebw}",
+              "{valuebx}"
+            ],
+            [
+              "{valueby}",
+              "{valuebz}",
+              "{valueca}",
+              "{valuecb}"
+            ],
+            [
+              "{valuecc}",
+              "{valuecd}",
+              "{valuece}",
+              "{valuecf}"
+            ],
+            [
+              "{valuecg}",
+              "{valuech}",
+              "{valueci}",
+              "{valuecj}"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Could buying at the same time do as well?",
+        "paragraphs": [
+          "{valueck}"
+        ],
+        "sources": [
+          "RROR"
+        ],
+        "detail": [
+          "{valuecl}",
+          "{valuecm}",
+          "{valuecn}"
+        ],
+        "label": "Entry times, position weights and rejected orders",
+        "fold": false,
+        "figure": "ror-retest-control.svg",
+        "alt": "Buying without confirmation earned more",
+        "caption": "Drawdown is shown as a positive loss magnitude. This calculation omits open losses. The marked drawdowns in the portfolio table use a different path."
+      },
+      {
+        "heading": "Could a random rule do as well?",
+        "paragraphs": [
+          "{valueco}"
+        ],
+        "sources": [
+          "RROR"
+        ],
+        "chapter": "Robustness checks",
+        "detail": [
+          "{valuecp}",
+          "{valuecq}"
+        ],
+        "label": "Placebo design and missing outcomes",
+        "fold": true
+      },
+      {
+        "heading": "Permutation and Monte Carlo tests",
+        "paragraphs": [
+          "{valuecr}"
+        ],
+        "sources": [
+          "RROR"
+        ],
+        "detail": [
+          "{valuecs}",
+          "{valuect}",
+          "{valuecu}"
+        ],
+        "label": "Trade permutations, block bootstrap and Monte Carlo",
+        "fold": true,
+        "table": {
+          "heading": [
+            "Full historical sample",
+            "{valuecv}",
+            "{valuecw}"
+          ],
+          "rows": [
+            [
+              "Simulations ending below start",
+              "{valuecx}",
+              "{valuecy}"
+            ],
+            [
+              "{valuecz}",
+              "{valueda}",
+              "{valuedb}"
+            ],
+            [
+              "Result without ten best wins",
+              "{valuedc}",
+              "{valuedd}"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What changed in the three-way portfolio?",
+        "paragraphs": [
+          "{valuede}"
+        ],
+        "sources": [
+          "RROR"
+        ],
+        "chapter": "{valuedf}",
+        "detail": [
+          "{valuedg}",
+          "{valuedh}",
+          "{valuedi}"
+        ],
+        "label": "Exact allocations, sample dates and performance table",
+        "fold": true,
+        "table": {
+          "heading": [
+            "Comparison",
+            "{valuedj}",
+            "{valuedk}"
+          ],
+          "rows": [
+            [
+              "{valuedl}",
+              "{valuedm}",
+              "{valuedn}"
+            ],
+            [
+              "{valuedo}",
+              "{valuedp}",
+              "{valuedq}"
+            ],
+            [
+              "{valuedr}",
+              "{valueds}",
+              "{valuedt}"
+            ],
+            [
+              "{valuedu}",
+              "{valuedv}",
+              "{valuedw}"
+            ],
+            [
+              "{valuedx}",
+              "{valuedy}",
+              "{valuedz}"
+            ],
+            [
+              "{valueea}",
+              "{valueeb}",
+              "{valueec}"
+            ],
+            [
+              "{valueed}",
+              "{valueee}",
+              "{valueef}"
+            ],
+            [
+              "{valueeg}",
+              "{valueeh}",
+              "{valueei}"
+            ],
+            [
+              "{valueej}",
+              "{valueek}",
+              "{valueel}"
+            ],
+            [
+              "{valueem}",
+              "{valueen}",
+              "{valueeo}"
+            ],
+            [
+              "{valueep}",
+              "{valueeq}",
+              "{valueer}"
+            ],
+            [
+              "{valuees}",
+              "{valueet}",
+              "{valueeu}"
+            ],
+            [
+              "{valueev}",
+              "{valueew}",
+              "{valueex}"
+            ],
+            [
+              "{valueey}",
+              "{valueez}",
+              "{valuefa}"
+            ],
+            [
+              "Historical · reported marked drawdown (budget-R)",
+              "{valuefb}",
+              "{valuefc}"
+            ],
+            [
+              "Later calendar · reported marked drawdown (budget-R)",
+              "{valuefd}",
+              "{valuefe}"
+            ]
+          ]
+        },
+        "primary_results": true,
+        "figure": "ror-retest.svg",
+        "alt": "Budget-R after 0.05R sleeve debit",
+        "caption": "{valueff}"
+      },
+      {
+        "heading": "Did the baseline lead all the way?",
+        "paragraphs": [
+          "September accounted for most of the difference. In October the three-way portfolio made money while the baseline lost it. The reversal within the comparison is a warning against projecting any one month forward."
+        ],
+        "sources": [
+          "RROR"
+        ],
+        "figure": "ror-retest-months.svg",
+        "alt": "The lead narrowed in October",
+        "caption": "Returns follow the date of the setup. November ends on the last date for which all four rules had comparable coverage."
+      },
+      {
+        "heading": "Which trade changed the ranking?",
+        "paragraphs": [
+          "{valuefg}"
+        ],
+        "sources": [
+          "RROR"
+        ],
+        "figure": "ror-retest-attribution.svg",
+        "alt": "One extra USDJPY trade explains most of the gap",
+        "caption": "Average the first and third rows for the baseline. Average the second, third and fourth for the challenger. Shared signals make the two results dependent."
+      },
+      {
+        "heading": "Selection risk · PBO and DSR",
+        "paragraphs": [
+          "{valuefh}"
+        ],
+        "sources": [
+          "RROR"
+        ],
+        "detail": [
+          "{valuefi}",
+          "{valuefj}"
+        ],
+        "label": "PBO and Deflated Sharpe Ratio for both portfolios",
+        "fold": true,
+        "table": {
+          "heading": [
+            "Marked daily returns",
+            "{valuefk}",
+            "{valuefl}"
+          ],
+          "rows": [
+            [
+              "{valuefm}",
+              "{valuefn}",
+              "{valuefo}"
+            ],
+            [
+              "{valuefp}",
+              "{valuefq}",
+              "{valuefr}"
+            ],
+            [
+              "{valuefs}",
+              "{valueft}",
+              "{valuefu}"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What remains unresolved?",
+        "paragraphs": [
+          "{valuefv}"
+        ],
+        "sources": [
+          "RROR"
+        ],
+        "chapter": "Verdict",
+        "detail": [
+          "{valuefw}",
+          "The historical reconstruction supplies the target grid, paired stops and timing control. The portfolio review and matched extension supply the two allocation panels. Profit factor divides weighted gains by absolute weighted losses. The debit applies before weighting and is additional to bid and ask costs. Historical marked drawdowns come from saved reports. The later review checked peaks and troughs without rebuilding the entire tick path. None of these totals measures broker cash profit."
+        ],
+        "label": "Shorter-block sensitivity and accounting definitions",
+        "fold": false
       }
     ],
-    "title": "RROR · Two FX opening-range portfolios",
+    "title": "Does waiting for a breakout improve the trade?",
     "cover": "ror-retest.svg",
     "cover_alt": "Budget-R after 0.05R sleeve debit",
     "technical": "studies/ror-retest.md",
     "data": "data/ror-retest-public.json",
     "facts": {
-      "baseline": {
-        "value": "P0",
+      "valueaa": {
+        "value": "Suppose a currency pair trades between 99 and 101. Once the range closes, the high becomes the trigger, the midpoint at 100 becomes the stop and a full range above the high gives a target of 103. The trade is long. We want a move that has begun, with enough distance left to pay for being wrong.",
         "source": "RROR"
       },
-      "challenger": {
-        "value": "P3",
+      "valueab": {
+        "value": "For the next 120 minutes, wait for the first completed five-minute bid candle to close strictly above the high. On the next quote, buying at an ask of 101.40 risks 1.40 to make 1.60. The trade qualifies. Buying at 102 risks 2 to make 1. In that case the rule waits for a pullback to the high. If price runs away, we can miss the move.",
         "source": "RROR"
       },
-      "origins": {
-        "value": "943",
+      "valueac": {
+        "value": "We applied the same weights to both periods, splitting risk between two rules in P0 and three in P3. After January 1, 2024, P0 added 43.25 budget-R and P3 added 52.06. One budget-R is the risk shared across the portfolio.",
         "source": "RROR"
       },
-      "matched": {
-        "value": "90",
+      "valuead": {
+        "value": "Two-way baseline (P0)",
         "source": "RROR"
       },
-      "window": {
-        "value": "September 1 to November 29, 2026",
+      "valueae": {
+        "value": "+36.24",
         "source": "RROR"
       },
-      "fence": {
-        "value": "November 30",
-        "source": "RROR"
-      },
-      "basecost": {
-        "value": "0.05R",
-        "source": "RROR"
-      },
-      "adverse": {
-        "value": "0.10R",
-        "source": "RROR"
-      },
-      "lead": {
-        "value": "8.82",
-        "source": "RROR"
-      },
-      "lag": {
-        "value": "8.28",
-        "source": "RROR"
-      },
-      "blocks": {
-        "value": "28-day",
-        "source": "RROR"
-      },
-      "small": {
-        "value": "14-day",
-        "source": "RROR"
-      },
-      "ci": {
-        "value": "[−0.245, +0.136]",
-        "source": "RROR"
-      },
-      "startyear": {
-        "value": "2024",
-        "source": "RROR"
-      },
-      "endyear": {
-        "value": "2026",
-        "source": "RROR"
-      },
-      "early": {
-        "value": "03:15",
-        "source": "RROR"
-      },
-      "shortor": {
-        "value": "20-minute",
-        "source": "RROR"
-      },
-      "late": {
-        "value": "21:45",
-        "source": "RROR"
-      },
-      "longor": {
-        "value": "45-minute",
-        "source": "RROR"
-      },
-      "extraanchor": {
-        "value": "00:30",
-        "source": "RROR"
-      },
-      "extraor": {
-        "value": "15-minute",
-        "source": "RROR"
-      },
-      "basket": {
-        "value": "16",
-        "source": "RROR"
-      },
-      "cellaw": {
-        "value": "P0",
-        "source": "RROR"
-      },
-      "cellax": {
-        "value": "P3",
-        "source": "RROR"
-      },
-      "cellay": {
-        "value": "Jan 2024–Jul 2026 · closes",
-        "source": "RROR"
-      },
-      "cellaz": {
-        "value": "671",
-        "source": "RROR"
-      },
-      "cellba": {
-        "value": "1043",
-        "source": "RROR"
-      },
-      "cellbb": {
-        "value": "Jan 2024–Jul 2026 · win rate (%)",
-        "source": "RROR"
-      },
-      "cellbc": {
-        "value": "46.05",
-        "source": "RROR"
-      },
-      "cellbd": {
-        "value": "31.35",
-        "source": "RROR"
-      },
-      "cellbe": {
-        "value": "Jan 2024–Jul 2026 · weighted PF",
-        "source": "RROR"
-      },
-      "cellbf": {
-        "value": "1.226",
-        "source": "RROR"
-      },
-      "cellbg": {
-        "value": "1.206",
-        "source": "RROR"
-      },
-      "cellbh": {
-        "value": "Jan 2024–Jul 2026 · budget-R at 0.05R debit",
-        "source": "RROR"
-      },
-      "cellbi": {
+      "valueaf": {
         "value": "+43.25",
         "source": "RROR"
       },
-      "cellbj": {
+      "valueag": {
+        "value": "+79.49",
+        "source": "RROR"
+      },
+      "valueah": {
+        "value": "Three-way challenger (P3)",
+        "source": "RROR"
+      },
+      "valueai": {
+        "value": "+83.46",
+        "source": "RROR"
+      },
+      "valueaj": {
         "value": "+52.06",
         "source": "RROR"
       },
-      "cellbk": {
-        "value": "Jan 2024–Jul 2026 · longest losing run",
+      "valueak": {
+        "value": "+135.52",
         "source": "RROR"
       },
-      "cellbl": {
-        "value": "7",
+      "valueal": {
+        "value": "February 2020 to July 2026. Returns follow the setup date after a 0.05R debit per close. The portfolios were assembled with hindsight, so the split is chronological. December 2023 allowed trades to settle. The later September to November comparison is shown separately.",
         "source": "RROR"
       },
-      "cellbm": {
+      "valueam": {
+        "value": "Across 40 starting rules and 12 range lengths, larger targets earned more per trade. The price was a longer wait between wins. At a 5R target, the typical longest losing streak reached 22 trades. One R is the initial risk per trade.",
+        "source": "RROR"
+      },
+      "valuean": {
+        "value": "In sample · 2020 to 2023",
+        "source": "RROR"
+      },
+      "valueao": {
+        "value": "We started with 40 timing and direction rules from earlier research. The discovery history contains 386.45 million ordered Exness bid and ask observations across seven currency pairs and the German equity index. We used February 1, 2020 through November 30, 2023 for new setups and left December for existing positions to finish.",
+        "source": "RROR"
+      },
+      "valueap": {
+        "value": "For each rule we tried 12 range lengths, from 5 to 60 minutes in five-minute steps. Each had the original exit and four fixed targets. This made 2,400 combinations. One R measures the distance from requested entry to initial stop. A worse fill can therefore lose more than one R.",
+        "source": "RROR"
+      },
+      "valueaq": {
+        "value": "The first pass had 478 valid combinations per fixed target. Moving the target from 2R to 5R increased the median return per trade. It also nearly doubled the typical longest losing streak. Each column below is a separate median across rules.",
+        "source": "RROR"
+      },
+      "valuear": {
+        "value": "How the 2,400 tests were built",
+        "source": "RROR"
+      },
+      "valueas": {
+        "value": "2R",
+        "source": "RROR"
+      },
+      "valueat": {
+        "value": "+0.081",
+        "source": "RROR"
+      },
+      "valueau": {
+        "value": "24.53R",
+        "source": "RROR"
+      },
+      "valueav": {
+        "value": "12",
+        "source": "RROR"
+      },
+      "valueaw": {
+        "value": "3R",
+        "source": "RROR"
+      },
+      "valueax": {
+        "value": "+0.108",
+        "source": "RROR"
+      },
+      "valueay": {
+        "value": "28.08R",
+        "source": "RROR"
+      },
+      "valueaz": {
+        "value": "16",
+        "source": "RROR"
+      },
+      "valueba": {
+        "value": "4R",
+        "source": "RROR"
+      },
+      "valuebb": {
+        "value": "+0.118",
+        "source": "RROR"
+      },
+      "valuebc": {
+        "value": "33.68R",
+        "source": "RROR"
+      },
+      "valuebd": {
+        "value": "19",
+        "source": "RROR"
+      },
+      "valuebe": {
+        "value": "5R",
+        "source": "RROR"
+      },
+      "valuebf": {
+        "value": "+0.131",
+        "source": "RROR"
+      },
+      "valuebg": {
+        "value": "36.24R",
+        "source": "RROR"
+      },
+      "valuebh": {
         "value": "22",
         "source": "RROR"
       },
-      "cellbn": {
+      "valuebi": {
+        "value": "We tried targets as far away as 15R. A trade that stays open longer has more chances to hit a gap in the quotes. By 15R we could fully trace just four of the 480 rules.",
+        "source": "RROR"
+      },
+      "valuebj": {
+        "value": "We extended the grid to 15R, then required every position to have a traceable outcome. Longer trades have more opportunity to encounter a gap in the quote history. At 2R we could follow 233 of 480 policies completely. At 15R only four survived. Ranking those four against the earlier 233 would mix a target change with a change in who made it into the comparison.",
+        "source": "RROR"
+      },
+      "valuebk": {
+        "value": "Across all 7,200 combinations, 6,051 policies were censored, 72 reached the cutoff and 30 were invalid. The 1,047 complete policies included 289 original exits. We kept known days with no trade in daily averages. At added debits of zero, 0.05R and 0.10R per close, respectively 830, 659 and 425 complete policies had positive average daily returns. Many shared the same trades.",
+        "source": "RROR"
+      },
+      "valuebl": {
+        "value": "Coverage and costs across all 7,200 tests",
+        "source": "RROR"
+      },
+      "valuebm": {
+        "value": "We gave five promising rules 25% more room before stopping out. Two still earned more in the later period. All five suffered deeper losses while positions were open. We kept the original stops.",
+        "source": "RROR"
+      },
+      "valuebn": {
+        "value": "Out of sample · January 2024 to July 2026",
+        "source": "RROR"
+      },
+      "valuebo": {
+        "value": "We carried 19 frozen rules into 943 New York calendar dates and allowed August for settlement. Fifteen paths were complete. Four had gaps. Related research had already touched these dates, so the split tests chronological persistence with limited independence.",
+        "source": "RROR"
+      },
+      "valuebp": {
+        "value": "Five comparisons widened the stop by 25% while keeping returns in the original risk unit. A fixed trail follows the best price by a set distance. A volatility trail adjusts that distance to recent movement. Each row subtracts the standard stop’s daily result from the wider stop’s result on matching dates after a 0.05R charge per close. All five differences were positive in discovery. Only two stayed positive.",
+        "source": "RROR"
+      },
+      "valuebq": {
+        "value": "USDJPY 07:00 range",
+        "source": "RROR"
+      },
+      "valuebr": {
+        "value": "+0.01308",
+        "source": "RROR"
+      },
+      "valuebs": {
+        "value": "−0.00391",
+        "source": "RROR"
+      },
+      "valuebt": {
+        "value": "−0.02802",
+        "source": "RROR"
+      },
+      "valuebu": {
+        "value": "USDJPY 00:30 range",
+        "source": "RROR"
+      },
+      "valuebv": {
+        "value": "+0.00620",
+        "source": "RROR"
+      },
+      "valuebw": {
+        "value": "−0.00661",
+        "source": "RROR"
+      },
+      "valuebx": {
+        "value": "−0.03499",
+        "source": "RROR"
+      },
+      "valueby": {
+        "value": "USDJPY 03:15 fixed trail",
+        "source": "RROR"
+      },
+      "valuebz": {
+        "value": "+0.02148",
+        "source": "RROR"
+      },
+      "valueca": {
+        "value": "+0.01346",
+        "source": "RROR"
+      },
+      "valuecb": {
+        "value": "−0.02538",
+        "source": "RROR"
+      },
+      "valuecc": {
+        "value": "USDJPY 03:15 volatility trail",
+        "source": "RROR"
+      },
+      "valuecd": {
+        "value": "+0.01958",
+        "source": "RROR"
+      },
+      "valuece": {
+        "value": "+0.00673",
+        "source": "RROR"
+      },
+      "valuecf": {
+        "value": "−0.02802",
+        "source": "RROR"
+      },
+      "valuecg": {
+        "value": "AUDJPY 21:45 volatility trail",
+        "source": "RROR"
+      },
+      "valuech": {
+        "value": "+0.00526",
+        "source": "RROR"
+      },
+      "valueci": {
+        "value": "−0.02157",
+        "source": "RROR"
+      },
+      "valuecj": {
+        "value": "−0.03506",
+        "source": "RROR"
+      },
+      "valueck": {
+        "value": "One budget-R is the total risk shared across the rules. The baseline buys USDJPY and AUDJPY, risking half the budget on each. We deduct 0.05R per closed trade before applying those weights. Dropping the breakout requirement earned an extra 7.31 budget-R, but drawdown rose from 8.94 to 34.74. The filter may help most by changing when we take risk.",
+        "source": "RROR"
+      },
+      "valuecl": {
+        "value": "The baseline puts half its risk in a 20-minute USDJPY range starting at 03:15 New York time and half in a 45-minute AUDJPY range starting at 21:45. Both buy only. Each uses the midpoint stop and range target. Unused risk stays idle. A 1R gain on one half contributes 0.5 budget-R before the extra debit.",
+        "source": "RROR"
+      },
+      "valuecm": {
+        "value": "We removed the need for breakout confirmation while keeping the clock. The control closed 679 trades against 671 and made 7.31 more budget-R. That undermines the simplest explanation for the profit. Buying the US and Australian dollars against the yen at those hours could already have captured much of the drift.",
+        "source": "RROR"
+      },
+      "valuecn": {
+        "value": "The paths differed. The control recorded 637 modeled rejections against 10. Its largest decline in cumulative realized returns, assigned to setup dates, grew from 8.94 to 34.74 budget-R. Waiting may change when capital is tied up. The comparison cannot isolate the cause of the smaller drawdown.",
+        "source": "RROR"
+      },
+      "valueco": {
+        "value": "The breakout beat 9,996 of 9,999 random direction rules. The entry hour was much harder to defend. More than half the alternative schedules had incomplete histories.",
+        "source": "RROR"
+      },
+      "valuecp": {
+        "value": "Both tests replayed orders on the historical quotes at an extra 0.05R per close. Against random directions the baseline gained an average 0.04452 budget-R per day. Its paired 28-day block interval was +0.02410 to +0.06543. Both baseline trades sell yen, so a long period of yen weakness could help both at once.",
+        "source": "RROR"
+      },
+      "valuecq": {
+        "value": "The timing placebo lost 5,206 of 9,999 paths to incomplete coverage. The baseline beat 4,784 of the 4,793 complete alternatives. Depending on the missing outcomes, its overall win fraction could be anywhere from 47.84% to 99.91%. On the first 109 shared dates the paired interval included zero. Prior selection prevents interpreting these ranks as formal p-values.",
+        "source": "RROR"
+      },
+      "valuecr": {
+        "value": "The baseline’s longest losing streak was seven trades. When we shuffled the same trades 10,000 times, the 95th percentile was 13. In a separate Monte Carlo test, doubling the cost per trade raised the share of simulated years ending in loss from 4.20% to 15.30%.",
+        "source": "RROR"
+      },
+      "valuecs": {
+        "value": "A permutation keeps every gain and loss but changes the order. The 95th percentile of closed-trade drawdown was 14.67 budget-R at the primary debit. Random ordering breaks real streaks, so we also kept neighboring days together.",
+        "source": "RROR"
+      },
+      "valuect": {
+        "value": "We resampled both pairs together in 28-day blocks. In 20,000 bootstrap draws the 95% interval for daily budget-R was +0.01330 to +0.07552 at the primary debit. Doubling costs widened the downside to −0.00436, with an upper bound of +0.05752.",
+        "source": "RROR"
+      },
+      "valuecu": {
+        "value": "A separate Monte Carlo exercise built 25,000 simulated 365-day paths per scenario. It sampled recorded daily profit and loss without rebuilding positions across block boundaries. Using only January to July 2026 raised the loss frequencies to 42.77% and 64.64%. That shorter window gave uneven weight to dates near the ends. None of these frequencies forecasts next year.",
+        "source": "RROR"
+      },
+      "valuecv": {
+        "value": "0.05R debit",
+        "source": "RROR"
+      },
+      "valuecw": {
+        "value": "0.10R debit",
+        "source": "RROR"
+      },
+      "valuecx": {
+        "value": "4.20%",
+        "source": "RROR"
+      },
+      "valuecy": {
+        "value": "15.30%",
+        "source": "RROR"
+      },
+      "valuecz": {
+        "value": "95th percentile of closed daily drawdown",
+        "source": "RROR"
+      },
+      "valueda": {
+        "value": "11.40R",
+        "source": "RROR"
+      },
+      "valuedb": {
+        "value": "14.37R",
+        "source": "RROR"
+      },
+      "valuedc": {
+        "value": "+33.15R",
+        "source": "RROR"
+      },
+      "valuedd": {
+        "value": "+16.62R",
+        "source": "RROR"
+      },
+      "valuede": {
+        "value": "The baseline (P0) splits risk equally across two rules. The challenger (P3) changes one target and adds an earlier USDJPY trade. Each of its three rules gets one third of the same risk budget. P3 led historically. P0 led in the later comparison.",
+        "source": "RROR"
+      },
+      "valuedf": {
+        "value": "Post-selection · September to November 2026",
+        "source": "RROR"
+      },
+      "valuedg": {
+        "value": "After seeing historical outcomes we compared the baseline (P0) with a second portfolio (P3). The new portfolio divides the same budget into thirds. It keeps AUDJPY, gives the original USDJPY signal a target of three average true ranges (ATR) and adds another USDJPY trade. ATR measures recent movement. The extra trade starts at 00:30, builds a 15-minute range and uses a 0.75 ATR stop with a 3 ATR target.",
+        "source": "RROR"
+      },
+      "valuedh": {
+        "value": "The new portfolio led historically by 8.82 budget-R using unrounded values. Its longest losing run was 22 trades against seven. The paired historical intervals included zero. Picking among 16 portfolios on overlapping history also gives a lucky combination more chances to surface.",
+        "source": "RROR"
+      },
+      "valuedi": {
+        "value": "We then kept both allocations unchanged from September 1 to November 29. The comparison includes 90 matched dates, 13 without opening quotes. One rule lacked a complete window on November 30. Its calendar marks still count for drawdown.",
+        "source": "RROR"
+      },
+      "valuedj": {
+        "value": "P0",
+        "source": "RROR"
+      },
+      "valuedk": {
+        "value": "P3",
+        "source": "RROR"
+      },
+      "valuedl": {
+        "value": "Jan 2024–Jul 2026 · closes",
+        "source": "RROR"
+      },
+      "valuedm": {
+        "value": "671",
+        "source": "RROR"
+      },
+      "valuedn": {
+        "value": "1043",
+        "source": "RROR"
+      },
+      "valuedo": {
+        "value": "Jan 2024–Jul 2026 · win rate (%)",
+        "source": "RROR"
+      },
+      "valuedp": {
+        "value": "46.05",
+        "source": "RROR"
+      },
+      "valuedq": {
+        "value": "31.35",
+        "source": "RROR"
+      },
+      "valuedr": {
+        "value": "Jan 2024–Jul 2026 · weighted PF",
+        "source": "RROR"
+      },
+      "valueds": {
+        "value": "1.226",
+        "source": "RROR"
+      },
+      "valuedt": {
+        "value": "1.206",
+        "source": "RROR"
+      },
+      "valuedu": {
+        "value": "Jan 2024–Jul 2026 · budget-R at 0.05R debit",
+        "source": "RROR"
+      },
+      "valuedv": {
+        "value": "+43.25",
+        "source": "RROR"
+      },
+      "valuedw": {
+        "value": "+52.06",
+        "source": "RROR"
+      },
+      "valuedx": {
+        "value": "Jan 2024–Jul 2026 · longest losing run",
+        "source": "RROR"
+      },
+      "valuedy": {
+        "value": "7",
+        "source": "RROR"
+      },
+      "valuedz": {
+        "value": "22",
+        "source": "RROR"
+      },
+      "valueea": {
         "value": "Jan 2024–Jul 2026 · mean budget-R per close",
         "source": "RROR"
       },
-      "cellbo": {
+      "valueeb": {
         "value": "+0.06445",
         "source": "RROR"
       },
-      "cellbp": {
+      "valueec": {
         "value": "+0.04992",
         "source": "RROR"
       },
-      "cellbq": {
+      "valueed": {
         "value": "Sep–Nov 2026 · closes",
         "source": "RROR"
       },
-      "cellbr": {
+      "valueee": {
         "value": "67",
         "source": "RROR"
       },
-      "cellbs": {
+      "valueef": {
         "value": "105",
         "source": "RROR"
       },
-      "cellbt": {
+      "valueeg": {
         "value": "Sep–Nov 2026 · win rate (%)",
         "source": "RROR"
       },
-      "cellbu": {
+      "valueeh": {
         "value": "52.24",
         "source": "RROR"
       },
-      "cellbv": {
+      "valueei": {
         "value": "28.57",
         "source": "RROR"
       },
-      "cellbw": {
+      "valueej": {
         "value": "Sep–Nov 2026 · weighted PF",
         "source": "RROR"
       },
-      "cellbx": {
+      "valueek": {
         "value": "1.610",
         "source": "RROR"
       },
-      "cellby": {
+      "valueel": {
         "value": "1.075",
         "source": "RROR"
       },
-      "cellbz": {
+      "valueem": {
         "value": "Sep–Nov 2026 · budget-R at 0.05R debit",
         "source": "RROR"
       },
-      "cellca": {
+      "valueen": {
         "value": "+10.25",
         "source": "RROR"
       },
-      "cellcb": {
+      "valueeo": {
         "value": "+1.96",
         "source": "RROR"
       },
-      "cellcc": {
+      "valueep": {
         "value": "Sep–Nov 2026 · longest losing run",
         "source": "RROR"
       },
-      "cellcd": {
+      "valueeq": {
         "value": "5",
         "source": "RROR"
       },
-      "cellce": {
+      "valueer": {
         "value": "9",
         "source": "RROR"
       },
-      "cellcf": {
+      "valuees": {
         "value": "Sep–Nov 2026 · mean budget-R per close",
         "source": "RROR"
       },
-      "cellcg": {
+      "valueet": {
         "value": "+0.15295",
         "source": "RROR"
       },
-      "cellch": {
+      "valueeu": {
         "value": "+0.01871",
         "source": "RROR"
       },
-      "cellci": {
+      "valueev": {
         "value": "Historical · budget-R at 0.10R debit",
         "source": "RROR"
       },
-      "cellcj": {
+      "valueew": {
         "value": "+26.47",
         "source": "RROR"
       },
-      "cellck": {
+      "valueex": {
         "value": "+34.68",
         "source": "RROR"
       },
-      "cellcl": {
+      "valueey": {
         "value": "Later · budget-R at 0.10R debit",
         "source": "RROR"
       },
-      "cellcm": {
+      "valueez": {
         "value": "+8.57",
         "source": "RROR"
       },
-      "cellcn": {
+      "valuefa": {
         "value": "+0.21",
         "source": "RROR"
       },
-      "cellco": {
+      "valuefb": {
         "value": "9.77",
         "source": "RROR"
       },
-      "cellcp": {
+      "valuefc": {
         "value": "9.58",
         "source": "RROR"
       },
-      "cellcq": {
+      "valuefd": {
         "value": "4.87",
         "source": "RROR"
       },
-      "cellcr": {
+      "valuefe": {
         "value": "4.33",
+        "source": "RROR"
+      },
+      "valueff": {
+        "value": "The three-way portfolio went from ahead by 8.82 to behind by 8.28 budget-R on unrounded returns. Compare portfolios within each window. The windows differ greatly in length.",
+        "source": "RROR"
+      },
+      "valuefg": {
+        "value": "Before weighting, the two versions of the 03:15 trade finished within half an R of each other. The additional 00:30 trade lost 15.09R. It also displaced some of the profitable positions because all three shared the same fixed budget. Deleting it now would create another strategy selected with hindsight.",
+        "source": "RROR"
+      },
+      "valuefh": {
+        "value": "We compared 16 portfolios after seeing earlier results. When we excluded days near the boundaries between training and test periods, the share of winners that fell below the median rose from 15% to 38%.",
+        "source": "RROR"
+      },
+      "valuefi": {
+        "value": "Probability of Backtest Overfitting (PBO) asks how often the training winner ranks poorly on the other half of the data. We divided setup dates into 12 blocks and tested all 924 overlapping half splits at the primary debit. Strict PBO counts a rank below the median. Ranking by mean gave 14.83%, rising to 37.99% with seven days stripped on either side of boundaries. Ranking by Sharpe gave 38.20% before stripping.",
+        "source": "RROR"
+      },
+      "valuefj": {
+        "value": "The Probabilistic Sharpe Ratio (PSR) scores evidence that average return per unit of volatility exceeds a benchmark, here zero. The Deflated Sharpe Ratio (DSR) raises the hurdle to account for trying multiple alternatives. We used 943 daily portfolio marks and assumed 16 trials. Neither primary DSR cleared the descriptive 95% reference. Earlier experiments make the full trial count unknown.",
+        "source": "RROR"
+      },
+      "valuefk": {
+        "value": "P0",
+        "source": "RROR"
+      },
+      "valuefl": {
+        "value": "P3",
+        "source": "RROR"
+      },
+      "valuefm": {
+        "value": "PSR against zero at 0.05R",
+        "source": "RROR"
+      },
+      "valuefn": {
+        "value": "99.56%",
+        "source": "RROR"
+      },
+      "valuefo": {
+        "value": "99.60%",
+        "source": "RROR"
+      },
+      "valuefp": {
+        "value": "DSR at 0.05R",
+        "source": "RROR"
+      },
+      "valuefq": {
+        "value": "93.08%",
+        "source": "RROR"
+      },
+      "valuefr": {
+        "value": "92.91%",
+        "source": "RROR"
+      },
+      "valuefs": {
+        "value": "DSR at 0.10R",
+        "source": "RROR"
+      },
+      "valueft": {
+        "value": "67.13%",
+        "source": "RROR"
+      },
+      "valuefu": {
+        "value": "70.98%",
+        "source": "RROR"
+      },
+      "valuefv": {
+        "value": "Neither portfolio has a convincing lead. The later period gave us three complete 28-day blocks. The planned comparison needed four.",
+        "source": "RROR"
+      },
+      "valuefw": {
+        "value": "Three complete 28-day blocks were available. The planned interval required four. A sensitivity check with 14-day blocks placed the difference between the challenger and baseline at −0.245 to +0.136 budget-R per matched day. That range permits either ranking. A longer untouched comparison with the same weights and modeled costs is the next informative test.",
         "source": "RROR"
       }
     },
     "verification": [
-      "Sources: RROR portfolio qualification and the separate matched-date extension. The ledger review recalculated trade statistics and weighted returns from the retained ledgers. Marked drawdowns come from saved reports. The audit checked the later peak and trough without rebuilding the full price path. Interval and selection results come from the archived analyses.",
-      "These historical models do not establish live returns."
-    ]
+      "FX discovery grid and quote-gap reconstruction. The first pass and the complete-path census apply different eligibility tests.",
+      "Frozen stop comparison and same-clock benchmark. Each paired estimate uses the corresponding unchanged rule.",
+      "Portfolio qualification and matched-date extension. The selection review, placebo comparisons and resampling tests use historical returns. The historical curves combine structural and ATR discovery records with the subsequent tests on the same rules. The portfolio choices used previously viewed outcomes."
+    ],
+    "expanded": true
   },
   "noise-band-momentum": {
     "name": "Noise Band Momentum",
     "topic": "Index momentum and sizing",
-    "subtitle": "The same S&P and Nasdaq momentum rules were tested on Vantage and Exness quotes. Higher trading costs left both results dependent on a handful of large wins.",
-    "decision": "Keep the equal nominal split as the research benchmark. The cost and winner-removal tests expose how small the remaining margin is.",
-    "caveat": "Lot thresholds changed realized risk weights, gaps reset the account, and the model projected current Vantage terms back through both histories.",
+    "subtitle": "A move that looks extreme half an hour after the open might be ordinary by lunchtime. Noise Band Momentum gives the market more room as the day goes on.",
+    "decision": "The signal stayed profitable after the split. One R is the initial risk per trade. Waiting one second to enter cut the combined result by about a third.",
+    "caveat": "Missing quotes interrupt the history. The portfolio replay restarts after gaps.",
     "sections": [
       {
-        "heading": "Hypothesis and benchmark",
+        "heading": "Why the band widens",
         "paragraphs": [
-          "The {version} portfolio splits target risk equally between S&P {sp} and Nasdaq {nas} index CFDs. A move beyond the band triggers a trade in its direction. At eleven half-hour New York cash checkpoints the signal compares completed Bid closes across the frozen lookback. The threshold is {factor} times the square root of the lookback in bars times the arithmetic average of the last {period} true ranges. The frozen settings came from earlier research. A synchronized replay asked whether shifting more nominal risk to SP improved on the equal-risk anchor after executable sizing constraints.",
-          "Five allocation arms shared each venue-specific support mask. Minimum lots made equal nominal risk different from equal deployed cash exposure. SP-only earned the most modeled dollars at the observed quote cost in both histories. The equal split had a higher daily Sharpe than the S&P-only model on both feeds. In the Vantage comparison, the interval for the difference between a {tilt} S&P tilt and equal weights included zero after the smaller cost stress."
+          "{valuead}"
         ],
         "sources": [
           "NBM"
-        ]
+        ],
+        "chapter": "The idea",
+        "paper": true,
+        "detail": [
+          "{valueae}",
+          "Imagine independent half-hour moves of similar variance. After four steps the variance is four times as large, but the standard deviation only doubles. We use that square-root relationship as a starting point. Actual returns can be dependent, and average true range (ATR) is only a proxy for dispersion.",
+          "{valueaf}"
+        ],
+        "label": "The paper’s rule and our square-root formula",
+        "fold": false,
+        "figure": "noise-band-momentum-entry.svg",
+        "alt": "The same move matters more early in the day",
+        "caption": "{valueag}"
       },
       {
-        "heading": "Paired account model",
+        "heading": "From a signal to an exit",
         "paragraphs": [
-          "Each supported stretch starts flat with {reset} and targets {risk} aggregate nominal risk. The dollar totals sum separate segments. The drawdown row gives the maximum of the retained within-segment marked drawdowns.",
-          "The Vantage sample begins {vstart} and ends {vend}. The Exness attempt spans {estart} to {eend}, with the first supported date on {efirst}. The Exness panel uses Exness quotes under the Vantage monetary assumptions. Unusually frequent zero spreads in the SP feed limit what this comparison can say about executable costs. Both histories share market regimes and the same account model."
+          "{valueah}"
         ],
         "sources": [
           "NBM"
         ],
+        "detail": [
+          "{valueai}",
+          "{valueaj}"
+        ],
+        "label": "How to calculate ATR and a worked example",
+        "fold": false,
+        "table": {
+          "heading": [
+            "Decision",
+            "Frozen rule"
+          ],
+          "rows": [
+            [
+              "Initial protection",
+              "{valueak}"
+            ],
+            [
+              "{valueal}",
+              "Trail two ATR behind the best qualifying price"
+            ],
+            [
+              "Stop updates",
+              "{valueam}"
+            ],
+            [
+              "Maximum hold",
+              "{valuean}"
+            ],
+            [
+              "Time exit",
+              "{valueao}"
+            ],
+            [
+              "Primary cost",
+              "Recorded bid and ask plus one index point per round trip"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Did the gains continue after the split?",
+        "paragraphs": [
+          "{valueap}"
+        ],
+        "sources": [
+          "NBM"
+        ],
+        "chapter": "Performance",
+        "detail": [
+          "Returns are added before rounding. The vertical marker shows the first calendar day of the later test. Monthly totals hide fluctuations within each month."
+        ],
+        "label": "Returns by period and how to read the line",
+        "fold": true,
+        "table": {
+          "heading": [
+            "Result in R",
+            "Discovery",
+            "Out of sample",
+            "Total"
+          ],
+          "rows": [
+            [
+              "{valueaq}",
+              "{valuear}",
+              "{valueas}",
+              "{valueat}"
+            ]
+          ]
+        },
+        "figure": "nasdaq-history.svg",
+        "alt": "Noise Band Momentum  /  Cumulative R",
+        "caption": "{valueau}"
+      },
+      {
+        "heading": "The first backtest barely had a signal to test",
+        "paragraphs": [
+          "{valueav}"
+        ],
+        "sources": [
+          "NBM"
+        ],
+        "chapter": "{valueaw}",
+        "detail": [
+          "{valueax}",
+          "{valueay}",
+          "The discovery years include both weak and strong periods. The next chart counts individual completed trades, so it includes known exits on partially observed days. That distinction explains why its annual returns add to more than the primary result."
+        ],
+        "label": "Data repairs, missing quotes and exclusions",
+        "fold": false,
+        "figure": "noise-band-momentum-years.svg",
+        "alt": "Two losing years in the original Nasdaq sample",
+        "caption": "{valueaz}"
+      },
+      {
+        "heading": "Did the unchanged rule keep working?",
+        "paragraphs": [
+          "{valueba}"
+        ],
+        "sources": [
+          "NBM"
+        ],
+        "chapter": "{valuebb}",
+        "detail": [
+          "{valuebc}",
+          "{valuebd}"
+        ],
+        "label": "Sample history, resolved trades and complete dates",
+        "fold": true,
+        "table": {
+          "heading": [
+            "{valuebe}",
+            "Discovery",
+            "Later"
+          ],
+          "rows": [
+            [
+              "Scheduled dates",
+              "{valuebf}",
+              "{valuebg}"
+            ],
+            [
+              "Fully supported dates",
+              "{valuebh}",
+              "{valuebi}"
+            ],
+            [
+              "Supported-date result",
+              "{valuebj}",
+              "{valuebk}"
+            ],
+            [
+              "Mean per supported date",
+              "{valuebl}",
+              "{valuebm}"
+            ],
+            [
+              "Resolved trades",
+              "{valuebn}",
+              "{valuebo}"
+            ],
+            [
+              "Censored trades",
+              "{valuebp}",
+              "{valuebq}"
+            ],
+            [
+              "Resolved-trade result",
+              "{valuebr}",
+              "{valuebs}"
+            ],
+            [
+              "Profit factor per trade",
+              "{valuebt}",
+              "{valuebu}"
+            ],
+            [
+              "Win rate",
+              "{valuebv}",
+              "{valuebw}"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Two totals for the same backtest",
+        "paragraphs": [
+          "{valuebx}"
+        ],
+        "sources": [
+          "NBM"
+        ],
+        "detail": [
+          "{valueby}",
+          "We can sum returns across supported periods. We cannot tell how much an uninterrupted account would have lost during a gap. That is why a chart joining those periods into a continuous account balance would be misleading."
+        ],
+        "label": "Why incomplete days matter",
+        "fold": false
+      },
+      {
+        "heading": "Did the signal beat the placebos?",
+        "paragraphs": [
+          "{valuebz}"
+        ],
+        "sources": [
+          "NBM"
+        ],
+        "chapter": "After the split · Retrospective checks",
+        "detail": [
+          "{valueca}",
+          "{valuecb}"
+        ],
+        "label": "Placebos, signal permutations and sign randomization",
+        "fold": false
+      },
+      {
+        "heading": "Would annual refitting help?",
+        "paragraphs": [
+          "We chose new settings using past data, then tested them on the next year. The refitted version won twice in five attempts. Delaying entries by one second did much more damage."
+        ],
+        "sources": [
+          "NBM"
+        ],
+        "detail": [
+          "{valuecc}",
+          "{valuecd}"
+        ],
+        "label": "Walk-forward design, parameters and cost assumptions",
+        "fold": false,
+        "figure": "noise-band-momentum-timing.svg",
+        "alt": "Refitting and execution delay answer different questions",
+        "caption": "The upper pair covers five walk-forward comparisons. The lower pair measures a one-second delay on the full matched replay. The two experiments use different support and costs."
+      },
+      {
+        "heading": "Did we pick lucky settings?",
+        "paragraphs": [
+          "{valuece}"
+        ],
+        "sources": [
+          "NBM"
+        ],
+        "detail": [
+          "{valuecf}",
+          "{valuecg}",
+          "{valuech}"
+        ],
+        "label": "PBO, DSR and a Monte Carlo test across nine settings",
+        "fold": true,
+        "table": {
+          "heading": [
+            "Added cost",
+            "Annualized Sharpe",
+            "DSR, nine settings",
+            "Alternative DSR"
+          ],
+          "rows": [
+            [
+              "{valueci}",
+              "{valuecj}",
+              "{valueck}",
+              "{valuecl}"
+            ],
+            [
+              "{valuecm}",
+              "{valuecn}",
+              "{valueco}",
+              "{valuecp}"
+            ],
+            [
+              "{valuecq}",
+              "{valuecr}",
+              "{valuecs}",
+              "{valuect}"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What survived when orders had to fit a small account?",
+        "paragraphs": [
+          "{valuecu}"
+        ],
+        "sources": [
+          "NBM"
+        ],
+        "chapter": "Portfolio follow-up · Overlapping history",
+        "detail": [
+          "{valuecv}",
+          "{valuecw}",
+          "{valuecx}",
+          "{valuecy}"
+        ],
+        "label": "Account resets, quote sources and full portfolio results",
+        "fold": true,
         "table": {
           "heading": [
             "Comparison",
@@ -465,324 +1402,805 @@ STUDIES = json.loads(r"""{
           "rows": [
             [
               "Period",
-              "{cellap}",
-              "{cellaq}"
+              "{valuecz}",
+              "{valueda}"
             ],
             [
               "Supported / scheduled",
-              "{cellar}",
-              "{cellas}"
+              "{valuedb}",
+              "{valuedc}"
             ],
             [
               "Reset segments",
-              "{cellat}",
-              "{cellau}"
+              "{valuedd}",
+              "{valuede}"
             ],
             [
               "Reported maximum segment drawdown (marked)",
-              "{cellav}",
-              "{cellaw}"
+              "{valuedf}",
+              "{valuedg}"
             ],
             [
               "Closes",
-              "{cellax}",
-              "{cellay}"
+              "{valuedh}",
+              "{valuedi}"
             ],
             [
               "Win rate (%)",
-              "{cellaz}",
-              "{cellba}"
+              "{valuedj}",
+              "{valuedk}"
             ],
             [
               "Cash profit factor",
-              "{cellbb}",
-              "{cellbc}"
+              "{valuedl}",
+              "{valuedm}"
             ],
             [
               "Observed quotes · USD",
-              "{cellbd}",
-              "{cellbe}"
+              "{valuedn}",
+              "{valuedo}"
             ],
             [
               "Observed quotes · Sharpe",
-              "{cellbf}",
-              "{cellbg}"
+              "{valuedp}",
+              "{valuedq}"
             ],
             [
-              "{cellbh}",
-              "{cellbi}",
-              "{cellbj}"
+              "{valuedr}",
+              "{valueds}",
+              "{valuedt}"
             ],
             [
-              "{cellbk}",
-              "{cellbl}",
-              "{cellbm}"
+              "{valuedu}",
+              "{valuedv}",
+              "{valuedw}"
             ],
             [
-              "{cellbn}",
-              "{cellbo}",
-              "{cellbp}"
+              "{valuedx}",
+              "{valuedy}",
+              "{valuedz}"
             ],
             [
-              "{cellbq}",
-              "{cellbr}",
-              "{cellbs}"
+              "{valueea}",
+              "{valueeb}",
+              "{valueec}"
             ],
             [
-              "{cellbt}",
-              "{cellbu}",
-              "{cellbv}"
+              "{valueed}",
+              "{valueee}",
+              "{valueef}"
             ]
-          ],
-          "compact": true
+          ]
         },
+        "primary_results": true,
         "figure": "noise-band-momentum.svg",
         "alt": "Modeled USD across reset segments",
-        "caption": "Bars show the table totals for each sample. Compare like periods and cost assumptions."
+        "caption": "{valueeg}"
       },
       {
-        "heading": "Costs and selection",
+        "heading": "Where the evidence stops",
         "paragraphs": [
-          "The base model uses bid and ask prices with no additional booked commission. Cash profit factor divides winning dollars by absolute losing dollars. Sharpe divides mean daily modeled profit by its sample standard deviation over supported dates and multiplies by the square root of {annual}. The stress test deducts a fraction of each opening trade's actual dollar risk from the saved closing cash result. Fills, lots and admission stay fixed. At the higher debit, removing the largest five stressed winners leaves both samples negative.",
-          "Retrospective diagnostics tested the known band and volatility grid and the separate allocation family. Results varied with the scoring objective, block length and deflation assumptions. The wider discovery search remains only partly known. These data have been used for selection or diagnostics.",
-          "The separate Tester Lite report contains {lite} trades and uses a different starting equity and risk model. Standalone legs, ideal fixed-dollar controls and runtime sizing are separate records. The replay target cannot be used to interpret runtime leverage or demo and live performance."
+          "The signal held up better than the case for tuning it. The next test should measure what orders actually cost in the second after a signal, including rejected orders."
         ],
         "sources": [
           "NBM"
-        ]
+        ],
+        "chapter": "Verdict",
+        "detail": [
+          "The Nasdaq signal persisted in the later period. The portfolio could lose its entire modeled surplus to a combination of higher costs and a few missed winners. A useful next measurement would compare the recorded signal price with actual executable quotes one second later, including rejected orders.",
+          "{valueeh}"
+        ],
+        "label": "Return conventions and limits of the replay",
+        "fold": false
       }
     ],
-    "title": "Noise Band Momentum",
+    "title": "How far does the Nasdaq have to move before we follow it?",
     "cover": "noise-band-momentum.svg",
     "cover_alt": "Modeled USD across reset segments",
     "technical": "studies/noise-band-momentum.md",
     "data": "data/noise-band-momentum-public.json",
     "facts": {
-      "tilt": {
-        "value": "70%",
+      "valueaa": {
+        "value": "Zarattini, Aziz and Barbon (2024), Beat the Market: An Effective Intraday Momentum Strategy for S&P500 ETF (SPY), SSRN 4824172.",
         "source": "NBM"
       },
-      "factor": {
-        "value": "1.4",
+      "valueab": {
+        "value": "Nasdaq technical record, revision 3. Corrected replay V003 and robustness study RB001 cover support, annual returns, controls, delays and walk-forward selection.",
         "source": "NBM"
       },
-      "period": {
-        "value": "14",
+      "valueac": {
+        "value": "D003 synchronized portfolio replays. Retained account ledgers supply cash outcomes. Segment reports supply marked drawdown. The nine-setting review supplies selection diagnostics. The supported-date ledger supplies the Nasdaq curve.",
         "source": "NBM"
       },
-      "version": {
-        "value": "D003",
+      "valuead": {
+        "value": "Zarattini, Aziz and Barbon asked how far the S&P 500 ETF normally moves by each time of day. We adapted that idea for the Nasdaq-100. Our threshold doubles when four times as much time has passed.",
         "source": "NBM"
       },
-      "sp": {
-        "value": "500",
+      "valueae": {
+        "value": "Zarattini, Aziz and Barbon’s study of the S&P 500 ETF asked how far price usually travels by a given time of day. Their band uses absolute moves at the same clock time over the preceding 14 sessions and accounts for the overnight gap. We borrowed the question and tested a different volatility measure on a Nasdaq-100 contract for difference.",
         "source": "NBM"
       },
-      "nas": {
-        "value": "100",
+      "valueaf": {
+        "value": "At checkpoint K, subtract the pre-open bid close from the latest completed bid close and divide by ATR. Buy above +1.4 × √K and sell below −1.4 × √K. Round the boundary to the nearest 0.05 ATR before comparing. A close exactly on the line does nothing.",
         "source": "NBM"
       },
-      "annual": {
-        "value": "252",
+      "valueag": {
+        "value": "Illustration with a fixed reference and volatility. At checkpoint four the upper boundary is 2.80 ATR. The blue close at 3.10 qualifies. Later points illustrate the signal only.",
         "source": "NBM"
       },
-      "reset": {
-        "value": "USD 10,000",
+      "valueah": {
+        "value": "At each half-hour close, compare the move since before the open with recent volatility, measured by average true range (ATR). Buy above the band or sell below it. At the fourth check, the move must exceed 2.8 ATR.",
         "source": "NBM"
       },
-      "risk": {
-        "value": "0.20%",
+      "valueai": {
+        "value": "The regular New York cash session provides eleven decision points. At each one we count back K bars from the completed bar to obtain the reference. We use bars that actually exist, including overnight history when estimating volatility. True range is the largest of the high minus low and the absolute distances from each extreme to the previous close. ATR is the simple average of the last 14 completed true ranges.",
         "source": "NBM"
       },
-      "vstart": {
-        "value": "March 28, 2022",
+      "valueaj": {
+        "value": "For example, with a reference of 15,000 and ATR of 20 points, the fourth boundary sits 56 points away. A close of 15,062 qualifies. The buy pays the ask, so its initial 40-point risk is measured from the entry price. A short enters at the bid. We use the opposite side to exit.",
         "source": "NBM"
       },
-      "vend": {
-        "value": "December 4, 2026",
+      "valueak": {
+        "value": "Two ATR, the raw distance defining 1R",
         "source": "NBM"
       },
-      "estart": {
-        "value": "January 2, 2020",
+      "valueal": {
+        "value": "Once ahead by 1R",
         "source": "NBM"
       },
-      "eend": {
-        "value": "October 23, 2026",
+      "valueam": {
+        "value": "At least 300 seconds apart",
         "source": "NBM"
       },
-      "efirst": {
-        "value": "January 30, 2020",
+      "valuean": {
+        "value": "20 actual half-hour bars",
         "source": "NBM"
       },
-      "lite": {
-        "value": "1,168",
+      "valueao": {
+        "value": "90 seconds before the cash close, adjusted for short sessions",
         "source": "NBM"
       },
-      "cellap": {
+      "valueap": {
+        "value": "The Nasdaq rule earned 67.78R in discovery. It added 31.69R from January 1, 2025 through July 2026, taking the total to 99.46R before rounding the separate periods.",
+        "source": "NBM"
+      },
+      "valueaq": {
+        "value": "Nasdaq-100, spread plus one point",
+        "source": "NBM"
+      },
+      "valuear": {
+        "value": "+67.78",
+        "source": "NBM"
+      },
+      "valueas": {
+        "value": "+31.69",
+        "source": "NBM"
+      },
+      "valueat": {
+        "value": "+99.46",
+        "source": "NBM"
+      },
+      "valueau": {
+        "value": "January 2020 to July 2026. The curve sums returns on 1,598 fully supported dates. It excludes unknown outcomes and keeps valid no-trade days at zero. This is the original signal test, separate from the two-index account replay.",
+        "source": "NBM"
+      },
+      "valueav": {
+        "value": "Our first implementation had enough price history to calculate volatility at just four of 2,756 checkpoints in 2022. We corrected the history before evaluating the signal. Two discovery years still lost money.",
+        "source": "NBM"
+      },
+      "valueaw": {
+        "value": "In sample · 2020 to 2024",
+        "source": "NBM"
+      },
+      "valueax": {
+        "value": "In 2022 the initial reconstruction had a valid volatility estimate at only four of 2,756 checkpoints. The current bar could be present while the indicator lacked the preceding bars. We corrected the history used to warm the indicator. We also found instances where the platform received a quote but its configured session rejected trading. The corrected replay assumes permission during the research session.",
+        "source": "NBM"
+      },
+      "valueay": {
+        "value": "We read 79 monthly Exness USTEC2 archives containing about 198 million observations. We require an executable quote within five seconds at the cutoff. A gap over 60 seconds while exposed leaves the path unresolved. Of 1,653 scheduled dates across both periods, 18 predate the feed, 11 have no cash quotes and 26 are censored. A supported day with no trade adds zero. An unknown outcome stays unknown.",
+        "source": "NBM"
+      },
+      "valueaz": {
+        "value": "The feed begins on January 29, 2020. The year 2025 starts the later sample. Only the first seven months of 2026 are included.",
+        "source": "NBM"
+      },
+      "valueba": {
+        "value": "Average profit per usable day rose from 0.0559R to 0.0821R. The win rate hardly changed. The size of the wins relative to the losses made the difference.",
+        "source": "NBM"
+      },
+      "valuebb": {
+        "value": "Out of sample · January 2025 to July 2026",
+        "source": "NBM"
+      },
+      "valuebc": {
+        "value": "Yes, within this historical model. The mean rose from 0.0559R to 0.0821R per supported date. The win rate barely moved. The ratio of gross winning R to gross losing R improved, so the payoff distribution mattered more than the proportion of winners.",
+        "source": "NBM"
+      },
+      "valuebd": {
+        "value": "We originally reserved the later history. It was opened on November 16, 2026. We have since used it for diagnostics. A higher mean in the second column alone cannot establish that the underlying effect grew.",
+        "source": "NBM"
+      },
+      "valuebe": {
+        "value": "Nasdaq-100",
+        "source": "NBM"
+      },
+      "valuebf": {
+        "value": "1,258",
+        "source": "NBM"
+      },
+      "valuebg": {
+        "value": "395",
+        "source": "NBM"
+      },
+      "valuebh": {
+        "value": "1,212",
+        "source": "NBM"
+      },
+      "valuebi": {
+        "value": "386",
+        "source": "NBM"
+      },
+      "valuebj": {
+        "value": "+67.78R",
+        "source": "NBM"
+      },
+      "valuebk": {
+        "value": "+31.69R",
+        "source": "NBM"
+      },
+      "valuebl": {
+        "value": "+0.0559R",
+        "source": "NBM"
+      },
+      "valuebm": {
+        "value": "+0.0821R",
+        "source": "NBM"
+      },
+      "valuebn": {
+        "value": "857",
+        "source": "NBM"
+      },
+      "valuebo": {
+        "value": "282",
+        "source": "NBM"
+      },
+      "valuebp": {
+        "value": "25",
+        "source": "NBM"
+      },
+      "valuebq": {
+        "value": "1",
+        "source": "NBM"
+      },
+      "valuebr": {
+        "value": "+76.43R",
+        "source": "NBM"
+      },
+      "valuebs": {
+        "value": "+31.69R",
+        "source": "NBM"
+      },
+      "valuebt": {
+        "value": "1.203",
+        "source": "NBM"
+      },
+      "valuebu": {
+        "value": "1.299",
+        "source": "NBM"
+      },
+      "valuebv": {
+        "value": "51.11%",
+        "source": "NBM"
+      },
+      "valuebw": {
+        "value": "51.42%",
+        "source": "NBM"
+      },
+      "valuebx": {
+        "value": "Adding every known exit gives +108.11R. Restricting the calculation to days we can fully reconstruct gives +99.46R. We use the second figure to compare signals.",
+        "source": "NBM"
+      },
+      "valueby": {
+        "value": "Across all 1,139 completed trades the total was +108.11R. Known exits on days with an unresolved path contributed +8.65R. Leaving those days out gives +99.46R for the primary comparison, computed before rounding. The five best months contributed +49.98R. The other months together earned +49.48R.",
+        "source": "NBM"
+      },
+      "valuebz": {
+        "value": "The rule beat all 1,000 random direction controls and 999 of 1,000 random entry schedules. Moving the checkpoints gave no clear winner. Following the move looks more convincing than trading at these exact minutes.",
+        "source": "NBM"
+      },
+      "valueca": {
+        "value": "Each placebo used dates available to both rules. Reversing direction also hurt. The permutation test shuffled the order of signals. Only 74.16% of dates were usable across every shuffle, below the required 90%. The test was inconclusive.",
+        "source": "NBM"
+      },
+      "valuecb": {
+        "value": "We also flipped the signs of entire blocks of returns 40,000 times per block length. Under the assumption that either sign was equally likely, the one-sided tail fractions were 0.315% for five-date blocks and 0.275% for twenty. These checks use history already examined during development.",
+        "source": "NBM"
+      },
+      "valuecc": {
+        "value": "We tried nine combinations of band width and ATR length on an expanding training window. Each time we took the training winner into the following held year and scored it against the original rule on common dates. All five rounds chose a multiplier of 1.6 and a 12-bar ATR. The refitted version won only two of five rounds at the two-point cost.",
+        "source": "NBM"
+      },
+      "valuecd": {
+        "value": "Execution timing mattered more. In a separate one-point comparison on matching dates, waiting one second to enter reduced the result by 32.72R. A delayed order can pay a worse price precisely when a fast move triggers the signal.",
+        "source": "NBM"
+      },
+      "valuece": {
+        "value": "Using the original scoring rule, the best settings in one half of the data fell below the median in the other half about 70% of the time (PBO). Ranking by Sharpe cut that figure to 20%.",
+        "source": "NBM"
+      },
+      "valuecf": {
+        "value": "For the Probability of Backtest Overfitting (PBO) check we compared nine band and ATR combinations on 1,591 shared dates. Each of 924 splits used six of twelve blocks for selection and the other six for evaluation. With two extra points of cost, the original return score penalized lost dates. Its winner fell below the median in 644 splits (69.70%). Sharpe ranking gave 188 (20.35%). The splits overlap.",
+        "source": "NBM"
+      },
+      "valuecg": {
+        "value": "The Deflated Sharpe Ratio (DSR) compares the frozen signal with a hurdle for trying nine settings. Using the observed spread of Sharpe ratios gave 96.08% at two points. Assuming independent daily observations to estimate uncertainty gave 73.03%. The settings were highly correlated, and the original search may have been larger.",
+        "source": "NBM"
+      },
+      "valuech": {
+        "value": "For the Monte Carlo check we removed each setting’s mean return and sampled the same blocks across all nine. In 20,000 draws per block length, how often did the best simulated Sharpe reach the actual frozen rule’s Sharpe? Across 5, 20 and 60 sessions the frequencies ranged from 2.01% to 3.26% at two points and from 6.38% to 8.30% at three. These are results under a specified zero-mean model.",
+        "source": "NBM"
+      },
+      "valueci": {
+        "value": "1 point",
+        "source": "NBM"
+      },
+      "valuecj": {
+        "value": "1.002",
+        "source": "NBM"
+      },
+      "valueck": {
+        "value": "98.75%",
+        "source": "NBM"
+      },
+      "valuecl": {
+        "value": "84.98%",
+        "source": "NBM"
+      },
+      "valuecm": {
+        "value": "2 points",
+        "source": "NBM"
+      },
+      "valuecn": {
+        "value": "0.842",
+        "source": "NBM"
+      },
+      "valueco": {
+        "value": "96.08%",
+        "source": "NBM"
+      },
+      "valuecp": {
+        "value": "73.03%",
+        "source": "NBM"
+      },
+      "valuecq": {
+        "value": "3 points",
+        "source": "NBM"
+      },
+      "valuecr": {
+        "value": "0.682",
+        "source": "NBM"
+      },
+      "valuecs": {
+        "value": "90.05%",
+        "source": "NBM"
+      },
+      "valuect": {
+        "value": "57.82%",
+        "source": "NBM"
+      },
+      "valuecu": {
+        "value": "We then split risk equally between the S&P 500 and Nasdaq-100. After a 0.10R charge per close, missing the five best wins turned both quote histories negative. Each stretch restarted at $10,000. The Nasdaq curve above uses a single index.",
+        "source": "NBM"
+      },
+      "valuecv": {
+        "value": "We paired the S&P 500 and Nasdaq-100 with half the nominal risk assigned to each. This later experiment, D003, asks whether a portfolio can implement the signal with minimum lot sizes. It reuses earlier dates. Each supported stretch starts flat with USD 10,000 and targets 0.20% combined nominal risk. Rounding can leave the legs with different actual cash risk.",
+        "source": "NBM"
+      },
+      "valuecw": {
+        "value": "Vantage runs from March 28, 2022 to December 4, 2026. The Exness attempt runs from January 2, 2020 to October 23, 2026, with first support on January 30. The second replay projects Vantage monetary terms onto Exness quotes. The histories differ in length, and unusually frequent zero spreads on the S&P feed make the base costs uncertain.",
+        "source": "NBM"
+      },
+      "valuecx": {
+        "value": "S&P alone made the most modeled dollars among five allocations at observed prices. Equal weights produced a higher daily Sharpe than S&P alone on both feeds. On Vantage, the interval comparing a 70% S&P tilt with equal weights still included zero at the smaller stress.",
+        "source": "NBM"
+      },
+      "valuecy": {
+        "value": "In the separate five-allocation test at +0.05R, strict Sharpe PBO was 43.40% on Vantage and 35.71% on Exness quotes. The equal split’s five-trial DSR was 89.80% and 93.32%, respectively. The feeds share market history.",
+        "source": "NBM"
+      },
+      "valuecz": {
         "value": "Mar 2022–Dec 2026",
         "source": "NBM"
       },
-      "cellaq": {
+      "valueda": {
         "value": "Jan 2020–Oct 2026",
         "source": "NBM"
       },
-      "cellar": {
+      "valuedb": {
         "value": "1,142 / 1,178",
         "source": "NBM"
       },
-      "cellas": {
+      "valuedc": {
         "value": "1,598 / 1,712",
         "source": "NBM"
       },
-      "cellat": {
+      "valuedd": {
         "value": "34",
         "source": "NBM"
       },
-      "cellau": {
+      "valuede": {
         "value": "79",
         "source": "NBM"
       },
-      "cellav": {
+      "valuedf": {
         "value": "1.18%",
         "source": "NBM"
       },
-      "cellaw": {
+      "valuedg": {
         "value": "1.51%",
         "source": "NBM"
       },
-      "cellax": {
+      "valuedh": {
         "value": "1,193",
         "source": "NBM"
       },
-      "cellay": {
+      "valuedi": {
         "value": "1,649",
         "source": "NBM"
       },
-      "cellaz": {
+      "valuedj": {
         "value": "50.38",
         "source": "NBM"
       },
-      "cellba": {
+      "valuedk": {
         "value": "51.79",
         "source": "NBM"
       },
-      "cellbb": {
+      "valuedl": {
         "value": "1.272",
         "source": "NBM"
       },
-      "cellbc": {
+      "valuedm": {
         "value": "1.277",
         "source": "NBM"
       },
-      "cellbd": {
+      "valuedn": {
         "value": "+1,156.41",
         "source": "NBM"
       },
-      "cellbe": {
+      "valuedo": {
         "value": "+1,610.75",
         "source": "NBM"
       },
-      "cellbf": {
+      "valuedp": {
         "value": "1.236",
         "source": "NBM"
       },
-      "cellbg": {
+      "valuedq": {
         "value": "1.267",
         "source": "NBM"
       },
-      "cellbh": {
+      "valuedr": {
         "value": "+0.05R · USD",
         "source": "NBM"
       },
-      "cellbi": {
+      "valueds": {
         "value": "+653.13",
         "source": "NBM"
       },
-      "cellbj": {
+      "valuedt": {
         "value": "+919.17",
         "source": "NBM"
       },
-      "cellbk": {
+      "valuedu": {
         "value": "+0.05R · Sharpe",
         "source": "NBM"
       },
-      "cellbl": {
+      "valuedv": {
         "value": "0.701",
         "source": "NBM"
       },
-      "cellbm": {
+      "valuedw": {
         "value": "0.726",
         "source": "NBM"
       },
-      "cellbn": {
+      "valuedx": {
         "value": "+0.10R · USD",
         "source": "NBM"
       },
-      "cellbo": {
+      "valuedy": {
         "value": "+149.86",
         "source": "NBM"
       },
-      "cellbp": {
+      "valuedz": {
         "value": "+227.59",
         "source": "NBM"
       },
-      "cellbq": {
+      "valueea": {
         "value": "+0.10R · Sharpe",
         "source": "NBM"
       },
-      "cellbr": {
+      "valueeb": {
         "value": "0.161",
         "source": "NBM"
       },
-      "cellbs": {
+      "valueec": {
         "value": "0.181",
         "source": "NBM"
       },
-      "cellbt": {
+      "valueed": {
         "value": "+0.10R · USD excluding top five stressed wins",
         "source": "NBM"
       },
-      "cellbu": {
+      "valueee": {
         "value": "-81.49",
         "source": "NBM"
       },
-      "cellbv": {
+      "valueef": {
         "value": "-25.28",
+        "source": "NBM"
+      },
+      "valueeg": {
+        "value": "Each extra debit is a fraction of initial dollar risk per close. Holding orders fixed, the 0.10R charge plus removal of the five largest remaining wins leaves both totals negative.",
+        "source": "NBM"
+      },
+      "valueeh": {
+        "value": "The standalone replay and walk-forward reports use normalized returns. The paired account ledgers use cash gains divided by absolute cash losses for profit factor. Daily Sharpe uses the mean divided by the sample standard deviation times √252. No additional commission is booked in the base case. Cash totals sum reset segments. Drawdown is the largest reported within-segment marked loss. The separate platform simulation uses different capital and risk settings.",
         "source": "NBM"
       }
     },
     "verification": [
-      "Sources: synchronized Vantage and Exness portfolio replays. The ledger review recomputed cash results and cost scenarios from saved fills. It read the largest marked drawdown from each set of segment reports. Neither drawdown describes a continuous account. The standalone test and selection diagnostics come from separate reports.",
-      "These historical models do not establish live returns."
-    ]
+      "{valueaa}",
+      "{valueab}",
+      "{valueac}"
+    ],
+    "expanded": true
   },
   "usdjpy-london-orb": {
-    "name": "London ORB · USDJPY",
+    "name": "London Breakout",
     "topic": "FX session timing",
-    "subtitle": "A reconstruction of a fixed creator-supplied rule followed by a chronological historical evaluation.",
-    "decision": "Keep the original rule as the research comparator. Stressed returns and concentration limit the evidence for deployment.",
-    "caveat": "The later sample shares prior USDJPY exposure, and most of its observed-cost profit came from the ten best trades.",
+    "subtitle": "A simple USDJPY rule gives the market one hour to break out and the rest of the London day to keep going. There is no profit target.",
+    "decision": "{valueaa}",
+    "caveat": "A few large wins carry most of the later return. Higher costs weaken the statistical evidence.",
     "sections": [
       {
-        "heading": "Original rule and reconstruction",
+        "heading": "A one-hour window in London",
         "paragraphs": [
-          "The starting point was TradingSteady’s video “I Backtested the London Breakout Strategy – Here’s What Worked”, which presented the fixed USDJPY London breakout. The reconstruction froze the creator's chosen schedule and protective stop. Exact trigger comparisons, zero latency and quote-side fills were engineering conventions.",
-          "Build the Bid range from six to nine in London local time, with historical daylight saving transitions. Enter on the first strict Bid break before ten, buying at Ask or selling at Bid. Use the opposite range edge as the stop and the first available exit quote at or after {exit} London time if the stop has not fired.",
-          "Discovery ({first}) covers {disc}. The chronological comparison ({second}) covers {later}, with the first admitted session on {admitted}. Each London date starts flat. R measures the original executable fill-to-stop distance. Profit factor divides positive net R by absolute negative net R. Drawdown uses closed daily results and excludes open-position losses. Flat no-breakout dates count in daily expectancy. Dates without enough coverage are excluded under the contract."
+          "{valueac}",
+          "{valuead}"
         ],
         "sources": [
           "LORB"
-        ]
+        ],
+        "chapter": "The trade",
+        "figure": "usdjpy-london-orb-entry.svg",
+        "alt": "The morning range sets the risk on both sides",
+        "caption": "Illustrative long trade. The trigger uses the first qualifying quote, without waiting for the candle to close. If neither edge breaks in the entry hour, the day finishes flat."
       },
       {
-        "heading": "Discovery and later test",
+        "heading": "How much came after the split?",
         "paragraphs": [
-          "The main model uses observed Bid and Ask and a commission of {fee} per {volume} units per side. The stress combines a {spread} counterfactual fixed spread, the same commission and {extra} extra round-trip slippage.",
-          "Zero spread appears at {zeros} later-sample entries, making the fixed-spread panel important. The ten largest winners accounted for {share} of later net R. Removing them measures concentration. It does not simulate a tradable filter. The stressed later interval includes zero."
+          "{valueae}"
         ],
         "sources": [
           "LORB"
         ],
+        "chapter": "Performance",
+        "detail": [
+          "Returns are added before rounding. The vertical marker shows the first calendar day of the later test. Monthly totals hide fluctuations within each month."
+        ],
+        "label": "Returns by period and how to read the line",
+        "fold": true,
+        "table": {
+          "heading": [
+            "Result in R",
+            "Discovery",
+            "Out of sample",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Recorded spread and commission",
+              "{valueaf}",
+              "{valueag}",
+              "{valueah}"
+            ],
+            [
+              "Fixed spread, commission and slippage",
+              "{valueai}",
+              "{valueaj}",
+              "{valueak}"
+            ]
+          ]
+        },
+        "figure": "london-history.svg",
+        "alt": "London Breakout  /  Cumulative R",
+        "caption": "{valueal}"
+      },
+      {
+        "heading": "Which days count?",
+        "paragraphs": [
+          "{valueam}"
+        ],
+        "sources": [
+          "LORB"
+        ],
+        "chapter": "{valuean}",
+        "detail": [
+          "Each London date starts hypothetically flat. Before scoring a trade we check whether Exness Raw Spread quotes can support that day’s range, entry and exit rules. This gives the return on an eligible day. It leaves continuous account exposure during outages unanswered.",
+          "{valueao}",
+          "{valueap}"
+        ],
+        "label": "Coverage, commissions and the denominator",
+        "fold": false
+      },
+      {
+        "heading": "Did the same clock still work?",
+        "paragraphs": [
+          "{valueaq}"
+        ],
+        "sources": [
+          "LORB"
+        ],
+        "chapter": "{valuear}",
+        "detail": [
+          "{valueas}",
+          "{valueat}"
+        ],
+        "label": "Dates, exposure and annual breakdown",
+        "fold": false
+      },
+      {
+        "heading": "What if spreads were wider?",
+        "paragraphs": [
+          "{valueau}"
+        ],
+        "sources": [
+          "LORB"
+        ],
+        "detail": [
+          "{valueav}",
+          "{valueaw}"
+        ],
+        "label": "{valueax}",
+        "fold": false,
+        "table": {
+          "heading": [
+            "Cost model",
+            "Discovery",
+            "Later"
+          ],
+          "rows": [
+            [
+              "Recorded spread and commission",
+              "{valueay}",
+              "{valueaz}"
+            ],
+            [
+              "Fixed spread and commission",
+              "{valueba}",
+              "{valuebb}"
+            ],
+            [
+              "Fixed spread, commission and extra slippage",
+              "{valuebc}",
+              "{valuebd}"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "How many winners carried the result?",
+        "paragraphs": [
+          "{valuebe}",
+          "A trader cannot identify those winners in advance. This exercise measures how sensitive the history is to missing a handful of moves. It also explains why capping profits would change the strategy enough to require its own test."
+        ],
+        "sources": [
+          "LORB"
+        ],
+        "figure": "usdjpy-london-orb-tail.svg",
+        "alt": "The later result depends on a small number of trades",
+        "caption": "{valuebf}"
+      },
+      {
+        "heading": "Could we have picked a better hour?",
+        "paragraphs": [
+          "{valuebg}"
+        ],
+        "sources": [
+          "LORB"
+        ],
+        "chapter": "After the split · Schedule sensitivity",
+        "detail": [
+          "{valuebh}",
+          "{valuebi}",
+          "{valuebj}"
+        ],
+        "label": "Probability of Backtest Overfitting (PBO) and split results",
+        "fold": true,
+        "table": {
+          "heading": [
+            "Training winner on complementary dates",
+            "Recorded + commission",
+            "Combined stress"
+          ],
+          "rows": [
+            [
+              "Median rank or worse",
+              "{valuebk}",
+              "{valuebl}"
+            ],
+            [
+              "Negative mean R",
+              "{valuebm}",
+              "{valuebn}"
+            ],
+            [
+              "Mean R per day in training",
+              "{valuebo}",
+              "{valuebp}"
+            ],
+            [
+              "Mean R per day on remaining dates",
+              "{valuebq}",
+              "{valuebr}"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Sharpe ratios after costs and selection",
+        "paragraphs": [
+          "{valuebs}"
+        ],
+        "sources": [
+          "LORB"
+        ],
+        "detail": [
+          "The Probabilistic Sharpe Ratio (PSR) measures evidence that average return per unit of volatility exceeds zero. It accounts for skewness and unusually large moves. A few extreme wins can still make these estimates unstable.",
+          "{valuebt}"
+        ],
+        "label": "PSR versus DSR and why the dates differ",
+        "fold": true,
+        "table": {
+          "heading": [
+            "Test and sample",
+            "Recorded + commission",
+            "Combined stress"
+          ],
+          "rows": [
+            [
+              "{valuebu}",
+              "{valuebv}",
+              "{valuebw}"
+            ],
+            [
+              "{valuebx}",
+              "{valueby}",
+              "{valuebz}"
+            ],
+            [
+              "{valueca}",
+              "{valuecb}",
+              "{valuecc}"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "The two historical samples side by side",
+        "paragraphs": [
+          "{valuecd}"
+        ],
+        "sources": [
+          "LORB"
+        ],
+        "detail": [
+          "{valuece}",
+          "The table returns to the full eligible samples. Profit factor (PF) divides gains by absolute losses in net R. Drawdown (DD) measures declines in cumulative closed daily returns. Open-position losses can be larger."
+        ],
+        "label": "Full comparison and metric definitions",
+        "fold": true,
         "table": {
           "heading": [
             "Comparison",
@@ -792,237 +2210,412 @@ STUDIES = json.loads(r"""{
           "rows": [
             [
               "Admitted / weekdays",
-              "{cellap}",
-              "{cellaq}"
+              "{valuecf}",
+              "{valuecg}"
             ],
             [
               "Closes",
-              "{cellar}",
-              "{cellas}"
+              "{valuech}",
+              "{valueci}"
             ],
             [
               "Win rate (%)",
-              "{cellat}",
-              "{cellau}"
+              "{valuecj}",
+              "{valueck}"
             ],
             [
               "PF",
-              "{cellav}",
-              "{cellaw}"
+              "{valuecl}",
+              "{valuecm}"
             ],
             [
               "Net R",
-              "{cellax}",
-              "{cellay}"
+              "{valuecn}",
+              "{valueco}"
             ],
             [
               "R per admitted day",
-              "{cellaz}",
-              "{cellba}"
+              "{valuecp}",
+              "{valuecq}"
             ],
             [
               "Closed DD (R)",
-              "{cellbb}",
-              "{cellbc}"
+              "{valuecr}",
+              "{valuecs}"
             ],
             [
               "Net R excluding ten largest wins",
-              "{cellbd}",
-              "{cellbe}"
+              "{valuect}",
+              "{valuecu}"
             ],
             [
               "Combined stress · net R",
-              "{cellbf}",
-              "{cellbg}"
+              "{valuecv}",
+              "{valuecw}"
             ],
             [
               "Combined stress · PF",
-              "{cellbh}",
-              "{cellbi}"
+              "{valuecx}",
+              "{valuecy}"
             ],
             [
               "Combined stress · closed DD (R)",
-              "{cellbj}",
-              "{cellbk}"
+              "{valuecz}",
+              "{valueda}"
             ]
-          ],
-          "compact": true
+          ]
         },
+        "primary_results": true,
         "figure": "usdjpy-london-orb.svg",
         "alt": "Modeled net R by historical sample",
-        "caption": "Bars show the table totals for each sample. Compare like periods and cost assumptions."
+        "caption": "The historical comparison and the winner-removal test answer different questions. The last pair uses base costs and excludes the top ten winners in each period."
       },
       {
-        "heading": "What the local search tested",
+        "heading": "What would count as new evidence?",
         "paragraphs": [
-          "The discovery analysis compared {choices} nearby start, end and exit schedules on common dates. Ranking by mean return, the estimated probability of backtest overfitting rose from {pbo} to {stresspbo} under stress. This measures how often the training winner ranked at or below the median on the complementary sample. Split overlap and highly correlated variants limit interpretation.",
-          "Across complementary splits, the original schedule generally beat the schedule selected on the training half. The creator's wider search is unknown. Both chronological samples are spent, and the later dates had prior exposure through other USDJPY work.",
-          "The results describe a historical quote model with assumed costs. Actual account fills, periods of venue unavailability and broker cash economics require separate evidence."
+          "We still need genuinely new dates and real execution costs. A few missed breakouts could change the conclusion."
         ],
         "sources": [
           "LORB"
-        ]
+        ],
+        "chapter": "Verdict",
+        "detail": [
+          "The later period finished positive at both cost levels. The much weaker middle year, the dependence on a few winners and the uncertain stressed mean make execution central to the next test. We would need unseen dates with the clock unchanged, including rejected orders, missed breakouts and realized costs. We have no completed prospective sample to append.",
+          "The reconstruction and chronological evaluation provide the daily and cost ledgers. The interval estimates and local schedule rankings come from separate reports. Financing, actual account access and fills remain unresolved. The monthly curve represents hypothetical trades starting flat each day."
+        ],
+        "label": "What the historical records can establish",
+        "fold": false
       }
     ],
-    "title": "London ORB · USDJPY",
+    "title": "What happens after London breaks the morning range?",
     "cover": "usdjpy-london-orb.svg",
     "cover_alt": "Modeled net R by historical sample",
     "technical": "studies/usdjpy-london-orb.md",
     "data": "data/usdjpy-london-orb-public.json",
     "facts": {
-      "exit": {
-        "value": "18:00",
+      "valueaa": {
+        "value": "Ten trades accounted for nearly all of the later profit. Without them, +59.74R fell to +0.91R.",
         "source": "LORB"
       },
-      "choices": {
-        "value": "27",
+      "valueab": {
+        "value": "C001 discovery and C002 chronological evaluation. Monthly totals and winner-removal scenarios were recalculated from the later cost ledger.",
         "source": "LORB"
       },
-      "pbo": {
-        "value": "39.21%",
+      "valueac": {
+        "value": "From 06:00 up to 09:00 London time, record the highest and lowest bid. From 09:00 up to 10:00 enter once on the first bid strictly outside that range. A touch leaves us flat. A break above buys at the ask. A break below sells at the bid. Historical London daylight saving determines both windows.",
         "source": "LORB"
       },
-      "stresspbo": {
-        "value": "41.52%",
+      "valuead": {
+        "value": "The opposite edge is the stop. We accept the available exit price if the market jumps past it. If the trade survives, close on the first supported quote from 18:00. One R is the distance from the executable entry to the original stop. A small opening range can make an ordinary afternoon move worth several R.",
         "source": "LORB"
       },
-      "first": {
-        "value": "C001",
+      "valueae": {
+        "value": "From January 1, 2024, the rule added 59.74R at recorded prices and 32.42R under higher costs. The two lines show how the cost gap widened over time.",
         "source": "LORB"
       },
-      "second": {
-        "value": "C002",
-        "source": "LORB"
-      },
-      "disc": {
-        "value": "January 29, 2020 to December 29, 2023",
-        "source": "LORB"
-      },
-      "later": {
-        "value": "January 1, 2024 to November 30, 2026",
-        "source": "LORB"
-      },
-      "admitted": {
-        "value": "January 2, 2024",
-        "source": "LORB"
-      },
-      "share": {
-        "value": "98.5%",
-        "source": "LORB"
-      },
-      "fee": {
-        "value": "USD 3.50",
-        "source": "LORB"
-      },
-      "volume": {
-        "value": "100,000",
-        "source": "LORB"
-      },
-      "spread": {
-        "value": "1.2 pip",
-        "source": "LORB"
-      },
-      "extra": {
-        "value": "1 pip",
-        "source": "LORB"
-      },
-      "zeros": {
-        "value": "432 of 436",
-        "source": "LORB"
-      },
-      "cellap": {
-        "value": "963 / 1,023",
-        "source": "LORB"
-      },
-      "cellaq": {
-        "value": "749 / 761",
-        "source": "LORB"
-      },
-      "cellar": {
-        "value": "577",
-        "source": "LORB"
-      },
-      "cellas": {
-        "value": "436",
-        "source": "LORB"
-      },
-      "cellat": {
-        "value": "46.79",
-        "source": "LORB"
-      },
-      "cellau": {
-        "value": "46.33",
-        "source": "LORB"
-      },
-      "cellav": {
-        "value": "1.342",
-        "source": "LORB"
-      },
-      "cellaw": {
-        "value": "1.307",
-        "source": "LORB"
-      },
-      "cellax": {
+      "valueaf": {
         "value": "+92.24",
         "source": "LORB"
       },
-      "cellay": {
+      "valueag": {
         "value": "+59.74",
         "source": "LORB"
       },
-      "cellaz": {
-        "value": "+0.09579",
+      "valueah": {
+        "value": "+151.98",
         "source": "LORB"
       },
-      "cellba": {
-        "value": "+0.07976",
-        "source": "LORB"
-      },
-      "cellbb": {
-        "value": "13.07",
-        "source": "LORB"
-      },
-      "cellbc": {
-        "value": "11.00",
-        "source": "LORB"
-      },
-      "cellbd": {
-        "value": "+25.52",
-        "source": "LORB"
-      },
-      "cellbe": {
-        "value": "+0.91",
-        "source": "LORB"
-      },
-      "cellbf": {
+      "valueai": {
         "value": "+41.87",
         "source": "LORB"
       },
-      "cellbg": {
+      "valueaj": {
         "value": "+32.42",
         "source": "LORB"
       },
-      "cellbh": {
+      "valueak": {
+        "value": "+74.29",
+        "source": "LORB"
+      },
+      "valueal": {
+        "value": "January 2020 to November 2026. Each eligible London day starts flat. Both lines include commission. The stress test uses a fixed 1.2-pip spread and one extra pip of round-trip slippage. The curve excludes open losses.",
+        "source": "LORB"
+      },
+      "valueam": {
+        "value": "We could evaluate 963 weekdays. On 386 the price stayed inside the range during the entry hour. Counting those days at zero, the rule made +0.09579R per day.",
+        "source": "LORB"
+      },
+      "valuean": {
+        "value": "In sample · January 2020 to December 2023",
+        "source": "LORB"
+      },
+      "valueao": {
+        "value": "From January 29, 2020 through December 29, 2023 we admitted 963 of 1,023 weekdays. On 386 of those days the market never broke the range in time. Those zeros belong in the average. The remaining 577 trades earned +92.24R after observed spreads and a modeled commission of USD 3.50 per 100,000 units per side.",
+        "source": "LORB"
+      },
+      "valueap": {
+        "value": "Dividing by trades gives about +0.160R per trade. Dividing by every admitted day gives +0.09579R. The second figure is the more useful one when comparing two schedules that trade at different frequencies.",
+        "source": "LORB"
+      },
+      "valueaq": {
+        "value": "The later test earned +59.74R. Nearly three quarters came in 2024. In 2025 the same rule earned just +1.55R and lost 5.91R under higher costs. Related USDJPY studies had already used some of this history.",
+        "source": "LORB"
+      },
+      "valuear": {
+        "value": "Out of sample · January 2024 to November 2026",
+        "source": "LORB"
+      },
+      "valueas": {
+        "value": "We froze the rule before evaluating January 1, 2024 through November 30, 2026. The first usable date was January 2. Of 761 weekdays, 749 qualified and 313 had no breakout. The win rate barely changed, but mean return fell to +0.07976R per admitted date. Other USDJPY work had already used related history. This is a chronological check with prior exposure.",
+        "source": "LORB"
+      },
+      "valueat": {
+        "value": "The path matters. In 2024 the rule made +44.09R. In 2025 it added only +1.55R at recorded prices and lost 5.91R under higher costs. The first eleven months of 2026 contributed +14.10R in the base case and +2.72R under stress.",
+        "source": "LORB"
+      },
+      "valueau": {
+        "value": "The recorded spread was zero at 432 of 436 entries. Charging a fixed spread and extra slippage still left a profit, but the range of plausible average returns included zero.",
+        "source": "LORB"
+      },
+      "valueav": {
+        "value": "In the later sample, 432 of 436 entry quotes showed zero spread. Observed prices enter the base model directly and assume zero latency. What if a trader consistently paid more? We replaced the recorded spread with a fixed 1.2 pips, kept commission, then added another pip of round-trip slippage.",
+        "source": "LORB"
+      },
+      "valueaw": {
+        "value": "Using 20,000 block draws, we varied the sign of centered daily returns together within 28-calendar-day blocks. This preserves some dependence between nearby dates. The conditional 95% intervals for base mean R per admitted day were [0.02807, 0.16418] in discovery and [0.00703, 0.15268] later. The reported later interval under combined stress includes zero. A positive stressed total alone cannot settle the question.",
+        "source": "LORB"
+      },
+      "valueax": {
+        "value": "20,000 block draws and uncertainty around the mean",
+        "source": "LORB"
+      },
+      "valueay": {
+        "value": "+92.24R",
+        "source": "LORB"
+      },
+      "valueaz": {
+        "value": "+59.74R",
+        "source": "LORB"
+      },
+      "valueba": {
+        "value": "+66.13R",
+        "source": "LORB"
+      },
+      "valuebb": {
+        "value": "+45.40R",
+        "source": "LORB"
+      },
+      "valuebc": {
+        "value": "+41.87R",
+        "source": "LORB"
+      },
+      "valuebd": {
+        "value": "+32.42R",
+        "source": "LORB"
+      },
+      "valuebe": {
+        "value": "We ranked the settled trades separately within each cost model and removed the largest gains without replacing them. Dropping a single winner left +46.29R in the base case. Dropping ten removed roughly 98.5% of the net gain. At higher costs, removing just five already pushed the total below zero.",
+        "source": "LORB"
+      },
+      "valuebf": {
+        "value": "The ten largest base-case wins contributed about 58.83R. Under stress, the remaining trades lost 23.88R.",
+        "source": "LORB"
+      },
+      "valuebg": {
+        "value": "We compared 27 nearby schedules. With higher costs, the schedule chosen on one half of the data lost money on the other half in roughly one split out of five.",
+        "source": "LORB"
+      },
+      "valuebh": {
+        "value": "We went back to discovery history and varied range start, range end and exit across 27 nearby schedules. Requiring usable quotes for every schedule left 929 common dates. We trimmed the last one to form 16 consecutive blocks of 58. Each of the 12,870 ways to choose eight blocks for training leaves eight for comparison.",
+        "source": "LORB"
+      },
+      "valuebi": {
+        "value": "Rank the schedules by average daily R on the training half. How often does the winner fall to the middle of the pack or worse on the other half? At recorded costs it happened in 39.21% of splits. Under stress the fraction rose only slightly, but the frequency of an outright loss in the other half changed sharply.",
+        "source": "LORB"
+      },
+      "valuebj": {
+        "value": "Here PBO counts a training winner that ranks at or below the median on the complementary dates. It rose from 39.21% to 41.52%. A poor rank and a loss are different outcomes. Several schedules can make money together.",
+        "source": "LORB"
+      },
+      "valuebk": {
+        "value": "39.21%",
+        "source": "LORB"
+      },
+      "valuebl": {
+        "value": "41.52%",
+        "source": "LORB"
+      },
+      "valuebm": {
+        "value": "1.06%",
+        "source": "LORB"
+      },
+      "valuebn": {
+        "value": "21.90%",
+        "source": "LORB"
+      },
+      "valuebo": {
+        "value": "+0.1346",
+        "source": "LORB"
+      },
+      "valuebp": {
+        "value": "+0.0711",
+        "source": "LORB"
+      },
+      "valuebq": {
+        "value": "+0.0956",
+        "source": "LORB"
+      },
+      "valuebr": {
+        "value": "+0.0355",
+        "source": "LORB"
+      },
+      "valuebs": {
+        "value": "On the later sample, the statistical score for a positive Sharpe ratio fell from 98.66% to 87.74% when trading costs rose. Adjusting for the choice of schedule also weakened the discovery result.",
+        "source": "LORB"
+      },
+      "valuebt": {
+        "value": "The Deflated Sharpe Ratio (DSR) raises the benchmark to allow for trying 27 schedules. This calculation uses 929 shared discovery dates. The PBO exercise needed equal blocks, so it used 928. Counting all 27 schedules as independent is an assumption. Their returns were correlated, and the full search history is unknown. These percentages do not give the probability of future profit.",
+        "source": "LORB"
+      },
+      "valuebu": {
+        "value": "PSR, 963 discovery days",
+        "source": "LORB"
+      },
+      "valuebv": {
+        "value": "99.77%",
+        "source": "LORB"
+      },
+      "valuebw": {
+        "value": "89.45%",
+        "source": "LORB"
+      },
+      "valuebx": {
+        "value": "PSR, 749 later days",
+        "source": "LORB"
+      },
+      "valueby": {
+        "value": "98.66%",
+        "source": "LORB"
+      },
+      "valuebz": {
+        "value": "87.74%",
+        "source": "LORB"
+      },
+      "valueca": {
+        "value": "DSR, 929 shared discovery days",
+        "source": "LORB"
+      },
+      "valuecb": {
+        "value": "99.30%",
+        "source": "LORB"
+      },
+      "valuecc": {
+        "value": "79.87%",
+        "source": "LORB"
+      },
+      "valuecd": {
+        "value": "The original schedule ranked sixth of 27 at recorded prices and second under stress. There was little reason to switch hours after seeing those results.",
+        "source": "LORB"
+      },
+      "valuece": {
+        "value": "The original schedule ranked sixth of 27 by mean on the common discovery panel and second under stress. The schedule test reuses overlapping dates and closely related rules. The full number of earlier trials is unknown.",
+        "source": "LORB"
+      },
+      "valuecf": {
+        "value": "963 / 1,023",
+        "source": "LORB"
+      },
+      "valuecg": {
+        "value": "749 / 761",
+        "source": "LORB"
+      },
+      "valuech": {
+        "value": "577",
+        "source": "LORB"
+      },
+      "valueci": {
+        "value": "436",
+        "source": "LORB"
+      },
+      "valuecj": {
+        "value": "46.79",
+        "source": "LORB"
+      },
+      "valueck": {
+        "value": "46.33",
+        "source": "LORB"
+      },
+      "valuecl": {
+        "value": "1.342",
+        "source": "LORB"
+      },
+      "valuecm": {
+        "value": "1.307",
+        "source": "LORB"
+      },
+      "valuecn": {
+        "value": "+92.24",
+        "source": "LORB"
+      },
+      "valueco": {
+        "value": "+59.74",
+        "source": "LORB"
+      },
+      "valuecp": {
+        "value": "+0.09579",
+        "source": "LORB"
+      },
+      "valuecq": {
+        "value": "+0.07976",
+        "source": "LORB"
+      },
+      "valuecr": {
+        "value": "13.07",
+        "source": "LORB"
+      },
+      "valuecs": {
+        "value": "11.00",
+        "source": "LORB"
+      },
+      "valuect": {
+        "value": "+25.52",
+        "source": "LORB"
+      },
+      "valuecu": {
+        "value": "+0.91",
+        "source": "LORB"
+      },
+      "valuecv": {
+        "value": "+41.87",
+        "source": "LORB"
+      },
+      "valuecw": {
+        "value": "+32.42",
+        "source": "LORB"
+      },
+      "valuecx": {
         "value": "1.146",
         "source": "LORB"
       },
-      "cellbi": {
+      "valuecy": {
         "value": "1.159",
         "source": "LORB"
       },
-      "cellbj": {
+      "valuecz": {
         "value": "17.79",
         "source": "LORB"
       },
-      "cellbk": {
+      "valueda": {
         "value": "17.12",
         "source": "LORB"
       }
     },
     "verification": [
-      "Sources: TradingSteady’s original rule and the discovery and later London episode ledgers. The ledger review recomputed returns, concentration and closed drawdowns from the retained scenarios. It did not rerun order execution from ticks or recalculate the archived intervals. The later interval under combined stress includes zero, so the historical result remains inconclusive under that assumption.",
-      "These historical models do not establish live returns."
-    ]
+      "The USDJPY reconstruction uses the same London clock and execution rules in both periods.",
+      "{valueab}",
+      "The local schedule study uses discovery dates only. Its training and comparison splits overlap. The confidence intervals come from the archived evaluation."
+    ],
+    "expanded": true
   },
   "orb-setup-filters": {
     "name": "ORB Setup and Filters",

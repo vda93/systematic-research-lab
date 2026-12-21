@@ -143,6 +143,31 @@ class SiteRenderingTests(unittest.TestCase):
         self.assertNotIn("Engulfing", landing)
         self.assertIn("Main limitation.", (ROOT / "docs/orbindex.html").read_text())
 
+    def test_plain_index_and_expanded_research(self):
+        index = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("<img", index)
+        for slug, year in (("ror-retest", "2024"), ("noise-band-momentum", "2025"),
+                           ("usdjpy-london-orb", "2024")):
+            study = STUDIES[slug]
+            self.assertIn(study["name"], index)
+            page = (ROOT / "docs" / (slug + ".html")).read_text(encoding="utf-8")
+            self.assertIn("<details><summary>", page)
+            self.assertEqual(page.count("<details>"), page.count("</details>"))
+            self.assertIn("PBO", page)
+            self.assertIn("DSR", page)
+            data = json.loads((ROOT / study["data"]).read_text(encoding="utf-8"))
+            history, = [(name, spec) for name, spec in data["exhibits"].items()
+                        if spec["kind"] == "history"]
+            name, spec = history
+            self.assertIn("plots/" + name, page)
+            self.assertEqual(spec["split"], year + "-01-01")
+            for series, row in zip(spec["series"], spec["results"], strict=True):
+                before = max(date for date in series if date < year)
+                end = max(series)
+                self.assertAlmostEqual(series[before], float(row[1]), places=2)
+                self.assertAlmostEqual(series[end] - series[before], float(row[2]), places=2)
+                self.assertAlmostEqual(series[end], float(row[3]), places=2)
+
     def test_each_study_links_its_own_aggregate_data(self):
         expected = {
             "ror-retest": "data/ror-retest-public.json",

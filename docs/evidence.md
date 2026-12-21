@@ -164,11 +164,15 @@ Inspected the preserved native-intent qualification report, including exact fiel
 
 ## RROR
 
-**RROR opening-range portfolios.** The qualification and matched-date extension use overlapping USDJPY and AUDJPY rules. The review recalculated portfolio returns from weighted trade ledgers after spreads and modeled debits. The four historical and later marked drawdowns are saved statistics. Later peak and trough observations were checked separately. Paired uncertainty and selection results come from the archived studies. The later comparison lacked enough full blocks for its primary interval.
+The cumulative curves combine the discovery stop and volatility studies with later frozen-rule evaluations. Portfolio weights were assigned retrospectively.
+
+**FX Opening Range Breakouts.** The qualification and matched-date extension use overlapping USDJPY and AUDJPY rules. The review recalculated portfolio returns from weighted trade ledgers after spreads and modeled debits. The four historical and later marked drawdowns are saved statistics. Later peak and trough observations were checked separately. Paired uncertainty and selection results come from the archived studies. The later comparison lacked enough full blocks for its primary interval.
 
 [Study](../studies/ror-retest.md) · [Published table](../data/ror-retest-public.json)
 
 ## NBM
+
+The Nasdaq curve uses the corrected supported-session ledger. The robustness analysis uses matched dates, placebo controls, walk-forward tests and a retrospective comparison of band settings.
 
 **Noise Band Momentum.** The paired account simulations use separate Vantage and Exness price histories under common Vantage monetary assumptions. Recalculation covered supported days, trade results, daily Sharpe ratios and fixed-fill stresses. Maximum marked drawdowns come from segment reports. The separate standalone simulation does not contribute to portfolio results.
 
@@ -176,6 +180,8 @@ Inspected the preserved native-intent qualification report, including exact fiel
 
 ## LORB
 
-**London ORB.** The USDJPY reconstruction follows the fixed rule described by TradingSteady. The review checked admitted dates, trade returns, benchmark charges, concentration and closed drawdowns against the discovery and chronological episode ledgers. Cost scenarios use saved execution paths. The later history had prior related exposure. Confidence intervals and schedule selection diagnostics come from the archived analysis.
+The cumulative series uses discovery and later cost ledgers. The schedule and selection analyses reuse discovery dates.
+
+**London Breakout.** The reconstruction uses a fixed morning range and one entry window. The review checked admitted dates, trade returns, benchmark charges, concentration and closed drawdowns against the discovery and chronological episode ledgers. Cost scenarios use saved execution paths. The later history had prior related exposure. Confidence intervals and schedule selection diagnostics come from the archived analysis.
 
 [Study](../studies/usdjpy-london-orb.md) · [Published table](../data/usdjpy-london-orb-public.json)

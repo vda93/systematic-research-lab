@@ -15,6 +15,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'src')]
 
 from scripts.site_studies import STUDIES
 from scripts import site_policy
+from scripts.research_figures import render as render_exhibit
 from srl.claims import digest, quantitative_blocks
 
 
@@ -24,9 +25,9 @@ SITE_ROOT = "https://vda93.github.io/systematic-research-lab/"
 LINKEDIN = "https://www.linkedin.com/in/andrew-vu-4861b9191/"
 SOCIAL_PREVIEW = SITE_ROOT + "social-preview.png"
 META = {
-    'ror-retest': ('RROR · Two FX opening-range portfolios | Andrew Vu', 'Two long-only opening-range breakout portfolios trade USDJPY and AUDJPY. The portfolio with the higher historical return fell behind in the later comparison.'),
+    'ror-retest': ('FX Opening Range Breakouts | Andrew Vu', 'Two long-only opening-range breakout portfolios trade USDJPY and AUDJPY. The portfolio with the higher historical return fell behind in the later comparison.'),
     'noise-band-momentum': ('Noise Band Momentum | Andrew Vu', 'The same S&P and Nasdaq momentum rules were tested on Vantage and Exness quotes. Higher trading costs left both results dependent on a handful of large wins.'),
-    'usdjpy-london-orb': ('London ORB · USDJPY | Andrew Vu', 'A reconstruction of a fixed creator-supplied rule followed by a chronological historical evaluation.'),
+    'usdjpy-london-orb': ('London Breakout · USDJPY | Andrew Vu', 'A USDJPY morning breakout tested across two historical samples. Ten winning trades accounted for nearly all the later profit.'),
     "index": ("Systematic Trading Research | Andrew Vu",
               "Robustness, validation and execution in systematic trading research. Selected studies by Andrew Vu."),
     "orbindex": ("ORBINDEX | Robustness and Later Validation",
@@ -84,6 +85,10 @@ def validate_study(root: Path, slug: str, study: dict, ledger: dict) -> dict[str
                 set(section["sources"]) & set(figures[file_name]["source_ids"])
             ):
                 raise ValueError(f"Figure without matching source: {file_name}")
+        if "detail" in section:
+            public_text(section["label"], values)
+            for note in section["detail"]:
+                public_text(note, values)
         for paragraph in section["paragraphs"]:
             public_text(paragraph, values)
         public_text(section["heading"], values)
@@ -190,6 +195,15 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
         parts.append(f'<h2>{heading}</h2>')
         parts.extend(f'<p>{public_text(paragraph, values)}</p>'
                      for paragraph in section["paragraphs"])
+        if section.get("paper"):
+            parts.append('<p><a href="https://concretumgroup.com/wp-content/uploads/2026/02/Beat-the-Market.pdf">'
+                         'Beat the Market: An Effective Intraday Momentum Strategy for S&amp;P500 ETF (SPY) (PDF)</a>'
+                         ' · <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4824172">SSRN</a></p>')
+        if "detail" in section:
+            parts.append(f'<details><summary>{public_text(section["label"], values)}</summary>')
+            parts.extend(f'<p>{public_text(note, values)}</p>' for note in section["detail"])
+            if not section.get("fold"):
+                parts.append("</details>")
         for table_key in ("table", "supplemental_table"):
             if table_key not in section:
                 continue
@@ -210,6 +224,8 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
                 parts.append("<tr>" + "".join(
                     f"<td>{public_text(cell, values)}</td>" for cell in row) + "</tr>")
             parts.append("</tbody></table></section>")
+        if section.get("fold"):
+            parts.append("</details>")
         if "figure" in section:
             parts.append('<figure class="figure-block">')
             parts.append('<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>')
@@ -229,15 +245,19 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
             "US5D": "US500 timing discovery", "US5O": "Frozen later evaluation",
             "US5M": "Failure-mechanism diagnosis", "US5S": "Synthetic calibration and closure",
         }
-        parts.append('<p class="citation">Research evidence: ' + " · ".join(
-            source("docs/evidence.md#" + evidence.lower(), readable_sources[evidence])
-            for evidence in section["sources"]) + "</p>")
+        if not study.get("topic"):
+            parts.append('<p class="citation">Research evidence: ' + " · ".join(
+                source("docs/evidence.md#" + evidence.lower(), readable_sources[evidence])
+                for evidence in section["sources"]) + "</p>")
         parts.append("</section>")
         sections.append("\n".join(parts))
     technical = source(study["technical"], "Complete research record")
     data = study["data"]
     details = "".join(f'<p>{public_text(paragraph, values)}</p>'
                       for paragraph in study.get("verification", []))
+    if study.get("topic"):
+        details += "<p>" + source("docs/evidence.md#" + study["sections"][0]["sources"][0].lower(),
+                                  "Evidence register") + "</p>"
     appendix = (" · " + source(study["appendix"], "Technical appendix")
                 if "appendix" in study else "")
     extension_data = (" · " + source(study["extension_data"], "US500 timing aggregate data")
@@ -288,32 +308,26 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
 
 
 def landing(root: Path, studies: dict[str, dict[str, str]]) -> bytes:
-    topics = {
-        "orb-setup-filters": "Breakout filters",
-        "orbindex": "Index portfolios",
-        "macroimpulse": "FX execution",
+    summaries = {
+        "ror-retest": "Buying without a breakout earned more, but the decline from peak to trough was nearly four times as deep.",
+        "noise-band-momentum": "The Nasdaq signal survived the later test. A one-second entry delay cut the combined return by about a third.",
+        "usdjpy-london-orb": "Ten winning trades accounted for almost all the later profit on USDJPY.",
+        "orb-setup-filters": "US index breakouts looked promising in discovery. Both the filter and timing studies weakened on later data.",
+        "orbindex": "Every index portfolio lost money in the later comparison, even before additional costs.",
+        "macroimpulse": "Spreads widened and orders slipped around news releases. I shelved the strategy after comparing fills across brokers.",
     }
     cards = []
     for slug, study in STUDIES.items():
-        values = studies[slug]
-        cover = figure(root, study["cover"], study["cover_alt"], linked=False)
         cards.append(
-            f'<article class="card"><div class="topic">{escape(study.get("topic") or topics[slug])}</div>'
-            f'<div class="card-body"><h3><a href="{slug}.html">'
-            f'{public_text(study["name"], values)}</a></h3>'
-            f'<p>{public_text(study["subtitle"], values)}</p>'
-            f'<p>{public_text(study["decision"], values)}</p>'
-            f'<a class="read" href="{slug}.html">Read the study '
-            f'<span aria-hidden="true">→</span></a></div><div class="plot">{cover}</div></article>'
+            f'<article class="card"><h3><a href="{slug}.html">'
+            f'{public_text(study["name"], studies[slug])}</a></h3>'
+            f'<p>{public_text(summaries[slug], {})}</p></article>'
         )
-    body = f"""<section class="hero">
-<p class="kicker">Independent research by Andrew Vu</p>
-<h1>Systematic trading <em>research</em></h1>
-<p class="lead">I study why promising backtests fall apart when markets change, spreads widen or orders fill at worse prices.</p>
-<div class="actions"><a href="#research">Explore studies <span aria-hidden="true">↓</span></a>
-<a href="{LINKEDIN}">LinkedIn <span aria-hidden="true">↗</span></a></div>
+    body = f"""<section class="intro">
+<h1>Systematic trading research</h1>
+<p>I test trading ideas on historical prices, then check what survives on later data and after trading costs.</p>
 </section>
-<section id="research"><h2>Selected studies</h2><div class="cards">{"".join(cards)}</div></section>
+<section id="research"><h2>Studies</h2>{"".join(cards)}</section>
 <section class="method" id="method"><h2>Methods and evidence</h2>
 <p>Historical results are not live fills. Each study distinguishes what was tested, what failed and which uncertainties remain.</p>
 <nav aria-label="Methods and sources">{source("docs/empirical-methods.md", "Research methods")} {source("docs/evidence.md", "Evidence register")} {source("docs/security.md#reproduce-the-checks", "Reproduce figures")}</nav>
@@ -363,12 +377,14 @@ def site_artifacts(root: Path) -> dict[str, bytes]:
         artifacts[f"docs/{slug}.html"] = article(root, slug, study, checked[slug])
         if study.get("topic"):
             data = json.loads((root / study["data"]).read_text(encoding="utf-8"))
-            table = study["sections"][1]["table"]
+            table = next(s["table"] for s in study["sections"] if s.get("primary_results"))
             cells = [[cell.format_map(checked[slug]) for cell in row]
                      for row in [table["heading"], *table["rows"]]]
             if cells != [data["columns"], *data["rows"]]:
                 raise ValueError(f"Aggregate mismatch for {slug}")
             artifacts[FIGURE_ROOT + study["cover"]] = comparison_chart(data)
+            for filename, spec in data["exhibits"].items():
+                artifacts[FIGURE_ROOT + filename] = render_exhibit(spec)
     for path in site_policy.PLOT_HASHES:
         original = FIGURE_ROOT + Path(path).name
         artifacts[path] = artifacts[original] if original in artifacts else (root / original).read_bytes()

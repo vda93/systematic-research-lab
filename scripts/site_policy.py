@@ -21,6 +21,19 @@ SOCIAL_IMAGE_FILE = 'docs/social-preview.png'
 # These exact original public SVGs were approved for inclusion in the website.
 # A directly navigable SVG is a document. Its path alone cannot authorize it.
 PLOT_HASHES = {
+    'docs/plots/ror-retest-entry.svg': 'fa3a42a6335114d2224232b84a9bd6dadd18b6eedd9449732466ca5f64ca1f40',
+    'docs/plots/ror-retest-coverage.svg': '8fb8201a7ecc4d2cae3ea9ac871f7da3e320da3786fe2ca3886eb3af8e93c3fe',
+    'docs/plots/ror-retest-control.svg': '16c914683199000621685a8256884d48aec6707a6f865beb6bfd8328cb35195e',
+    'docs/plots/ror-retest-months.svg': '8c0969944f26218794c2b0c6b00037f94b30d34fae93eb2cac9659ce8e952425',
+    'docs/plots/ror-retest-attribution.svg': '5d3368a22a04913392b9fe25dec071c859f6112167fb50184a15f224ccd342fc',
+    'docs/plots/fx-history.svg': 'c99a178f1b068ecb457798bc298f24efd6868885def9e5b1ee7f3dfbc29bfb17',
+    'docs/plots/noise-band-momentum-entry.svg': '174f88623c90b2c1e85a46a8fc94eaa64982cc8358b2534af1a8b598aabe32c3',
+    'docs/plots/noise-band-momentum-years.svg': 'd49299bc39ddb2433cf06e288725b29f21305ef0775dea4f62d8ae163c51c57b',
+    'docs/plots/noise-band-momentum-timing.svg': 'ea63d206259e9713960c4a94affd810f00d5cc7bddf6a5d88fcbb6dc10d11564',
+    'docs/plots/nasdaq-history.svg': 'f0f83c12953cb65fc7f92e730168c6e9ce9594b8c9ee9300e45597988d7d9149',
+    'docs/plots/usdjpy-london-orb-entry.svg': '89d925f6c38bb66398352b7d9ec61068d5b0f7ee00f6a3f992911046a0a0d2ac',
+    'docs/plots/usdjpy-london-orb-tail.svg': 'e96f9e2ed51f9be1b39fb7f2f9818e020685a2e9185d0c3addbf7a8b7c2600a5',
+    'docs/plots/london-history.svg': 'fcb0fc681d05b7a51be0d5ce3f094fdd7acfd9fede9511977947fe7b02e8f9e5',
     'docs/plots/ror-retest.svg': '124aec1a85a4ece10bc069ee2f96bf52b2ee1e47a755b22fa63192debd64c6ca',
     'docs/plots/noise-band-momentum.svg': '4fb1260d4daa5239c64a4d563617993eb1f23ce33afce491f8773d9cb42ed211',
     'docs/plots/usdjpy-london-orb.svg': 'ac26f9a9bcf95b0407b5ee57adacd1fec0a62acfde535eb409d614904e2bda8e',
@@ -49,10 +62,10 @@ PLOT_HASHES = {
 }
 # Review the complete local CSS before authorizing its bytes. This also covers
 # resource-bearing CSS syntax without maintaining a partial CSS parser.
-CSS_SHA256 = '004a455298890b24d3e68eafaaf59d307f782b68704ef6cebb43eeece7c39e00'
+CSS_SHA256 = '36c886264cef748579127d97de9492c7b3c8feb3dfd87a563c36b55073f24311'
 
 TAGS = set('html head body title meta link header div span nav main section article h1 h2 h3 '
-           'p strong em code aside figure img figcaption footer ul li a table thead tbody tr th td'.split())
+           'details summary p strong em code aside figure img figcaption footer ul li a table thead tbody tr th td'.split())
 VOID = {'meta', 'link', 'img'}
 COMMON_ATTRS = {'class', 'id', 'aria-label', 'aria-labelledby', 'aria-hidden', 'aria-current', 'tabindex'}
 ATTRS = {
@@ -176,7 +189,9 @@ class SitePage(HTMLParser):
             self.errors.append('unbalanced tags')
 
     def _link(self, target: str):
-        if target in {REPOSITORY, LINKEDIN}:
+        if target in {REPOSITORY, LINKEDIN,
+                       'https://concretumgroup.com/wp-content/uploads/2026/02/Beat-the-Market.pdf',
+                       'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4824172'}:
             return
         base, separator, fragment = target.partition('#')
         if separator and not ID.fullmatch(fragment):

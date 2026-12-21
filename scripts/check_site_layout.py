@@ -216,6 +216,12 @@ PROBE = r"""(async () => {
     return {src: image.getAttribute('src'), local, loaded,
       renderedWidth: image.getBoundingClientRect().width, naturalWidth: image.naturalWidth};
   });
+  const disclosures = [...document.querySelectorAll("details")];
+  for (const panel of disclosures) {
+    if (!panel.querySelector("summary")?.textContent.trim()) issues.push("Missing disclosure label");
+    panel.open = true;
+  }
+  if (root.scrollWidth > innerWidth + 1) issues.push("Open research details overflow the page");
   const regions = [...document.querySelectorAll('.table-scroll, .figure-scroll')].map(region => {
     const style = getComputedStyle(region);
     const overflowing = region.scrollWidth > region.clientWidth + 1;
@@ -242,6 +248,7 @@ PROBE = r"""(async () => {
   for (const image of document.querySelectorAll('.reading .chart img')) {
     if (!image.closest('.figure-scroll')) issues.push('Reading figure lacks a scroll region');
   }
+  for (const panel of disclosures) panel.open = false;
   const sections = [...document.querySelectorAll('.reading > section')].map(section => ({
     id: section.id, heading: section.querySelector('h2')?.textContent || '',
     top: Math.round(section.getBoundingClientRect().top + scrollY),

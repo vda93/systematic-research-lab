@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RROR · Two FX opening-range portfolios | TradingBotHQ</title>
+<title>FX Opening Range Breakouts | TradingBotHQ</title>
 <meta name="description" content="Two long-only opening-range breakout portfolios trade USDJPY and AUDJPY. The portfolio with the higher historical return fell behind in the later comparison.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="article">
-<meta property="og:title" content="RROR · Two FX opening-range portfolios | Andrew Vu">
+<meta property="og:title" content="FX Opening Range Breakouts | Andrew Vu">
 <meta property="og:description" content="Two long-only opening-range breakout portfolios trade USDJPY and AUDJPY. The portfolio with the higher historical return fell behind in the later comparison.">
 <meta property="og:url" content="https://vda93.github.io/systematic-research-lab/ror-retest.html">
 <meta property="og:image" content="https://vda93.github.io/systematic-research-lab/social-preview.png">
@@ -26,29 +26,144 @@
 </div></header>
 <main id="content" tabindex="-1" class="shell">
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#research">Studies</a>
-<span aria-hidden="true"> / </span><span aria-current="page">RROR · Two FX opening-range portfolios</span></nav>
-<article><div class="article-head">
+<span aria-hidden="true"> / </span><span aria-current="page">FX Opening Range Breakouts</span></nav>
+<article class="study-expanded"><div class="article-head">
 <p class="kicker">Rules, results and research decisions</p>
-<h1>RROR · Two FX opening-range portfolios</h1>
-<p class="lead">Two long-only opening-range breakout portfolios trade USDJPY and AUDJPY. The portfolio with the higher historical return fell behind in the later comparison.</p>
+<h1>Does waiting for a breakout improve the trade?</h1>
+<p class="lead">Should you buy when the clock says so, or wait for price to break the morning range? We tested both on USDJPY and AUDJPY.</p>
 <div class="study-summary"><div class="decision-panel"><p><strong>Decision.</strong></p>
-<p>Retest. The earlier advantage for the challenger reversed in the later matched sample.</p></div>
+<p>Buying without confirmation earned more, but the largest decline in closed results was nearly four times as deep. Waiting helped limit losses in this sample.</p></div>
 <div class="limitation-panel"><p><strong>Main limitation.</strong></p>
-<p>The portfolios share trades and market regimes. The earlier sample informed selection, and the later sample is too short for the registered primary interval.</p></div></div>
+<p>Portfolio selection used previously seen outcomes. The later comparison is too short to establish a winner.</p></div></div>
 </div><div class="article-layout">
 <nav class="contents" aria-label="Article contents"><strong>In this study</strong>
-<ul><li><a href="#section-1">Hypothesis and design</a></li><li><a href="#section-2">Paired results</a></li><li><a href="#section-3">What the reversal tells us</a></li><li><a href="#verification">Data and verification</a></li></ul></nav>
-<div class="reading"><section id="section-1">
-<h2>Hypothesis and design</h2>
-<p>The research asked whether volatility-based exits and an extra USDJPY sleeve could improve on a structural opening-range baseline at the same nominal portfolio risk budget.</p>
-<p>The baseline (P0) splits its budget between a USDJPY structural-exit sleeve and the shared AUDJPY sleeve. The challenger (P3) assigns one third each to the shared AUDJPY sleeve and two USDJPY sleeves. The baseline USDJPY sleeve and its ATR-target counterpart share entry intent. The additional sleeve applies its own ATR stop and target geometry.</p>
-<p>A five-minute bid close above the range high signals a potential entry. If less than one unit of structural reward remains per unit of risk, the strategy waits for a retest of the high. ATR stands for average true range, a measure of recent volatility. The first two USDJPY variants share a 03:15 New York anchor and a 20-minute range. The shared AUDJPY sleeve uses 21:45 and a 45-minute range. The third USDJPY variant uses 00:30 and a 15-minute range. Idle sleeve risk stays idle. Stop and target studies followed. Portfolio selection used previously exposed outcomes, so the subsequent qualification could test the frozen construct but could not restore sample independence.</p>
-<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#rror">Portfolio comparison and extension</a></p>
-</section><section id="section-2">
-<h2>Paired results</h2>
-<p>Exness bid and ask prices include the spread. One R is the distance from the requested entry to the initial stop. Subtract 0.05R per close, or 0.10R in the stress test, then multiply by the rule’s budget weight. Summing these weighted returns gives budget-R. All non-stress rows use the primary debit. Profit factor divides positive weighted trade returns by absolute negative weighted trade returns.</p>
-<p>The historical comparison covers 943 New York start dates from January 2024 through July 2026. August stays separate so earlier trades can settle. The later sample covers 90 matched dates from September 1 to November 29, 2026, including thirteen days without opening quotes. Returns follow the setup date. Calendar drawdown includes eligible marks on November 30, a date excluded from the matched returns because one rule lacked a complete window.</p>
-<section class="table-scroll" tabindex="0" aria-label="Paired results"><table class="compact-table">
+<ul><li class="contents-group"><span>The trade</span></li><li><a href="#section-1">How far is too far to chase?</a></li><li class="contents-group"><span>Performance</span></li><li><a href="#section-2">How did the portfolios perform across the split?</a></li><li class="contents-group"><span>In sample · 2020 to 2023</span></li><li><a href="#section-3">What happens if we let winners run?</a></li><li><a href="#section-4">Why the longer targets became harder to judge</a></li><li class="contents-group"><span>Out of sample · January 2024 to July 2026</span></li><li><a href="#section-5">Would a wider stop survive the next period?</a></li><li><a href="#section-6">Could buying at the same time do as well?</a></li><li class="contents-group"><span>Robustness checks</span></li><li><a href="#section-7">Could a random rule do as well?</a></li><li><a href="#section-8">Permutation and Monte Carlo tests</a></li><li class="contents-group"><span>Post-selection · September to November 2026</span></li><li><a href="#section-9">What changed in the three-way portfolio?</a></li><li><a href="#section-10">Did the baseline lead all the way?</a></li><li><a href="#section-11">Which trade changed the ranking?</a></li><li><a href="#section-12">Selection risk · PBO and DSR</a></li><li class="contents-group"><span>Verdict</span></li><li><a href="#section-13">What remains unresolved?</a></li><li><a href="#verification">Data and verification</a></li></ul></nav>
+<div class="reading"><section id="section-1" class="chapter-start">
+<p class="chapter-label">The trade</p>
+<h2>How far is too far to chase?</h2>
+<p>Suppose a currency pair trades between 99 and 101. Once the range closes, the high becomes the trigger, the midpoint at 100 becomes the stop and a full range above the high gives a target of 103. The trade is long. We want a move that has begun, with enough distance left to pay for being wrong.</p>
+<p>For the next 120 minutes, wait for the first completed five-minute bid candle to close strictly above the high. On the next quote, buying at an ask of 101.40 risks 1.40 to make 1.60. The trade qualifies. Buying at 102 risks 2 to make 1. In that case the rule waits for a pullback to the high. If price runs away, we can miss the move.</p>
+<p>That test uses the original range geometry even when we later change the exit. Otherwise, a more distant target could let extra trades through the entry filter and we would be comparing different signals.</p>
+<figure class="figure-block">
+<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: How far is too far to chase?">
+<a class="chart" href="plots/ror-retest-entry.svg"><img src="plots/ror-retest-entry.svg" width="920" height="440" alt="A close above the range still has to pass a price test" loading="lazy"></a>
+</section>
+<figcaption>Illustrative prices. A wick above the range does not qualify. The close triggers the check and the ask determines whether there is room to enter. <a href="plots/ror-retest-entry.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-2" class="chapter-start">
+<p class="chapter-label">Performance</p>
+<h2>How did the portfolios perform across the split?</h2>
+<p>We applied the same weights to both periods, splitting risk between two rules in P0 and three in P3. After January 1, 2024, P0 added 43.25 budget-R and P3 added 52.06. One budget-R is the risk shared across the portfolio.</p>
+<details><summary>Returns by period and how to read the line</summary>
+<p>Returns are added before rounding. The vertical marker shows the first calendar day of the later test. Monthly totals hide fluctuations within each month.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="How did the portfolios perform across the split?"><table>
+<thead><tr><th scope="col">Result in budget-R</th><th scope="col">Discovery</th><th scope="col">Out of sample</th><th scope="col">Total</th></tr></thead><tbody>
+<tr><td>Two-way baseline (P0)</td><td>+36.24</td><td>+43.25</td><td>+79.49</td></tr>
+<tr><td>Three-way challenger (P3)</td><td>+83.46</td><td>+52.06</td><td>+135.52</td></tr>
+</tbody></table></section>
+</details>
+<figure class="figure-block">
+<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: How did the portfolios perform across the split?">
+<a class="chart" href="plots/fx-history.svg"><img src="plots/fx-history.svg" width="920" height="488" alt="FX opening ranges  /  Cumulative budget-R" loading="lazy"></a>
+</section>
+<figcaption>February 2020 to July 2026. Returns follow the setup date after a 0.05R debit per close. The portfolios were assembled with hindsight, so the split is chronological. December 2023 allowed trades to settle. The later September to November comparison is shown separately. <a href="plots/fx-history.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-3" class="chapter-start">
+<p class="chapter-label">In sample · 2020 to 2023</p>
+<h2>What happens if we let winners run?</h2>
+<p>Across 40 starting rules and 12 range lengths, larger targets earned more per trade. The price was a longer wait between wins. At a 5R target, the typical longest losing streak reached 22 trades. One R is the initial risk per trade.</p>
+<details><summary>How the 2,400 tests were built</summary>
+<p>We started with 40 timing and direction rules from earlier research. The discovery history contains 386.45 million ordered Exness bid and ask observations across seven currency pairs and the German equity index. We used February 1, 2020 through November 30, 2023 for new setups and left December for existing positions to finish.</p>
+<p>For each rule we tried 12 range lengths, from 5 to 60 minutes in five-minute steps. Each had the original exit and four fixed targets. This made 2,400 combinations. One R measures the distance from requested entry to initial stop. A worse fill can therefore lose more than one R.</p>
+<p>The first pass had 478 valid combinations per fixed target. Moving the target from 2R to 5R increased the median return per trade. It also nearly doubled the typical longest losing streak. Each column below is a separate median across rules.</p>
+</details>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="What happens if we let winners run?"><table>
+<thead><tr><th scope="col">Target</th><th scope="col">Mean R per trade</th><th scope="col">Closed drawdown</th><th scope="col">Longest losing run</th></tr></thead><tbody>
+<tr><td>2R</td><td>+0.081</td><td>24.53R</td><td>12</td></tr>
+<tr><td>3R</td><td>+0.108</td><td>28.08R</td><td>16</td></tr>
+<tr><td>4R</td><td>+0.118</td><td>33.68R</td><td>19</td></tr>
+<tr><td>5R</td><td>+0.131</td><td>36.24R</td><td>22</td></tr>
+</tbody></table></section>
+</section><section id="section-4">
+<h2>Why the longer targets became harder to judge</h2>
+<p>We tried targets as far away as 15R. A trade that stays open longer has more chances to hit a gap in the quotes. By 15R we could fully trace just four of the 480 rules.</p>
+<details><summary>Coverage and costs across all 7,200 tests</summary>
+<p>We extended the grid to 15R, then required every position to have a traceable outcome. Longer trades have more opportunity to encounter a gap in the quote history. At 2R we could follow 233 of 480 policies completely. At 15R only four survived. Ranking those four against the earlier 233 would mix a target change with a change in who made it into the comparison.</p>
+<p>Across all 7,200 combinations, 6,051 policies were censored, 72 reached the cutoff and 30 were invalid. The 1,047 complete policies included 289 original exits. We kept known days with no trade in daily averages. At added debits of zero, 0.05R and 0.10R per close, respectively 830, 659 and 425 complete policies had positive average daily returns. Many shared the same trades.</p>
+</details>
+<figure class="figure-block">
+<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Why the longer targets became harder to judge">
+<a class="chart" href="plots/ror-retest-coverage.svg"><img src="plots/ror-retest-coverage.svg" width="920" height="440" alt="Complete price histories become scarce at distant targets" loading="lazy"></a>
+</section>
+<figcaption>The stricter reconstruction changed the denominator. Bars count fully observed rules, including losing ones. They do not measure profitability. <a href="plots/ror-retest-coverage.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-5" class="chapter-start">
+<p class="chapter-label">Out of sample · January 2024 to July 2026</p>
+<h2>Would a wider stop survive the next period?</h2>
+<p>We gave five promising rules 25% more room before stopping out. Two still earned more in the later period. All five suffered deeper losses while positions were open. We kept the original stops.</p>
+<details><summary>Five paired tests, uncertainty and prior exposure</summary>
+<p>We carried 19 frozen rules into 943 New York calendar dates and allowed August for settlement. Fifteen paths were complete. Four had gaps. Related research had already touched these dates, so the split tests chronological persistence with limited independence.</p>
+<p>Five comparisons widened the stop by 25% while keeping returns in the original risk unit. A fixed trail follows the best price by a set distance. A volatility trail adjusts that distance to recent movement. Each row subtracts the standard stop’s daily result from the wider stop’s result on matching dates after a 0.05R charge per close. All five differences were positive in discovery. Only two stayed positive.</p>
+<p>We required evidence of improvement after accounting for five attempts. Every one-sided Bonferroni-adjusted lower bound was negative. All five wider stops also increased drawdown when open positions were marked to market. We kept the original stop.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="Would a wider stop survive the next period?"><table>
+<thead><tr><th scope="col">New York start and exit</th><th scope="col">Discovery Δ</th><th scope="col">Later Δ</th><th scope="col">Later lower bound</th></tr></thead><tbody>
+<tr><td>USDJPY 07:00 range</td><td>+0.01308</td><td>−0.00391</td><td>−0.02802</td></tr>
+<tr><td>USDJPY 00:30 range</td><td>+0.00620</td><td>−0.00661</td><td>−0.03499</td></tr>
+<tr><td>USDJPY 03:15 fixed trail</td><td>+0.02148</td><td>+0.01346</td><td>−0.02538</td></tr>
+<tr><td>USDJPY 03:15 volatility trail</td><td>+0.01958</td><td>+0.00673</td><td>−0.02802</td></tr>
+<tr><td>AUDJPY 21:45 volatility trail</td><td>+0.00526</td><td>−0.02157</td><td>−0.03506</td></tr>
+</tbody></table></section>
+</details>
+</section><section id="section-6">
+<h2>Could buying at the same time do as well?</h2>
+<p>One budget-R is the total risk shared across the rules. The baseline buys USDJPY and AUDJPY, risking half the budget on each. We deduct 0.05R per closed trade before applying those weights. Dropping the breakout requirement earned an extra 7.31 budget-R, but drawdown rose from 8.94 to 34.74. The filter may help most by changing when we take risk.</p>
+<details><summary>Entry times, position weights and rejected orders</summary>
+<p>The baseline puts half its risk in a 20-minute USDJPY range starting at 03:15 New York time and half in a 45-minute AUDJPY range starting at 21:45. Both buy only. Each uses the midpoint stop and range target. Unused risk stays idle. A 1R gain on one half contributes 0.5 budget-R before the extra debit.</p>
+<p>We removed the need for breakout confirmation while keeping the clock. The control closed 679 trades against 671 and made 7.31 more budget-R. That undermines the simplest explanation for the profit. Buying the US and Australian dollars against the yen at those hours could already have captured much of the drift.</p>
+<p>The paths differed. The control recorded 637 modeled rejections against 10. Its largest decline in cumulative realized returns, assigned to setup dates, grew from 8.94 to 34.74 budget-R. Waiting may change when capital is tied up. The comparison cannot isolate the cause of the smaller drawdown.</p>
+</details>
+<figure class="figure-block">
+<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Could buying at the same time do as well?">
+<a class="chart" href="plots/ror-retest-control.svg"><img src="plots/ror-retest-control.svg" width="920" height="300" alt="Buying without confirmation earned more" loading="lazy"></a>
+</section>
+<figcaption>Drawdown is shown as a positive loss magnitude. This calculation omits open losses. The marked drawdowns in the portfolio table use a different path. <a href="plots/ror-retest-control.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-7" class="chapter-start">
+<p class="chapter-label">Robustness checks</p>
+<h2>Could a random rule do as well?</h2>
+<p>The breakout beat 9,996 of 9,999 random direction rules. The entry hour was much harder to defend. More than half the alternative schedules had incomplete histories.</p>
+<details><summary>Placebo design and missing outcomes</summary>
+<p>Both tests replayed orders on the historical quotes at an extra 0.05R per close. Against random directions the baseline gained an average 0.04452 budget-R per day. Its paired 28-day block interval was +0.02410 to +0.06543. Both baseline trades sell yen, so a long period of yen weakness could help both at once.</p>
+<p>The timing placebo lost 5,206 of 9,999 paths to incomplete coverage. The baseline beat 4,784 of the 4,793 complete alternatives. Depending on the missing outcomes, its overall win fraction could be anywhere from 47.84% to 99.91%. On the first 109 shared dates the paired interval included zero. Prior selection prevents interpreting these ranks as formal p-values.</p>
+</details>
+</section><section id="section-8">
+<h2>Permutation and Monte Carlo tests</h2>
+<p>The baseline’s longest losing streak was seven trades. When we shuffled the same trades 10,000 times, the 95th percentile was 13. In a separate Monte Carlo test, doubling the cost per trade raised the share of simulated years ending in loss from 4.20% to 15.30%.</p>
+<details><summary>Trade permutations, block bootstrap and Monte Carlo</summary>
+<p>A permutation keeps every gain and loss but changes the order. The 95th percentile of closed-trade drawdown was 14.67 budget-R at the primary debit. Random ordering breaks real streaks, so we also kept neighboring days together.</p>
+<p>We resampled both pairs together in 28-day blocks. In 20,000 bootstrap draws the 95% interval for daily budget-R was +0.01330 to +0.07552 at the primary debit. Doubling costs widened the downside to −0.00436, with an upper bound of +0.05752.</p>
+<p>A separate Monte Carlo exercise built 25,000 simulated 365-day paths per scenario. It sampled recorded daily profit and loss without rebuilding positions across block boundaries. Using only January to July 2026 raised the loss frequencies to 42.77% and 64.64%. That shorter window gave uneven weight to dates near the ends. None of these frequencies forecasts next year.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="Permutation and Monte Carlo tests"><table>
+<thead><tr><th scope="col">Full historical sample</th><th scope="col">0.05R debit</th><th scope="col">0.10R debit</th></tr></thead><tbody>
+<tr><td>Simulations ending below start</td><td>4.20%</td><td>15.30%</td></tr>
+<tr><td>95th percentile of closed daily drawdown</td><td>11.40R</td><td>14.37R</td></tr>
+<tr><td>Result without ten best wins</td><td>+33.15R</td><td>+16.62R</td></tr>
+</tbody></table></section>
+</details>
+</section><section id="section-9" class="chapter-start">
+<p class="chapter-label">Post-selection · September to November 2026</p>
+<h2>What changed in the three-way portfolio?</h2>
+<p>The baseline (P0) splits risk equally across two rules. The challenger (P3) changes one target and adds an earlier USDJPY trade. Each of its three rules gets one third of the same risk budget. P3 led historically. P0 led in the later comparison.</p>
+<details><summary>Exact allocations, sample dates and performance table</summary>
+<p>After seeing historical outcomes we compared the baseline (P0) with a second portfolio (P3). The new portfolio divides the same budget into thirds. It keeps AUDJPY, gives the original USDJPY signal a target of three average true ranges (ATR) and adds another USDJPY trade. ATR measures recent movement. The extra trade starts at 00:30, builds a 15-minute range and uses a 0.75 ATR stop with a 3 ATR target.</p>
+<p>The new portfolio led historically by 8.82 budget-R using unrounded values. Its longest losing run was 22 trades against seven. The paired historical intervals included zero. Picking among 16 portfolios on overlapping history also gives a lucky combination more chances to surface.</p>
+<p>We then kept both allocations unchanged from September 1 to November 29. The comparison includes 90 matched dates, 13 without opening quotes. One rule lacked a complete window on November 30. Its calendar marks still count for drawdown.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="What changed in the three-way portfolio?"><table>
 <thead><tr><th scope="col">Comparison</th><th scope="col">P0</th><th scope="col">P3</th></tr></thead><tbody>
 <tr><td>Jan 2024–Jul 2026 · closes</td><td>671</td><td>1043</td></tr>
 <tr><td>Jan 2024–Jul 2026 · win rate (%)</td><td>46.05</td><td>31.35</td></tr>
@@ -67,22 +182,56 @@
 <tr><td>Historical · reported marked drawdown (budget-R)</td><td>9.77</td><td>9.58</td></tr>
 <tr><td>Later calendar · reported marked drawdown (budget-R)</td><td>4.87</td><td>4.33</td></tr>
 </tbody></table></section>
+</details>
 <figure class="figure-block">
 <p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
-<section class="figure-scroll" tabindex="0" aria-label="Figure: Paired results">
+<section class="figure-scroll" tabindex="0" aria-label="Figure: What changed in the three-way portfolio?">
 <a class="chart" href="plots/ror-retest.svg"><img src="plots/ror-retest.svg" width="780" height="230" alt="Budget-R after 0.05R sleeve debit" loading="lazy"></a>
 </section>
-<figcaption>Bars show the table totals for each sample. Compare like periods and cost assumptions. <a href="plots/ror-retest.svg">Open full-size figure</a></figcaption></figure>
-<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#rror">Portfolio comparison and extension</a></p>
-</section><section id="section-3">
-<h2>What the reversal tells us</h2>
-<p>The archived attribution traced most of the later shortfall to the additional USDJPY rule. The ATR-target counterpart was close to the structural sleeve on the same entries. Keeping the allocations frozen prevents the observed shortfall from becoming a retrospective sleeve deletion.</p>
-<p>Using unrounded totals, the challenger led by 8.82 budget-R historically and trailed by 8.28 later. The historical paired intervals include zero. A selection check compared 16 portfolios. Removing dates near split boundaries increased the estimated risk of selecting a weak portfolio. The unknown full search universe and overlapping blocks limit the inference. The later sample supplied three complete 28-day blocks where the registered interval required four. The shorter 14-day sensitivity interval for challenger minus baseline was [−0.245, +0.136] budget-R per matched day. Both rankings remain uncertain. Overlap and simultaneous sleeve exposure matter for account risk. A proxy challenge simulation also changed rank when the sizing cap was removed.</p>
-<p>This comparison uses retained historical quote-model returns. Broker cash net and live economics remain unknown. Any separate demo history needs its own accounting and attribution.</p>
-<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#rror">Portfolio comparison and extension</a></p>
-</section><section id="verification"><h2>Data and verification</h2><p>Published aggregates reproduce the charts. Backtests require private quotes and strategy code.</p><p>Sources: RROR portfolio qualification and the separate matched-date extension. The ledger review recalculated trade statistics and weighted returns from the retained ledgers. Marked drawdowns come from saved reports. The audit checked the later peak and trough without rebuilding the full price path. Interval and selection results come from the archived analyses.</p><p>These historical models do not establish live returns.</p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/ror-retest.md">Complete research record</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/ror-retest-public.json">Published aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/security.md#reproduce-the-checks">Reproduce the figures</a></p></section></div>
+<figcaption>The three-way portfolio went from ahead by 8.82 to behind by 8.28 budget-R on unrounded returns. Compare portfolios within each window. The windows differ greatly in length. <a href="plots/ror-retest.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-10">
+<h2>Did the baseline lead all the way?</h2>
+<p>September accounted for most of the difference. In October the three-way portfolio made money while the baseline lost it. The reversal within the comparison is a warning against projecting any one month forward.</p>
+<figure class="figure-block">
+<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Did the baseline lead all the way?">
+<a class="chart" href="plots/ror-retest-months.svg"><img src="plots/ror-retest-months.svg" width="920" height="348" alt="The lead narrowed in October" loading="lazy"></a>
+</section>
+<figcaption>Returns follow the date of the setup. November ends on the last date for which all four rules had comparable coverage. <a href="plots/ror-retest-months.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-11">
+<h2>Which trade changed the ranking?</h2>
+<p>Before weighting, the two versions of the 03:15 trade finished within half an R of each other. The additional 00:30 trade lost 15.09R. It also displaced some of the profitable positions because all three shared the same fixed budget. Deleting it now would create another strategy selected with hindsight.</p>
+<figure class="figure-block">
+<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Which trade changed the ranking?">
+<a class="chart" href="plots/ror-retest-attribution.svg"><img src="plots/ror-retest-attribution.svg" width="920" height="410" alt="One extra USDJPY trade explains most of the gap" loading="lazy"></a>
+</section>
+<figcaption>Average the first and third rows for the baseline. Average the second, third and fourth for the challenger. Shared signals make the two results dependent. <a href="plots/ror-retest-attribution.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-12">
+<h2>Selection risk · PBO and DSR</h2>
+<p>We compared 16 portfolios after seeing earlier results. When we excluded days near the boundaries between training and test periods, the share of winners that fell below the median rose from 15% to 38%.</p>
+<details><summary>PBO and Deflated Sharpe Ratio for both portfolios</summary>
+<p>Probability of Backtest Overfitting (PBO) asks how often the training winner ranks poorly on the other half of the data. We divided setup dates into 12 blocks and tested all 924 overlapping half splits at the primary debit. Strict PBO counts a rank below the median. Ranking by mean gave 14.83%, rising to 37.99% with seven days stripped on either side of boundaries. Ranking by Sharpe gave 38.20% before stripping.</p>
+<p>The Probabilistic Sharpe Ratio (PSR) scores evidence that average return per unit of volatility exceeds a benchmark, here zero. The Deflated Sharpe Ratio (DSR) raises the hurdle to account for trying multiple alternatives. We used 943 daily portfolio marks and assumed 16 trials. Neither primary DSR cleared the descriptive 95% reference. Earlier experiments make the full trial count unknown.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="Selection risk · PBO and DSR"><table>
+<thead><tr><th scope="col">Marked daily returns</th><th scope="col">P0</th><th scope="col">P3</th></tr></thead><tbody>
+<tr><td>PSR against zero at 0.05R</td><td>99.56%</td><td>99.60%</td></tr>
+<tr><td>DSR at 0.05R</td><td>93.08%</td><td>92.91%</td></tr>
+<tr><td>DSR at 0.10R</td><td>67.13%</td><td>70.98%</td></tr>
+</tbody></table></section>
+</details>
+</section><section id="section-13" class="chapter-start">
+<p class="chapter-label">Verdict</p>
+<h2>What remains unresolved?</h2>
+<p>Neither portfolio has a convincing lead. The later period gave us three complete 28-day blocks. The planned comparison needed four.</p>
+<details><summary>Shorter-block sensitivity and accounting definitions</summary>
+<p>Three complete 28-day blocks were available. The planned interval required four. A sensitivity check with 14-day blocks placed the difference between the challenger and baseline at −0.245 to +0.136 budget-R per matched day. That range permits either ranking. A longer untouched comparison with the same weights and modeled costs is the next informative test.</p>
+<p>The historical reconstruction supplies the target grid, paired stops and timing control. The portfolio review and matched extension supply the two allocation panels. Profit factor divides weighted gains by absolute weighted losses. The debit applies before weighting and is additional to bid and ask costs. Historical marked drawdowns come from saved reports. The later review checked peaks and troughs without rebuilding the entire tick path. None of these totals measures broker cash profit.</p>
+</details>
+</section><section id="verification"><h2>Data and verification</h2><p>Published aggregates reproduce the charts. Backtests require private quotes and strategy code.</p><p>FX discovery grid and quote-gap reconstruction. The first pass and the complete-path census apply different eligibility tests.</p><p>Frozen stop comparison and same-clock benchmark. Each paired estimate uses the corresponding unchanged rule.</p><p>Portfolio qualification and matched-date extension. The selection review, placebo comparisons and resampling tests use historical returns. The historical curves combine structural and ATR discovery records with the subsequent tests on the same rules. The portfolio choices used previously viewed outcomes.</p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#rror">Evidence register</a></p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/ror-retest.md">Complete research record</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/ror-retest-public.json">Published aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/security.md#reproduce-the-checks">Reproduce the figures</a></p></section></div>
 </div></article>
-<nav class="related" aria-label="Study navigation"><a href="noise-band-momentum.html">Noise Band Momentum</a> · <a href="usdjpy-london-orb.html">London ORB · USDJPY</a> · <a href="orb-setup-filters.html">ORB Setup and Filters</a> · <a href="orbindex.html">ORBINDEX</a> · <a href="macroimpulse.html">News-Release Trading</a></nav>
+<nav class="related" aria-label="Study navigation"><a href="noise-band-momentum.html">Noise Band Momentum</a> · <a href="usdjpy-london-orb.html">London Breakout</a> · <a href="orb-setup-filters.html">ORB Setup and Filters</a> · <a href="orbindex.html">ORBINDEX</a> · <a href="macroimpulse.html">News-Release Trading</a></nav>
 </main>
 <footer><div class="shell foot"><span>TradingBotHQ · Public research</span>
 <nav aria-label="Publication information"><a href="https://www.linkedin.com/in/andrew-vu-4861b9191/">Andrew Vu on LinkedIn</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/provenance.md">Provenance</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/limitations.md">Limitations</a></nav></div></footer>
