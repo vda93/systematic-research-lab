@@ -149,8 +149,17 @@ def chrome_session(executable, working):
             yield client
         finally:
             if client:
-                client.sock.close()
-            process.terminate()
+                # Let Chrome flush profile writes before TemporaryDirectory removes it.
+                try:
+                    client.sock.settimeout(3)
+                    client.call("Browser.close")
+                except (OSError, RuntimeError):
+                    # Chrome can close the transport before replying.
+                    pass
+                finally:
+                    client.sock.close()
+            else:
+                process.terminate()
             try:
                 process.wait(timeout=5)
             except subprocess.TimeoutExpired:
@@ -278,7 +287,9 @@ def screenshot(client, session, output, stem, y):
 def check(site, output, label, executable, capture):
     report = {"label": label, "status": "PASS", "network_blocked": BLOCKED_URLS,
               "viewports": [list(v) for v in VIEWPORTS], "checks": [], "source_sha256": {}}
-    inputs = [site / "site.css", *(site / f"{page}.html" for page in PAGES),
+    pages = PAGES + tuple(name for name in ("ror-retest", "noise-band-momentum", "usdjpy-london-orb")
+                          if label != "before" or (site / f"{name}.html").is_file())
+    inputs = [site / "site.css", *(site / f"{page}.html" for page in pages),
               *sorted((site / "plots").glob("*.svg"))]
     for path in inputs:
         report["source_sha256"][path.relative_to(site).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -294,7 +305,7 @@ def check(site, output, label, executable, capture):
                 client.call(method, session=session)
             client.call("Network.setBlockedURLs", {"urls": BLOCKED_URLS}, session)
             client.call("Network.setCacheDisabled", {"cacheDisabled": True}, session)
-            for page in PAGES:
+            for page in pages:
                 for width, height in VIEWPORTS:
                     client.call("Emulation.setDeviceMetricsOverride", {
                         "width": width, "height": height, "deviceScaleFactor": 1, "mobile": False,

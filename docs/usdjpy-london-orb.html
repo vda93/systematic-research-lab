@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>London ORB · USDJPY | TradingBotHQ</title>
+<meta name="description" content="A reconstruction of a fixed creator-supplied rule followed by a chronological historical evaluation.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:title" content="London ORB · USDJPY | Andrew Vu">
+<meta property="og:description" content="A reconstruction of a fixed creator-supplied rule followed by a chronological historical evaluation.">
+<meta property="og:url" content="https://vda93.github.io/systematic-research-lab/usdjpy-london-orb.html">
+<meta property="og:image" content="https://vda93.github.io/systematic-research-lab/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Systematic trading research: robustness, validation and execution">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="shell nav">
+<a class="wordmark" href="index.html">Andrew Vu <span>Research</span></a>
+<nav aria-label="Main navigation"><a href="index.html#research">Studies</a>
+<a href="index.html#method">Methods</a>
+<a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md">Evidence</a> <a href="https://github.com/vda93/systematic-research-lab">GitHub</a></nav>
+</div></header>
+<main id="content" tabindex="-1" class="shell">
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#research">Studies</a>
+<span aria-hidden="true"> / </span><span aria-current="page">London ORB · USDJPY</span></nav>
+<article><div class="article-head">
+<p class="kicker">Rules, results and research decisions</p>
+<h1>London ORB · USDJPY</h1>
+<p class="lead">A reconstruction of a fixed creator-supplied rule followed by a chronological historical evaluation.</p>
+<div class="study-summary"><div class="decision-panel"><p><strong>Decision.</strong></p>
+<p>Keep the original rule as the research comparator. Stressed returns and concentration limit the evidence for deployment.</p></div>
+<div class="limitation-panel"><p><strong>Main limitation.</strong></p>
+<p>The later sample shares prior USDJPY exposure, and most of its observed-cost profit came from the ten best trades.</p></div></div>
+</div><div class="article-layout">
+<nav class="contents" aria-label="Article contents"><strong>In this study</strong>
+<ul><li><a href="#section-1">Original rule and reconstruction</a></li><li><a href="#section-2">Discovery and later test</a></li><li><a href="#section-3">What the local search tested</a></li><li><a href="#verification">Data and verification</a></li></ul></nav>
+<div class="reading"><section id="section-1">
+<h2>Original rule and reconstruction</h2>
+<p>The starting point was TradingSteady’s video “I Backtested the London Breakout Strategy – Here’s What Worked”, which presented the fixed USDJPY London breakout. The reconstruction froze the creator&#x27;s chosen schedule and protective stop. Exact trigger comparisons, zero latency and quote-side fills were engineering conventions.</p>
+<p>Build the Bid range from six to nine in London local time, with historical daylight saving transitions. Enter on the first strict Bid break before ten, buying at Ask or selling at Bid. Use the opposite range edge as the stop and the first available exit quote at or after 18:00 London time if the stop has not fired.</p>
+<p>Discovery (C001) covers January 29, 2020 to December 29, 2023. The chronological comparison (C002) covers January 1, 2024 to November 30, 2026, with the first admitted session on January 2, 2024. Each London date starts flat. R measures the original executable fill-to-stop distance. Profit factor divides positive net R by absolute negative net R. Drawdown uses closed daily results and excludes open-position losses. Flat no-breakout dates count in daily expectancy. Dates without enough coverage are excluded under the contract.</p>
+<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#lorb">London breakout evaluation</a></p>
+</section><section id="section-2">
+<h2>Discovery and later test</h2>
+<p>The main model uses observed Bid and Ask and a commission of USD 3.50 per 100,000 units per side. The stress combines a 1.2 pip counterfactual fixed spread, the same commission and 1 pip extra round-trip slippage.</p>
+<p>Zero spread appears at 432 of 436 later-sample entries, making the fixed-spread panel important. The ten largest winners accounted for 98.5% of later net R. Removing them measures concentration. It does not simulate a tradable filter. The stressed later interval includes zero.</p>
+<section class="table-scroll" tabindex="0" aria-label="Discovery and later test"><table class="compact-table">
+<thead><tr><th scope="col">Comparison</th><th scope="col">Discovery</th><th scope="col">Later test</th></tr></thead><tbody>
+<tr><td>Admitted / weekdays</td><td>963 / 1,023</td><td>749 / 761</td></tr>
+<tr><td>Closes</td><td>577</td><td>436</td></tr>
+<tr><td>Win rate (%)</td><td>46.79</td><td>46.33</td></tr>
+<tr><td>PF</td><td>1.342</td><td>1.307</td></tr>
+<tr><td>Net R</td><td>+92.24</td><td>+59.74</td></tr>
+<tr><td>R per admitted day</td><td>+0.09579</td><td>+0.07976</td></tr>
+<tr><td>Closed DD (R)</td><td>13.07</td><td>11.00</td></tr>
+<tr><td>Net R excluding ten largest wins</td><td>+25.52</td><td>+0.91</td></tr>
+<tr><td>Combined stress · net R</td><td>+41.87</td><td>+32.42</td></tr>
+<tr><td>Combined stress · PF</td><td>1.146</td><td>1.159</td></tr>
+<tr><td>Combined stress · closed DD (R)</td><td>17.79</td><td>17.12</td></tr>
+</tbody></table></section>
+<figure class="figure-block">
+<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Discovery and later test">
+<a class="chart" href="plots/usdjpy-london-orb.svg"><img src="plots/usdjpy-london-orb.svg" width="780" height="300" alt="Modeled net R by historical sample" loading="lazy"></a>
+</section>
+<figcaption>Bars show the table totals for each sample. Compare like periods and cost assumptions. <a href="plots/usdjpy-london-orb.svg">Open full-size figure</a></figcaption></figure>
+<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#lorb">London breakout evaluation</a></p>
+</section><section id="section-3">
+<h2>What the local search tested</h2>
+<p>The discovery analysis compared 27 nearby start, end and exit schedules on common dates. Ranking by mean return, the estimated probability of backtest overfitting rose from 39.21% to 41.52% under stress. This measures how often the training winner ranked at or below the median on the complementary sample. Split overlap and highly correlated variants limit interpretation.</p>
+<p>Across complementary splits, the original schedule generally beat the schedule selected on the training half. The creator&#x27;s wider search is unknown. Both chronological samples are spent, and the later dates had prior exposure through other USDJPY work.</p>
+<p>The results describe a historical quote model with assumed costs. Actual account fills, periods of venue unavailability and broker cash economics require separate evidence.</p>
+<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#lorb">London breakout evaluation</a></p>
+</section><section id="verification"><h2>Data and verification</h2><p>Published aggregates reproduce the charts. Backtests require private quotes and strategy code.</p><p>Sources: TradingSteady’s original rule and the discovery and later London episode ledgers. The ledger review recomputed returns, concentration and closed drawdowns from the retained scenarios. It did not rerun order execution from ticks or recalculate the archived intervals. The later interval under combined stress includes zero, so the historical result remains inconclusive under that assumption.</p><p>These historical models do not establish live returns.</p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/usdjpy-london-orb.md">Complete research record</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/usdjpy-london-orb-public.json">Published aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/security.md#reproduce-the-checks">Reproduce the figures</a></p></section></div>
+</div></article>
+<nav class="related" aria-label="Study navigation"><a href="ror-retest.html">RROR · Two FX opening-range portfolios</a> · <a href="noise-band-momentum.html">Noise Band Momentum</a> · <a href="orb-setup-filters.html">ORB Setup and Filters</a> · <a href="orbindex.html">ORBINDEX</a> · <a href="macroimpulse.html">News-Release Trading</a></nav>
+</main>
+<footer><div class="shell foot"><span>TradingBotHQ · Public research</span>
+<nav aria-label="Publication information"><a href="https://www.linkedin.com/in/andrew-vu-4861b9191/">Andrew Vu on LinkedIn</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/provenance.md">Provenance</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/limitations.md">Limitations</a></nav></div></footer>
+</body>
+</html>

@@ -7,7 +7,8 @@ from html.parser import HTMLParser
 import re
 
 
-PAGES = {f'docs/{slug}.html' for slug in ('index', 'orbindex', 'macroimpulse', 'orb-setup-filters')}
+PAGES = {f'docs/{slug}.html' for slug in ('index', 'orbindex', 'macroimpulse', 'orb-setup-filters',
+                                     'ror-retest', 'noise-band-momentum', 'usdjpy-london-orb')}
 CSS = 'docs/site.css'
 MARKER = 'docs/.nojekyll'
 REPOSITORY = 'https://github.com/vda93/systematic-research-lab'
@@ -20,6 +21,9 @@ SOCIAL_IMAGE_FILE = 'docs/social-preview.png'
 # These exact original public SVGs were approved for inclusion in the website.
 # A directly navigable SVG is a document. Its path alone cannot authorize it.
 PLOT_HASHES = {
+    'docs/plots/ror-retest.svg': '124aec1a85a4ece10bc069ee2f96bf52b2ee1e47a755b22fa63192debd64c6ca',
+    'docs/plots/noise-band-momentum.svg': '4fb1260d4daa5239c64a4d563617993eb1f23ce33afce491f8773d9cb42ed211',
+    'docs/plots/usdjpy-london-orb.svg': 'ac26f9a9bcf95b0407b5ee57adacd1fec0a62acfde535eb409d614904e2bda8e',
     'docs/plots/us500-timing-surface.svg': 'e203871272d2be659c0c0016230a00c0905439dc8a951d9b3467e926abf5e5dd',
     'docs/plots/us500-timing-transfer.svg': 'ccec2cf8dd5b524f43d3e8a7ec7ecfd068f1a2835664c1f4b31dec3b1950951b',
     'docs/plots/us500-timing-annual.svg': 'd89d5f078a87122e75f15b0dce6c5b5214cb36434ff43ac250f75816bc5f7446',
@@ -45,7 +49,7 @@ PLOT_HASHES = {
 }
 # Review the complete local CSS before authorizing its bytes. This also covers
 # resource-bearing CSS syntax without maintaining a partial CSS parser.
-CSS_SHA256 = 'bf10a37f49d34aea8037e6cd013ca792640ebaab392215f5ceb96ab3fc6ca131'
+CSS_SHA256 = '004a455298890b24d3e68eafaaf59d307f782b68704ef6cebb43eeece7c39e00'
 
 TAGS = set('html head body title meta link header div span nav main section article h1 h2 h3 '
            'p strong em code aside figure img figcaption footer ul li a table thead tbody tr th td'.split())

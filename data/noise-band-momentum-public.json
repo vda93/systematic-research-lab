@@ -1,0 +1,101 @@
+{
+  "study": "Noise Band Momentum",
+  "source": "NBM",
+  "basis": "Historical simulation. See the study for costs, sample definitions and limitations.",
+  "columns": [
+    "Comparison",
+    "Vantage",
+    "Exness quotes"
+  ],
+  "rows": [
+    [
+      "Period",
+      "Mar 2022–Dec 2026",
+      "Jan 2020–Oct 2026"
+    ],
+    [
+      "Supported / scheduled",
+      "1,142 / 1,178",
+      "1,598 / 1,712"
+    ],
+    [
+      "Reset segments",
+      "34",
+      "79"
+    ],
+    [
+      "Reported maximum segment drawdown (marked)",
+      "1.18%",
+      "1.51%"
+    ],
+    [
+      "Closes",
+      "1,193",
+      "1,649"
+    ],
+    [
+      "Win rate (%)",
+      "50.38",
+      "51.79"
+    ],
+    [
+      "Cash profit factor",
+      "1.272",
+      "1.277"
+    ],
+    [
+      "Observed quotes · USD",
+      "+1,156.41",
+      "+1,610.75"
+    ],
+    [
+      "Observed quotes · Sharpe",
+      "1.236",
+      "1.267"
+    ],
+    [
+      "+0.05R · USD",
+      "+653.13",
+      "+919.17"
+    ],
+    [
+      "+0.05R · Sharpe",
+      "0.701",
+      "0.726"
+    ],
+    [
+      "+0.10R · USD",
+      "+149.86",
+      "+227.59"
+    ],
+    [
+      "+0.10R · Sharpe",
+      "0.161",
+      "0.181"
+    ],
+    [
+      "+0.10R · USD excluding top five stressed wins",
+      "-81.49",
+      "-25.28"
+    ]
+  ],
+  "chart_title": "Modeled USD across reset segments",
+  "chart_rows": [
+    [
+      "Observed quotes",
+      7
+    ],
+    [
+      "+0.05R",
+      9
+    ],
+    [
+      "+0.10R",
+      11
+    ],
+    [
+      "+0.10R less top five",
+      13
+    ]
+  ]
+}

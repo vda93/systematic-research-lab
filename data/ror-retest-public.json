@@ -1,0 +1,103 @@
+{
+  "study": "RROR · Two FX opening-range portfolios",
+  "source": "RROR",
+  "basis": "Historical simulation. See the study for costs, sample definitions and limitations.",
+  "columns": [
+    "Comparison",
+    "P0",
+    "P3"
+  ],
+  "rows": [
+    [
+      "Jan 2024–Jul 2026 · closes",
+      "671",
+      "1043"
+    ],
+    [
+      "Jan 2024–Jul 2026 · win rate (%)",
+      "46.05",
+      "31.35"
+    ],
+    [
+      "Jan 2024–Jul 2026 · weighted PF",
+      "1.226",
+      "1.206"
+    ],
+    [
+      "Jan 2024–Jul 2026 · budget-R at 0.05R debit",
+      "+43.25",
+      "+52.06"
+    ],
+    [
+      "Jan 2024–Jul 2026 · longest losing run",
+      "7",
+      "22"
+    ],
+    [
+      "Jan 2024–Jul 2026 · mean budget-R per close",
+      "+0.06445",
+      "+0.04992"
+    ],
+    [
+      "Sep–Nov 2026 · closes",
+      "67",
+      "105"
+    ],
+    [
+      "Sep–Nov 2026 · win rate (%)",
+      "52.24",
+      "28.57"
+    ],
+    [
+      "Sep–Nov 2026 · weighted PF",
+      "1.610",
+      "1.075"
+    ],
+    [
+      "Sep–Nov 2026 · budget-R at 0.05R debit",
+      "+10.25",
+      "+1.96"
+    ],
+    [
+      "Sep–Nov 2026 · longest losing run",
+      "5",
+      "9"
+    ],
+    [
+      "Sep–Nov 2026 · mean budget-R per close",
+      "+0.15295",
+      "+0.01871"
+    ],
+    [
+      "Historical · budget-R at 0.10R debit",
+      "+26.47",
+      "+34.68"
+    ],
+    [
+      "Later · budget-R at 0.10R debit",
+      "+8.57",
+      "+0.21"
+    ],
+    [
+      "Historical · reported marked drawdown (budget-R)",
+      "9.77",
+      "9.58"
+    ],
+    [
+      "Later calendar · reported marked drawdown (budget-R)",
+      "4.87",
+      "4.33"
+    ]
+  ],
+  "chart_title": "Budget-R after 0.05R sleeve debit",
+  "chart_rows": [
+    [
+      "Historical",
+      3
+    ],
+    [
+      "Later matched",
+      9
+    ]
+  ]
+}

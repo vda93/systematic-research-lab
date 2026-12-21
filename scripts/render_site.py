@@ -24,6 +24,9 @@ SITE_ROOT = "https://vda93.github.io/systematic-research-lab/"
 LINKEDIN = "https://www.linkedin.com/in/andrew-vu-4861b9191/"
 SOCIAL_PREVIEW = SITE_ROOT + "social-preview.png"
 META = {
+    'ror-retest': ('RROR · Two FX opening-range portfolios | Andrew Vu', 'Two long-only opening-range breakout portfolios trade USDJPY and AUDJPY. The portfolio with the higher historical return fell behind in the later comparison.'),
+    'noise-band-momentum': ('Noise Band Momentum | Andrew Vu', 'The same S&P and Nasdaq momentum rules were tested on Vantage and Exness quotes. Higher trading costs left both results dependent on a handful of large wins.'),
+    'usdjpy-london-orb': ('London ORB · USDJPY | Andrew Vu', 'A reconstruction of a fixed creator-supplied rule followed by a chronological historical evaluation.'),
     "index": ("Systematic Trading Research | Andrew Vu",
               "Robustness, validation and execution in systematic trading research. Selected studies by Andrew Vu."),
     "orbindex": ("ORBINDEX | Robustness and Later Validation",
@@ -216,6 +219,8 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
             parts.append(f'<figcaption>{public_text(section["caption"], values)} '
                          f'<a href="plots/{section["figure"]}">Open full-size figure</a></figcaption></figure>')
         readable_sources = {
+            "RROR": "Portfolio comparison and extension", "NBM": "Paired account replays",
+            "LORB": "London breakout evaluation",
             "IX1": "Timing search", "IX2": "Portfolio simulation",
             "IX3": "Later-period results", "IX4": "Follow-up analysis",
             "B08": "Execution rules", "B09": "Historical baseline",
@@ -239,9 +244,7 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
                       if "extension_data" in study else "")
     verification = (
         '<section id="verification"><h2>Data and verification</h2>'
-        '<p>The public figures can be rebuilt from released aggregates. The original '
-        'market backtests require private quotes and implementations, so they cannot '
-        'be independently rerun from this website.</p>'
+        '<p>Published aggregates reproduce the charts. Backtests require private quotes and strategy code.</p>'
         f'{details}<p>{technical}{appendix} · {source(data, "Published aggregate data")}{extension_data} · '
         f'{source("docs/security.md#reproduce-the-checks", "Reproduce the figures")}</p>'
         '</section>'
@@ -285,31 +288,70 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
 
 
 def landing(root: Path, studies: dict[str, dict[str, str]]) -> bytes:
+    topics = {
+        "orb-setup-filters": "Breakout filters",
+        "orbindex": "Index portfolios",
+        "macroimpulse": "FX execution",
+    }
     cards = []
     for slug, study in STUDIES.items():
         values = studies[slug]
         cover = figure(root, study["cover"], study["cover_alt"], linked=False)
         cards.append(
-            f'<article class="card"><div class="plot">{cover}</div>'
+            f'<article class="card"><div class="topic">{escape(study.get("topic") or topics[slug])}</div>'
             f'<div class="card-body"><h3><a href="{slug}.html">'
             f'{public_text(study["name"], values)}</a></h3>'
             f'<p>{public_text(study["subtitle"], values)}</p>'
             f'<p>{public_text(study["decision"], values)}</p>'
             f'<a class="read" href="{slug}.html">Read the study '
-            f'<span aria-hidden="true">→</span></a></div></article>'
+            f'<span aria-hidden="true">→</span></a></div><div class="plot">{cover}</div></article>'
         )
     body = f"""<section class="hero">
-<p class="kicker">Independent systematic trading research</p>
-<h1>Testing ideas against evidence</h1>
-<p class="lead">Systematic trading research on robustness, validation and realistic execution. The goal is better decisions, not better-looking backtests.</p>
-<p class="citation">Research by <a href="{LINKEDIN}">Andrew Vu</a></p>
+<p class="kicker">Independent research by Andrew Vu</p>
+<h1>Systematic trading <em>research</em></h1>
+<p class="lead">I study why promising backtests fall apart when markets change, spreads widen or orders fill at worse prices.</p>
+<div class="actions"><a href="#research">Explore studies <span aria-hidden="true">↓</span></a>
+<a href="{LINKEDIN}">LinkedIn <span aria-hidden="true">↗</span></a></div>
 </section>
-<section id="research"><h2>Research library</h2><div class="cards">{"".join(cards)}</div></section>
-<section class="method" id="method"><h2>How the evidence is used</h2>
+<section id="research"><h2>Selected studies</h2><div class="cards">{"".join(cards)}</div></section>
+<section class="method" id="method"><h2>Methods and evidence</h2>
 <p>Historical results are not live fills. Each study distinguishes what was tested, what failed and which uncertainties remain.</p>
 <nav aria-label="Methods and sources">{source("docs/empirical-methods.md", "Research methods")} {source("docs/evidence.md", "Evidence register")} {source("docs/security.md#reproduce-the-checks", "Reproduce figures")}</nav>
 </section>"""
     return shell("Research library", body, page="index")
+
+
+def comparison_chart(payload: dict) -> bytes:
+    """Render two series using only the rounded values in the published table."""
+    columns = payload["columns"][1:]
+    rows = payload["rows"]
+    series = [(label, rows[index][1:]) for label, index in payload["chart_rows"]]
+    values = [float(cell.replace(",", "")) for _, cells in series for cell in cells]
+    floor = min(0, min(values))
+    scale = 450 / (max(values) - floor)
+    origin = 218 - floor * scale
+    height = 90 + len(series) * 70
+    title = escape(payload["chart_title"])
+    colors = ("#224fc5", "#14665d")
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 {height}" role="img">',
+           f'<title>{title}</title><rect width="780" height="{height}" fill="white"/>',
+           '<g font-family="sans-serif" fill="#111c31" font-size="14">',
+           f'<text x="14" y="24" font-size="18">{title}</text>']
+    for j, column in enumerate(columns):
+        x = 16 + j * 180
+        svg.append(f'<rect x="{x}" y="40" width="12" height="12" fill="{colors[j]}"/>'
+                   f'<text x="{x + 18}" y="51">{escape(column)}</text>')
+    svg.append(f'<path d="M{origin:.2f} 64V{height - 14}" stroke="#718098"/>')
+    for i, (label, cells) in enumerate(series):
+        y = 75 + i * 70
+        svg.append(f'<text x="14" y="{y + 23}">{escape(label)}</text>')
+        for j, cell in enumerate(cells):
+            width = float(cell.replace(",", "")) * scale
+            left = origin + min(0, width)
+            top = y + j * 24
+            svg.append(f'<rect x="{left:.2f}" y="{top}" width="{abs(width):.2f}" height="15" fill="{colors[j]}"/>'
+                       f'<text x="{left + abs(width) + 7:.2f}" y="{top + 13}">{escape(cell)}</text>')
+    return ("".join(svg) + "</g></svg>\n").encode()
 
 
 def site_artifacts(root: Path) -> dict[str, bytes]:
@@ -319,8 +361,17 @@ def site_artifacts(root: Path) -> dict[str, bytes]:
     artifacts = {"docs/index.html": landing(root, checked)}
     for slug, study in STUDIES.items():
         artifacts[f"docs/{slug}.html"] = article(root, slug, study, checked[slug])
+        if study.get("topic"):
+            data = json.loads((root / study["data"]).read_text(encoding="utf-8"))
+            table = study["sections"][1]["table"]
+            cells = [[cell.format_map(checked[slug]) for cell in row]
+                     for row in [table["heading"], *table["rows"]]]
+            if cells != [data["columns"], *data["rows"]]:
+                raise ValueError(f"Aggregate mismatch for {slug}")
+            artifacts[FIGURE_ROOT + study["cover"]] = comparison_chart(data)
     for path in site_policy.PLOT_HASHES:
-        artifacts[path] = (root / FIGURE_ROOT / Path(path).name).read_bytes()
+        original = FIGURE_ROOT + Path(path).name
+        artifacts[path] = artifacts[original] if original in artifacts else (root / original).read_bytes()
     return artifacts
 
 
