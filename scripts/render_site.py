@@ -15,7 +15,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'src')]
 
 from scripts.site_studies import STUDIES
 from scripts import site_policy
-from scripts.research_figures import render as render_exhibit
+from scripts.research_figures import period_chart, render as render_exhibit
 from srl.claims import digest, quantitative_blocks
 
 
@@ -228,27 +228,14 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
             parts.append("</details>")
         if "figure" in section:
             parts.append('<figure class="figure-block">')
-            parts.append('<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>')
+            hint = ("Scroll within the figure to explore it at a readable size."
+                    if study.get("topic") else "Scroll sideways for detail.")
+            parts.append(f'<p class="figure-note">{hint}</p>')
             parts.append(f'<section class="figure-scroll" tabindex="0" aria-label="Figure: {heading}">')
             parts.append(figure(root, section["figure"], section["alt"]))
             parts.append('</section>')
             parts.append(f'<figcaption>{public_text(section["caption"], values)} '
                          f'<a href="plots/{section["figure"]}">Open full-size figure</a></figcaption></figure>')
-        readable_sources = {
-            "RROR": "Portfolio comparison and extension", "NBM": "Paired account replays",
-            "LORB": "London breakout evaluation",
-            "IX1": "Timing search", "IX2": "Portfolio simulation",
-            "IX3": "Later-period results", "IX4": "Follow-up analysis",
-            "B08": "Execution rules", "B09": "Historical baseline",
-            "ORBF1": "Discovery and filter comparisons", "ORBF2": "Later historical evaluation",
-            "ORBN1": "MT5 report recovery",
-            "US5D": "US500 timing discovery", "US5O": "Frozen later evaluation",
-            "US5M": "Failure-mechanism diagnosis", "US5S": "Synthetic calibration and closure",
-        }
-        if not study.get("topic"):
-            parts.append('<p class="citation">Research evidence: ' + " · ".join(
-                source("docs/evidence.md#" + evidence.lower(), readable_sources[evidence])
-                for evidence in section["sources"]) + "</p>")
         parts.append("</section>")
         sections.append("\n".join(parts))
     technical = source(study["technical"], "Complete research record")
@@ -258,6 +245,22 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
     if study.get("topic"):
         details += "<p>" + source("docs/evidence.md#" + study["sections"][0]["sources"][0].lower(),
                                   "Evidence register") + "</p>"
+    else:
+        readable_sources = {
+            "RROR": "Portfolio comparison and extension", "NBM": "Paired account replays",
+            "LORB": "London breakout evaluation",
+            "IX1": "Timing search", "IX2": "Portfolio simulation",
+            "IX3": "Later-period results", "IX4": "Follow-up analysis",
+            "B10": "Sequential reversals", "B08": "Execution rules", "B09": "Historical baseline",
+            "ORBF1": "Discovery and filter comparisons", "ORBF2": "Later historical evaluation",
+            "ORBN1": "MT5 report recovery",
+            "US5D": "US500 timing discovery", "US5O": "Frozen later evaluation",
+            "US5M": "Failure-mechanism diagnosis", "US5S": "Synthetic calibration and closure",
+        }
+        references = dict.fromkeys(ref for part in study["sections"] for ref in part["sources"])
+        details += "<details><summary>Evidence by research step</summary><p>" + " · ".join(
+            source("docs/evidence.md#" + ref.lower(), readable_sources[ref]) for ref in references
+        ) + "</p><p>" + source("data/period-curves.json", "Cumulative chart data") + "</p></details>"
     appendix = (" · " + source(study["appendix"], "Technical appendix")
                 if "appendix" in study else "")
     extension_data = (" · " + source(study["extension_data"], "US500 timing aggregate data")
@@ -385,6 +388,9 @@ def site_artifacts(root: Path) -> dict[str, bytes]:
             artifacts[FIGURE_ROOT + study["cover"]] = comparison_chart(data)
             for filename, spec in data["exhibits"].items():
                 artifacts[FIGURE_ROOT + filename] = render_exhibit(spec)
+    curves = json.loads((root / "data/period-curves.json").read_text(encoding="utf-8"))
+    for filename, spec in curves.items():
+        artifacts[FIGURE_ROOT + filename] = period_chart(spec)
     for path in site_policy.PLOT_HASHES:
         original = FIGURE_ROOT + Path(path).name
         artifacts[path] = artifacts[original] if original in artifacts else (root / original).read_bytes()

@@ -639,6 +639,48 @@
           "B10"
         ],
         "sha256": "ac601622cf1d4c72436638f2ece28907537044dc5ca954201fa321fd1ba7db70"
+      },
+      {
+        "sha256": "3ad1c2642a9af206101f1051d65a76f26ffe2f4633b6a856825fb9757cc176bf",
+        "kind": "historical_report",
+        "source_ids": [
+          "B09"
+        ]
+      },
+      {
+        "sha256": "c8f503f6e06d6061c52a66725ee57fcaa661c630e02c8410d41925b76f94c493",
+        "kind": "historical_report",
+        "source_ids": [
+          "B09"
+        ]
+      },
+      {
+        "sha256": "83b5fca2612e1126bee0a0b493d30fec84eab9a35bd56e2eee66e9c0e695ce54",
+        "kind": "historical_report",
+        "source_ids": [
+          "B09"
+        ]
+      },
+      {
+        "sha256": "3dac0b226d26ac218a9619649a7fb2b542af48dcd8b708275aded7b4750478aa",
+        "kind": "historical_report",
+        "source_ids": [
+          "B09"
+        ]
+      },
+      {
+        "sha256": "006baeee3d5cf7579020199c8c81ac87fba45199930b9a221b4f0d6a286c9131",
+        "kind": "historical_report",
+        "source_ids": [
+          "B10"
+        ]
+      },
+      {
+        "sha256": "8b3b645f99eeea2b96b429b987ae94f88c63eeb97dcc5d2480803ab0ad992561",
+        "kind": "historical_report",
+        "source_ids": [
+          "B10"
+        ]
       }
     ],
     "studies/research-engineering.md": [
@@ -1039,6 +1081,14 @@
           "IX1",
           "IX3",
           "IX4"
+        ]
+      },
+      {
+        "sha256": "ea8b855832f3166bc7e0a6f65578f33008d259bace187e8e881c2eabd7ded94d",
+        "kind": "historical_report",
+        "source_ids": [
+          "IX2",
+          "IX3"
         ]
       }
     ],
@@ -1559,6 +1609,23 @@
         "sha256": "3659b6e7c9756d3f31c0cb1e80e013e313494cc52e3cec057e97e5375e0af09d",
         "kind": "documentation",
         "source_ids": []
+      },
+      {
+        "sha256": "49e89c5d10eb945e543e1d63f6a30030f9ee6a8f5ec7cec6aa0b1dd176b22f04",
+        "kind": "historical_report",
+        "source_ids": [
+          "ORBF1",
+          "ORBF2"
+        ]
+      },
+      {
+        "sha256": "0e064d079b24d2f3d52935826ea5dd1e8d8f4408eb2aa1c09c10ec8d5bbfbf45",
+        "kind": "historical_report",
+        "source_ids": [
+          "US5D",
+          "US5O",
+          "US5M"
+        ]
       }
     ],
     "studies/orb-setup-filters-appendix.md": [
@@ -3421,6 +3488,50 @@
       ],
       "inputs": {
         "data/usdjpy-london-orb-public.json": "00387f261bc6aaeaa2b64b1f1f70cbef74a9510d88390e5a768642dee9c0de82"
+      }
+    },
+    {
+      "path": "figures/orb-cash-history.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "ORBF1",
+        "ORBF2"
+      ],
+      "inputs": {
+        "data/period-curves.json": "a7b555759edf082e9b8d51695ae5324be4fced8398ebf2e80676874f01bc7111"
+      }
+    },
+    {
+      "path": "figures/orb-timing-history.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "US5D",
+        "US5O",
+        "US5M"
+      ],
+      "inputs": {
+        "data/period-curves.json": "a7b555759edf082e9b8d51695ae5324be4fced8398ebf2e80676874f01bc7111"
+      }
+    },
+    {
+      "path": "figures/orbindex-history.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "IX2",
+        "IX3"
+      ],
+      "inputs": {
+        "data/period-curves.json": "a7b555759edf082e9b8d51695ae5324be4fced8398ebf2e80676874f01bc7111"
+      }
+    },
+    {
+      "path": "figures/macro-history.svg",
+      "renderer": "scripts/research_figures.py",
+      "source_ids": [
+        "B09"
+      ],
+      "inputs": {
+        "data/period-curves.json": "a7b555759edf082e9b8d51695ae5324be4fced8398ebf2e80676874f01bc7111"
       }
     }
   ],

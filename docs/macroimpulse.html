@@ -27,7 +27,7 @@
 <main id="content" tabindex="-1" class="shell">
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#research">Studies</a>
 <span aria-hidden="true"> / </span><span aria-current="page">News-Release Trading</span></nav>
-<article><div class="article-head">
+<article class="study-expanded"><div class="article-head">
 <p class="kicker">Rules, results and research decisions</p>
 <h1>News-Release Trading: poor live execution</h1>
 <p class="lead">A scheduled-news strategy tested historical momentum, then confronted the spreads, slippage and fills available around real releases.</p>
@@ -37,34 +37,71 @@
 <p>This is a practical execution decision, not a verified broker-by-broker measurement of live trading costs. The historical tests used narrower cost assumptions.</p></div></div>
 </div><div class="article-layout">
 <nav class="contents" aria-label="Article contents"><strong>In this study</strong>
-<ul><li><a href="#section-1">Why I shelved this</a></li><li><a href="#section-2">What the strategy attempted</a></li><li><a href="#section-3">What the backtest could, and couldn&#x27;t, show</a></li><li><a href="#verification">Data and verification</a></li></ul></nav>
+<ul><li><a href="#section-1">Why I shelved this</a></li><li><a href="#section-2">What the strategy attempted</a></li><li><a href="#section-3">What the backtest could, and couldn&#x27;t, show</a></li><li><a href="#section-4">How profit accumulated</a></li><li><a href="#section-5">Did skipping wide spreads help?</a></li><li><a href="#section-6">What if both orders triggered?</a></li><li><a href="#verification">Data and verification</a></li></ul></nav>
 <div class="reading"><section id="section-1">
 <h2>Why I shelved this</h2>
 <p>The problem was execution, not a lack of interesting historical signals. Around scheduled releases, spreads widened, orders filled away from intended prices and slippage consumed too much of the move. Those were the conditions faced across the brokers tried.</p>
+<details><summary>What the execution evidence can support</summary>
 <p>That was enough to stop pursuing the strategy. It does not establish that every news-trading approach is unworkable, and there is no new verified broker-level slippage study behind this decision.</p>
-<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#b08">Execution rules</a></p>
+</details>
 </section><section id="section-2">
 <h2>What the strategy attempted</h2>
 <p>Before a scheduled release, the strategy placed triggers on both sides of the market. A sharp move could activate one side; a stop-out could leave the opposite trigger available. Bid and Ask prices, order timing and broker fills are central to whether such a setup can be traded.</p>
 <figure class="figure-block">
-<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
+<p class="figure-note">Scroll sideways for detail.</p>
 <section class="figure-scroll" tabindex="0" aria-label="Figure: What the strategy attempted">
 <a class="chart" href="plots/macro-mechanics.svg"><img src="plots/macro-mechanics.svg" width="950" height="446" alt="Fictional two-sided order triggers with protective and possible opposite-side exits" loading="lazy"></a>
 </section>
 <figcaption>Conceptual order mechanics, not a measured historical fill or price path. <a href="plots/macro-mechanics.svg">Open full-size figure</a></figcaption></figure>
-<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#b08">Execution rules</a></p>
 </section><section id="section-3">
 <h2>What the backtest could, and couldn&#x27;t, show</h2>
 <p>The 2023–2024 high-impact baseline recorded 1,396 trades and +$4,250.48 under historical spread-only accounting, before commission. That justified further investigation; it did not prove that trades could be filled at those prices during live releases.</p>
+<details><summary>Why the spread filter mattered</summary>
 <p>A separate spread-filter comparison removed profitable trades rather than improving the historical result. The tested interventions did not solve the execution conditions that ultimately mattered.</p>
+</details>
 <figure class="figure-block">
-<p class="figure-note">Scroll within the figure to explore it at a readable size.</p>
+<p class="figure-note">Scroll sideways for detail.</p>
 <section class="figure-scroll" tabindex="0" aria-label="Figure: What the backtest could, and couldn&#x27;t, show">
 <a class="chart" href="plots/macro-baseline.svg"><img src="plots/macro-baseline.svg" width="922" height="425" alt="Historical FX news baseline trades and spread-only results by currency pair and year" loading="lazy"></a>
 </section>
 <figcaption>Historical spread-only outcomes must not be read as independently verified live profitability. <a href="plots/macro-baseline.svg">Open full-size figure</a></figcaption></figure>
-<p class="citation">Research evidence: <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#b09">Historical baseline</a></p>
-</section><section id="verification"><h2>Data and verification</h2><p>Published aggregates reproduce the charts. Backtests require private quotes and strategy code.</p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/news-research.md">Complete research record</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/macro-public.json">Published aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/security.md#reproduce-the-checks">Reproduce the figures</a></p></section></div>
+</section><section id="section-4">
+<h2>How profit accumulated</h2>
+<p>The frozen spread filter was tested on 2021 and 2022, before the 2023 and 2024 baseline in calendar time. These are separate simulations.</p>
+<details><summary>How to read the two lines</summary>
+<p>I summed realised dollars by exit month. The records do not establish a common risk unit or a starting account balance. This comparison cannot show performance on fresh future releases.</p>
+</details>
+<figure class="figure-block">
+<p class="figure-note">Scroll sideways for detail.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: How profit accumulated">
+<a class="chart" href="plots/macro-history.svg"><img src="plots/macro-history.svg" width="920" height="488" alt="Two cumulative dollar paths with a reset between the earlier test and the baseline." loading="lazy"></a>
+</section>
+<figcaption>The filter earned +$2,733.57 in its own sample. The baseline earned +$4,250.48 in a different sample. Compare filters on matching dates below. <a href="plots/macro-history.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-5">
+<h2>Did skipping wide spreads help?</h2>
+<p>No. The tighter filter skipped three trades. All three were winners.</p>
+<details><summary>Compare the rules on the same releases</summary>
+<p>The control earned $2,741.19 across 700 closes. The tighter rule earned $2,733.57 across 697 closes. Both include spread and exclude commission.</p>
+</details>
+<figure class="figure-block">
+<p class="figure-note">Scroll sideways for detail.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Did skipping wide spreads help?">
+<a class="chart" href="plots/macro-spread-filter.svg"><img src="plots/macro-spread-filter.svg" width="922" height="425" alt="Matched spread-filter comparison showing lost winners." loading="lazy"></a>
+</section>
+<figcaption>The filter reduced profit by $7.62. Events that triggered both sides contributed the same amount under either rule. <a href="plots/macro-spread-filter.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-6">
+<h2>What if both orders triggered?</h2>
+<p>The second trade recovered part of the first loss. Cancelling it would have made those events worse.</p>
+<details><summary>Inspect the order sequence</summary>
+<p>In all 139 double triggers examined, the first trade had stopped out before the second opened. The first trades lost $287.99. The reversals recovered $188.22.</p>
+</details>
+<figure class="figure-block">
+<p class="figure-note">Scroll sideways for detail.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: What if both orders triggered?">
+<a class="chart" href="plots/macro-sequential.svg"><img src="plots/macro-sequential.svg" width="922" height="425" alt="First losses and partial recovery from the opposite trades." loading="lazy"></a>
+</section>
+<figcaption>The two legs together lost $99.77 before commission. <a href="plots/macro-sequential.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="verification"><h2>Data and verification</h2><p>Published aggregates reproduce the charts. Backtests require private quotes and strategy code.</p><details><summary>Evidence by research step</summary><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#b08">Execution rules</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#b09">Historical baseline</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#b10">Sequential reversals</a></p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/data/period-curves.json">Cumulative chart data</a></p></details><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/news-research.md">Complete research record</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/macro-public.json">Published aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/security.md#reproduce-the-checks">Reproduce the figures</a></p></section></div>
 </div></article>
 <nav class="related" aria-label="Study navigation"><a href="ror-retest.html">FX Opening Range Breakouts</a> · <a href="noise-band-momentum.html">Noise Band Momentum</a> · <a href="usdjpy-london-orb.html">London Breakout</a> · <a href="orb-setup-filters.html">ORB Setup and Filters</a> · <a href="orbindex.html">ORBINDEX</a></nav>
 </main>

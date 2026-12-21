@@ -278,3 +278,9 @@ This is a separate study from [ORBINDEX](orbindex.md). I directed the research q
 The [timing-search aggregate](../data/us500-timing-public.json) and [renderer](../scripts/render_us500_timing.py) reproduce the extension's figures. Original strategy replay, date-block inference and Monte Carlo calibration require retained private evidence.
 
 *Presentation revised 6 December 2026. The original research conclusions stand.*
+
+## Reading the cumulative figures
+
+The US500 primary earned +70.55R in discovery, then +4.69R and +2.22R. The gaps separate tests. The line sums verified closes, including a trade from an incompletely observed session.
+
+After the January 2024 split, the same trades made +12.49R gross and lost 3.51R with an extra 0.05R charged per close.

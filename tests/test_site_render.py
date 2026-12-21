@@ -14,6 +14,34 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class SiteRenderingTests(unittest.TestCase):
+    def test_legacy_period_charts_keep_study_boundaries_and_units(self):
+        curves = json.loads((ROOT / "data/period-curves.json").read_text(encoding="utf-8"))
+        for name, slug, boundary, totals in [
+            ("orb-cash", "orb-setup-filters", "202506", [77.46]),
+            ("orb-timing", "orb-setup-filters", "202401", [83.06, 46.16]),
+            ("orbindex", "orbindex", "202401", [200.81, 269.71, 231.07]),
+            ("macro", "macroimpulse", "202301", [2733.57, 4250.48]),
+        ]:
+            filename = name + "-history.svg"
+            page = (ROOT / "docs" / (slug + ".html")).read_text(encoding="utf-8")
+            self.assertIn("plots/" + filename, page)
+            self.assertGreater(page.count("<details>"), 2)
+            spec = curves[filename]
+            self.assertEqual(spec["boundary"], boundary)
+            self.assertEqual("OUT OF SAMPLE" in spec["periods"], name != "macro")
+            for line, total in zip(spec["series"], totals, strict=True):
+                segments = line["segments"]
+                self.assertEqual(segments[0][0][1], 0)
+                self.assertAlmostEqual(segments[-1][-1][1], total, places=2)
+                for previous, following in zip(segments, segments[1:]):
+                    self.assertLess(previous[-1][0], following[0][0])
+                    self.assertEqual(previous[-1][1], following[0][1])
+        self.assertEqual([s[0][0] for s in curves["orb-cash-history.svg"]["series"][0]["segments"]],
+                         ["202003", "202506", "202604"])
+        news = curves["macro-history.svg"]
+        self.assertIn("USD", news["title"])
+        self.assertEqual(news["series"][1]["segments"][0][0], ["202301", 0])
+
     def test_social_metadata_and_linkedin_identity_are_present(self):
         base = 'https://vda93.github.io/systematic-research-lab/'
         linkedin = 'https://www.linkedin.com/in/andrew-vu-4861b9191/'
