@@ -382,7 +382,7 @@ def landing(root: Path, studies: dict[str, dict[str, str]]) -> bytes:
 <nav aria-label="Research links"><a href="#research">Browse studies</a>
 <a href="#evidence">Reading the charts</a><a href="{LINKEDIN}">LinkedIn</a></nav>
 </section>
-<section id="method" class="method"><h2>Research process</h2>
+<section id="method" class="method"><details><summary>Research process</summary>
 <p><strong>01. Hypothesis formation</strong></p>
 <p>Identify a potential market inefficiency through academic literature, empirical observations or existing trading strategies. Establish an economic rationale and define what would invalidate the hypothesis.</p>
 <p><strong>02. Experimental design</strong></p>
@@ -396,7 +396,7 @@ def landing(root: Path, studies: dict[str, dict[str, str]]) -> bytes:
 <p><strong>06. Engineering and deployment</strong></p>
 <p>For strategies that warrant further development, verify consistency between research and execution implementations. Evaluate broker-specific conditions, portfolio risk, order handling and operational reliability before considering deployment.</p>
 <p><em>Research can stop at any stage. A profitable backtest alone does not qualify a strategy for deployment.</em></p>
-</section>
+</details></section>
 <section id="research"><h2>Studies</h2>{"".join(cards)}</section>
 <section class="method" id="evidence"><h2>Reading the results</h2>
 <p>These are historical simulations. Each study explains what I tested, what I concluded and what the evidence leaves open.</p>

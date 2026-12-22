@@ -73,7 +73,10 @@ class SiteRenderingTests(unittest.TestCase):
         self.assertEqual(tuple(re.findall(r"<strong>([^<]+)</strong>", process)), stages)
         self.assertIn("Research can stop at any stage.", process)
         self.assertIn("A profitable backtest alone does not qualify a strategy for deployment.", process)
-        self.assertNotIn("<details>", process)
+        self.assertIn("<details><summary>Research process</summary>", process)
+        self.assertEqual(process.count("<details"), 1)
+        self.assertLess(process.index("</summary>"), process.index(stages[0]))
+        self.assertLess(process.index("qualify a strategy for deployment."), process.index("</details>"))
         self.assertNotIn("ror-retest.html", process)
         for slug in STUDIES:
             page = (ROOT / "docs" / (slug + ".html")).read_text(encoding="utf-8")
