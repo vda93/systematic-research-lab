@@ -382,15 +382,20 @@ def landing(root: Path, studies: dict[str, dict[str, str]]) -> bytes:
 <nav aria-label="Research links"><a href="#research">Browse studies</a>
 <a href="#evidence">Reading the charts</a><a href="{LINKEDIN}">LinkedIn</a></nav>
 </section>
-<section id="method" class="method"><h2>How I test a strategy</h2>
-<ul>
-<li><strong>Hypothesis.</strong> What market behaviour might create an edge, and what evidence would rule it out?</li>
-<li><strong>Trading rules.</strong> I specify entries, exits, position sizing, costs and what the strategy needs to beat.</li>
-<li><strong>Discovery backtest.</strong> I explore variations on the development sample and check whether nearby settings give similar results.</li>
-<li><strong>Out-of-sample (OOS) test.</strong> I freeze the rules and evaluate them on later data. I flag dates already seen in related research.</li>
-<li><strong>Post-OOS analysis.</strong> I check whether the result depends on a few big wins, survives higher costs or beats random alternatives. Revised rules need fresh data.</li>
-<li><strong>Engineering for deployment.</strong> If the evidence holds up, I check that the implementation matches the backtest and test order handling, risk limits and recovery from failures. Live trading requires a separate decision.</li>
-</ul>
+<section id="method" class="method"><h2>Research process</h2>
+<p><strong>01. Hypothesis formation</strong></p>
+<p>Identify a potential market inefficiency through academic literature, empirical observations or existing trading strategies. Establish an economic rationale and define what would invalidate the hypothesis.</p>
+<p><strong>02. Experimental design</strong></p>
+<p>Translate the hypothesis into explicit trading rules. Define benchmarks, transaction costs, evaluation periods and acceptance criteria. Verify data quality and implementation correctness before evaluating profitability.</p>
+<p><strong>03. Discovery and backtesting</strong></p>
+<p>Reconstruct historical trades using tick-level market data where available. Investigate parameter sensitivity, performance across market conditions and the stability of neighbouring configurations.</p>
+<p><strong>04. Out-of-sample validation</strong></p>
+<p>Freeze selected configurations and evaluate them on reserved historical data where available. Assess whether the observed behaviour persists after transaction costs, accounting for previous exposure to the evaluation period.</p>
+<p><strong>05. Robustness and post-OOS analysis</strong></p>
+<p>Investigate whether results can be explained by chance, overfitting, favourable market conditions or concentrated returns. Depending on the hypothesis, apply placebo comparisons, permutation tests, Monte Carlo simulations, block bootstrapping, PBO and DSR.</p>
+<p><strong>06. Engineering and deployment</strong></p>
+<p>For strategies that warrant further development, verify consistency between research and execution implementations. Evaluate broker-specific conditions, portfolio risk, order handling and operational reliability before considering deployment.</p>
+<p><em>Research can stop at any stage. A profitable backtest alone does not qualify a strategy for deployment.</em></p>
 </section>
 <section id="research"><h2>Studies</h2>{"".join(cards)}</section>
 <section class="method" id="evidence"><h2>Reading the results</h2>
