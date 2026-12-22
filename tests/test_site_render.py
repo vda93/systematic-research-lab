@@ -46,7 +46,7 @@ class SiteRenderingTests(unittest.TestCase):
     def test_selection_labels_and_reader_controls(self):
         for slug, study in STUDIES.items():
             page = (ROOT / "docs" / (slug + ".html")).read_text(encoding="utf-8")
-            self.assertIn("How I judged the result", page)
+            self.assertIn("What I checked", page)
             self.assertIn('<details class="mobile-contents">', page)
             self.assertNotIn("TradingBotHQ", page)
             self.assertNotIn("ORBINDEX", page)

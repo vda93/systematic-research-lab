@@ -31,11 +31,11 @@ META = {
     "index": ("Systematic Trading Research | Andrew Vu",
               "Robustness, validation and execution in systematic trading research. Selected studies by Andrew Vu."),
     "us500-breakout-timing": ("US500 Breakout Timing | Andrew Vu",
-                              "A full-day search for breakout signals and a frozen test of the shortlist."),
+                              "I varied the start of the opening range, then tested the shortlist on later dates."),
     "orbindex": ("Global Index Breakouts | Andrew Vu",
-                 "A timing search, frozen index portfolios and later economic evaluation, with source evidence and limitations."),
+                 "Why three German index portfolios lost money at fixed trade sizes, even though two gained in units of risk."),
     "macroimpulse": ("Trading Economic News | Andrew Vu",
-                      "News-release backtests met the reality of spreads, poor fills and slippage. Why the research was shelved."),
+                      "Why I stopped trading news releases even though the historical test made money."),
     "orb-setup-filters": ("Opening-Range Breakout | Filters and Later Performance",
                           "How trend and volatility filters performed on US index breakouts after the cash open."),
 }
@@ -259,7 +259,7 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
             parts.append(f'<figcaption>{public_text(section["caption"], values)} '
                          f'<a href="plots/{section["figure"]}">Open full-size figure</a></figcaption></figure>')
         if section.get("figure", "").endswith("-history.svg"):
-            parts.append('<p><a href="index.html#evidence">How to read the chart and its test periods</a></p>')
+            parts.append('<p><a href="index.html#evidence">How to read the chart</a></p>')
         parts.append("</section>")
         sections.append("\n".join(parts))
     technical = source(study["technical"], "Complete research record")
@@ -291,7 +291,7 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
                       if "extension_data" in study else "")
     verification = (
         '<section id="verification"><h2>Data and verification</h2>'
-        '<p>Published aggregates reproduce the charts. Backtests require private quotes and strategy code.</p>'
+        '<p>You can rebuild the charts from the published data. To rerun the backtests, you’d also need the private quotes and strategy code.</p>'
         f'{details}<p>{technical}{appendix} · {source(data, "Published aggregate data")}{extension_data} · '
         f'{source("docs/security.md#reproduce-the-checks", "Reproduce the figures")}</p>'
         '</section>'
@@ -345,7 +345,7 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
 {summary_paragraphs}</div>
 <div class="limitation-panel"><p><strong>Main limitation.</strong></p>
 <p>{public_text(study["caveat"], values)}</p></div></div>
-<details><summary>How I judged the result</summary>
+<details><summary>What I checked</summary>
 <p>{public_text(study["primary"], values)}</p><p>{public_text(study["limits"], values)}</p>
 {"<ul>" + extra_links + "</ul>" if extra_links else ""}</details>
 {reading_paths}</div><div class="article-layout">
@@ -360,13 +360,13 @@ def article(root: Path, slug: str, study: dict, values: dict[str, str]) -> bytes
 
 def landing(root: Path, studies: dict[str, dict[str, str]]) -> bytes:
     summaries = {
-        "ror-retest": "Buying at a fixed time earned more than waiting for a breakout. The drop from peak to trough on closed trades was nearly four times as large.",
-        "noise-band-momentum": "The Nasdaq rule stayed profitable on the reserved dates. Across both periods, waiting one second to enter cut the gain by about a third.",
-        "usdjpy-london-orb": "Ten winning trades accounted for almost all the later profit on USDJPY.",
-        "orb-setup-filters": "Buying breakouts lost money in both later tests. Allowing short trades as well left a small gain after modeled commission.",
-        "us500-breakout-timing": "Several start times looked promising. After costs, none of the shortlisted rules showed convincing evidence of a positive average return.",
-        "orbindex": "Two portfolios gained when measured in units of risk. With the same number of contracts on every trade, all three lost euros.",
-        "macroimpulse": "The backtest looked profitable. Around announcements, I often had to pay more to buy or accept less to sell.",
+        "ror-retest": "Buying on a schedule earned more than waiting for a breakout. The biggest drop from peak to trough on closed trades was nearly four times as deep.",
+        "noise-band-momentum": "The Nasdaq rule still made money on dates I’d set aside. Across the full test, a one-second delay cost about a third of the gain.",
+        "usdjpy-london-orb": "Take out the ten biggest wins and almost all the profit from the later USDJPY test disappears.",
+        "orb-setup-filters": "Every buy-only setup I took forward lost money in both later tests. One rule that also sold short kept a small gain after commission.",
+        "us500-breakout-timing": "I tried starting the range at different times throughout the day. After costs, none of the shortlisted rules passed the test for a positive average return.",
+        "orbindex": "Two German portfolios gained in units of risk. When I kept the number of contracts fixed, all three lost money.",
+        "macroimpulse": "The backtest assumed I could trade at the quoted prices. Around news releases, I often couldn’t.",
     }
     cards = []
     for slug, study in STUDIES.items():
@@ -378,37 +378,37 @@ def landing(root: Path, studies: dict[str, dict[str, str]]) -> bytes:
         )
     body = f"""<section class="intro" id="about">
 <h1>Systematic trading research</h1>
-<p>I study short-term trading rules in currencies and stock indices. When a backtest shows a profit, does the rule still work on different dates and after trading costs?</p>
+<p>I test short-term trading ideas in currencies and stock indices. Each study follows a rule from its first backtest to the point where I decided to keep testing or stop.</p>
 <nav aria-label="Research links"><a href="#research">Browse studies</a>
 <a href="#evidence">Reading the charts</a><a href="{LINKEDIN}">LinkedIn</a></nav>
 </section>
 <section id="method" class="method"><details><summary>Research process</summary>
 <p><strong>01. Hypothesis formation</strong></p>
-<p>Identify a potential market inefficiency through academic literature, empirical observations or existing trading strategies. Establish an economic rationale and define what would invalidate the hypothesis.</p>
+<p>I start with a pattern I’ve seen in prices, a paper or an existing strategy. Why might it persist, and what result would convince me I’m wrong?</p>
 <p><strong>02. Experimental design</strong></p>
-<p>Translate the hypothesis into explicit trading rules. Define benchmarks, transaction costs, evaluation periods and acceptance criteria. Verify data quality and implementation correctness before evaluating profitability.</p>
+<p>Before I look at profits, I decide what to trade, when to enter and exit, how much to risk and what the rule has to beat. I set the test dates and costs, then check the data and make sure the code takes the trades I intended.</p>
 <p><strong>03. Discovery and backtesting</strong></p>
-<p>Reconstruct historical trades using tick-level market data where available. Investigate parameter sensitivity, performance across market conditions and the stability of neighbouring configurations.</p>
+<p>I replay trades on historical quotes, tick by tick where possible. If one setting stands out, I try nearby settings and check which market conditions account for the gains.</p>
 <p><strong>04. Out-of-sample validation</strong></p>
-<p>Freeze selected configurations and evaluate them on reserved historical data where available. Assess whether the observed behaviour persists after transaction costs, accounting for previous exposure to the evaluation period.</p>
+<p>I freeze the rules before testing them on later dates. Where possible, I set those dates aside from the start. If I’ve seen them in related work, I say so. I check what’s left after costs.</p>
 <p><strong>05. Robustness and post-OOS analysis</strong></p>
-<p>Investigate whether results can be explained by chance, overfitting, favourable market conditions or concentrated returns. Depending on the hypothesis, apply placebo comparisons, permutation tests, Monte Carlo simulations, block bootstrapping, PBO and DSR.</p>
+<p>Could a random rule have done as well? Did a few trades carry the result? I use different checks for different questions, including placebos, permutations, Monte Carlo simulations and block bootstraps. I also use the Probability of Backtest Overfitting (PBO) and Deflated Sharpe Ratio (DSR) to assess how much trying multiple settings might have influenced the result.</p>
 <p><strong>06. Engineering and deployment</strong></p>
-<p>For strategies that warrant further development, verify consistency between research and execution implementations. Evaluate broker-specific conditions, portfolio risk, order handling and operational reliability before considering deployment.</p>
+<p>If the results justify more work, I check whether the trading software and the backtest agree on individual trades. I also test how the software handles broker restrictions, rejected orders, portfolio risk limits and restarts.</p>
 <p><em>Research can stop at any stage. A profitable backtest alone does not qualify a strategy for deployment.</em></p>
 </details></section>
 <section id="research"><h2>Studies</h2>{"".join(cards)}</section>
 <section class="method" id="evidence"><h2>Reading the results</h2>
-<p>These are historical simulations. Each study explains what I tested, what I concluded and what the evidence leaves open.</p>
+<p>The charts show simulated trades. The details below each result explain which dates counted, what the trades cost in the model and where the data fell short.</p>
 <details><summary>What does the vertical line mean?</summary>
-<p>Read the label above the line. A reserved test uses dates held back during development. A later test can include dates seen in related work. A retrospective comparison applies choices made with hindsight. The news study resets between two separate tests.</p>
+<p>The date tells you when the sample changed. The label tells you what I knew at the time. I held reserved dates back during development. I may have seen other dates in related work. In a retrospective comparison, I already knew the results when I chose the portfolios. The news chart starts from zero twice because it shows separate tests.</p>
 </details>
 <details><summary>What are R and drawdown?</summary>
-<p>R measures profit or loss relative to a trade’s initial risk. A gain of one R equals the amount initially at risk. In a portfolio, budget-R refers to the risk shared across the positions. A rising R curve can still correspond to a dollar loss if the losing trades risked more money.</p>
-<p>Drawdown measures the fall from a previous peak. A chart of closed trades can miss losses while a position is open. Monthly or quarterly points can also hide declines between observations.</p>
+<p>One R is the amount at risk when a trade opens. A gain of one R means the trade earned as much as it initially risked. A portfolio can gain in R and lose money if the losing trades risk more dollars. For portfolios that share a risk budget, I report results in budget-R.</p>
+<p>Drawdown is the drop from an earlier peak. A chart built from closed trades misses losses while trades are open. Monthly and quarterly charts can also hide a fall and recovery between two points.</p>
 </details>
 <details><summary>How do I check whether a result could be luck?</summary>
-<p>Trying many settings gives even a weak idea chances to look good. Depending on the study, I compare random trading rules, check whether the best settings still rank well on other dates, or resample groups of nearby days to estimate uncertainty. These checks reuse history. They cannot create fresh test data.</p>
+<p>Try enough settings and some will look good by chance. I check how often a random rule does as well, or whether the best settings still rank well on other dates. When nearby days tend to move together, I resample them in blocks. These checks use data I’ve already seen. A revised rule still needs a fresh test.</p>
 </details>
 <nav aria-label="Methods and sources">{source("docs/empirical-methods.md", "Research methods")} {source("docs/evidence.md", "Evidence register")} {source("docs/security.md#reproduce-the-checks", "Reproduce figures")}</nav>
 </section>"""

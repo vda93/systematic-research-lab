@@ -8,16 +8,16 @@ STUDIES = json.loads(r"""{
   "ror-retest": {
     "name": "FX Opening Range Breakouts",
     "topic": "FX breakout comparison",
-    "subtitle": "Should you buy when the clock says so, or wait for price to break the morning range? I tested both on USDJPY and AUDJPY.",
-    "decision": "Buying at the same time without waiting for a breakout earned more. Its closed drawdown was nearly four times as deep. Order rejections differed sharply, so the comparison cannot isolate the effect of waiting.",
-    "caveat": "Portfolio selection used previously seen outcomes. The later comparison is too short to establish a winner.",
+    "subtitle": "Both rules bought the US and Australian dollars against the yen. One waited for a breakout. The other bought on a schedule.",
+    "decision": "Buying on schedule earned more, but the drawdown on closed trades was nearly four times as deep. The gap in rejected orders makes it hard to tell how much waiting helped.",
+    "caveat": "I’d already seen the historical results when I chose the portfolios. Their ranking flipped in the short follow-up, which left me without a clear winner.",
     "sections": [
       {
-        "heading": "How far is too far to chase?",
+        "heading": "When the entry price is already too high",
         "paragraphs": [
           "{valueaa}",
           "{valueab}",
-          "That test uses the original range geometry even when I later change the exit. Otherwise, a more distant target could let extra trades through the entry filter and I would be comparing different signals."
+          "I kept that entry test even when I changed the exit. Moving the target further away could otherwise let more trades qualify. Then I’d be testing two changes at once."
         ],
         "sources": [
           "RROR"
@@ -28,9 +28,9 @@ STUDIES = json.loads(r"""{
         "caption": "Illustrative prices. A wick above the range does not qualify. The close triggers the check and the ask determines whether there is room to enter."
       },
       {
-        "heading": "How did the portfolios perform across the split?",
+        "heading": "Two portfolios chosen in hindsight",
         "paragraphs": [
-          "I chose the portfolios after seeing historical results. The shaded area shows how these allocations would have performed on later dates. Only the final matched comparison held both allocations fixed after selection.",
+          "The shaded dates came later, but I’d seen both periods when I chose the portfolios. The first comparison with the allocations fixed in advance comes at the end of this study.",
           "{valueac}"
         ],
         "sources": [
@@ -38,9 +38,9 @@ STUDIES = json.loads(r"""{
         ],
         "chapter": "Performance",
         "detail": [
-          "Returns are added before rounding. The vertical marker shows the first calendar day of the later test. Monthly totals hide fluctuations within each month."
+          "The line carries the earlier gains and losses across the split. I added the returns before rounding. The monthly points can hide a drawdown and recovery within the same month."
         ],
-        "label": "Returns by period and how to read the line",
+        "label": "Period totals and chart assumptions",
         "fold": true,
         "table": {
           "heading": [
@@ -69,7 +69,7 @@ STUDIES = json.loads(r"""{
         "caption": "{valueal}"
       },
       {
-        "heading": "What happens if I let winners run?",
+        "heading": "Bigger targets meant longer losing streaks",
         "paragraphs": [
           "{valueam}"
         ],
@@ -120,7 +120,7 @@ STUDIES = json.loads(r"""{
         }
       },
       {
-        "heading": "Why the longer targets became harder to judge",
+        "heading": "What went missing in the longer trades",
         "paragraphs": [
           "{valuebi}"
         ],
@@ -135,10 +135,10 @@ STUDIES = json.loads(r"""{
         "fold": false,
         "figure": "ror-retest-coverage.svg",
         "alt": "Complete price histories become scarce at distant targets",
-        "caption": "The stricter reconstruction changed the denominator. Bars count fully observed rules, including losing ones. They do not measure profitability."
+        "caption": "Each bar counts rules I could follow from entry to exit, including the ones that lost money. Longer targets left fewer rules to compare."
       },
       {
-        "heading": "Would a wider stop survive the next period?",
+        "heading": "Giving each trade more room",
         "paragraphs": [
           "{valuebm}"
         ],
@@ -195,7 +195,7 @@ STUDIES = json.loads(r"""{
         }
       },
       {
-        "heading": "Could buying at the same time do as well?",
+        "heading": "Buying on the clock",
         "paragraphs": [
           "{valueck}"
         ],
@@ -205,7 +205,7 @@ STUDIES = json.loads(r"""{
         "detail": [
           "{valuecl}",
           "{valuecm}",
-          "{valuecn}"
+          "For the scheduled entry, the replay recorded {rejections} for the breakout rule. I measured drawdown using closed trades grouped by setup date. Waiting may have changed when capital was tied up, so I can’t say what caused the smaller drawdown."
         ],
         "label": "Entry times, position weights and rejected orders",
         "fold": false,
@@ -214,7 +214,7 @@ STUDIES = json.loads(r"""{
         "caption": "Drawdown is shown as a positive loss magnitude. This calculation omits open losses. The marked drawdowns in the portfolio table use a different path."
       },
       {
-        "heading": "Could a random rule do as well?",
+        "heading": "Was it the direction or the hour?",
         "paragraphs": [
           "{valueco}"
         ],
@@ -230,7 +230,7 @@ STUDIES = json.loads(r"""{
         "fold": true
       },
       {
-        "heading": "Permutation and Monte Carlo tests",
+        "heading": "Losing streaks and the cost of trading",
         "paragraphs": [
           "{valuecr}"
         ],
@@ -270,7 +270,7 @@ STUDIES = json.loads(r"""{
         }
       },
       {
-        "heading": "What changed in the three-way portfolio?",
+        "heading": "Adding an earlier yen trade",
         "paragraphs": [
           "{valuede}"
         ],
@@ -380,9 +380,9 @@ STUDIES = json.loads(r"""{
         "caption": "{valueff}"
       },
       {
-        "heading": "Did the baseline lead all the way?",
+        "heading": "September made the difference",
         "paragraphs": [
-          "September accounted for most of the difference. In October the three-way portfolio made money while the baseline lost it. The reversal within the comparison is a warning against projecting any one month forward."
+          "Most of the baseline’s lead came in September. In October the three-rule portfolio made money while the baseline lost it."
         ],
         "sources": [
           "RROR"
@@ -392,7 +392,7 @@ STUDIES = json.loads(r"""{
         "caption": "Returns follow the date of the setup. November ends on the last date for which all four rules had comparable coverage."
       },
       {
-        "heading": "Which trade changed the ranking?",
+        "heading": "The trade that changed the ranking",
         "paragraphs": [
           "{valuefg}"
         ],
@@ -401,10 +401,10 @@ STUDIES = json.loads(r"""{
         ],
         "figure": "ror-retest-attribution.svg",
         "alt": "One extra USDJPY trade explains most of the gap",
-        "caption": "Average the first and third rows for the baseline. Average the second, third and fourth for the challenger. Shared signals make the two results dependent."
+        "caption": "For the baseline, average the first and third rows. For the alternative, average the second, third and fourth. The portfolios share signals, so their results are related."
       },
       {
-        "heading": "Selection risk · PBO and DSR",
+        "heading": "How often did the best portfolio fall behind?",
         "paragraphs": [
           "{valuefh}"
         ],
@@ -443,7 +443,7 @@ STUDIES = json.loads(r"""{
         }
       },
       {
-        "heading": "What remains unresolved?",
+        "heading": "Why I’m leaving the weights alone",
         "paragraphs": [
           "{valuefv}"
         ],
@@ -452,14 +452,14 @@ STUDIES = json.loads(r"""{
         ],
         "chapter": "Verdict",
         "detail": [
-          "{valuefw}",
+          "{blockcheck} Either portfolio could be ahead within that range. I’d need a longer run on unseen dates with the same weights and costs to tell them apart.",
           "The historical reconstruction supplies the target grid, paired stops and timing control. The portfolio review and matched extension supply the two allocation panels. Profit factor divides weighted gains by absolute weighted losses. The debit applies before weighting and is additional to bid and ask costs. Historical marked drawdowns come from saved reports. The later review checked peaks and troughs without rebuilding the entire tick path. None of these totals measures broker cash profit."
         ],
         "label": "Shorter-block sensitivity and accounting definitions",
         "fold": false
       }
     ],
-    "title": "Does waiting for a breakout improve the trade?",
+    "title": "Did waiting for a breakout help?",
     "cover": "ror-retest.svg",
     "cover_alt": "Budget-R after 0.05R sleeve debit",
     "technical": "studies/ror-retest.md",
@@ -1076,26 +1076,33 @@ STUDIES = json.loads(r"""{
       "valuefw": {
         "value": "Three complete 28-day blocks were available. The planned interval required four. A sensitivity check with 14-day blocks placed the difference between the challenger and baseline at −0.245 to +0.136 budget-R per matched day. That range permits either ranking. A longer untouched comparison with the same weights and modeled costs is the next informative test.",
         "source": "RROR"
+      },
+      "rejections": {
+        "value": "637 modeled rejections against 10",
+        "source": "RROR"
+      },
+      "blockcheck": {
+        "value": "A sensitivity check with 14-day blocks placed the difference between the challenger and baseline at −0.245 to +0.136 budget-R per matched day.",
+        "source": "RROR"
       }
     },
     "verification": [
-      "FX discovery grid and quote-gap reconstruction. The first pass and the complete-path census apply different eligibility tests.",
-      "Frozen stop comparison and same-clock benchmark. Each paired estimate uses the corresponding unchanged rule.",
-      "Portfolio qualification and matched-date extension. The selection review, placebo comparisons and resampling tests use historical returns. The historical curves combine structural and ATR discovery records with the subsequent tests on the same rules. The portfolio choices used previously viewed outcomes."
+      "The first search and the stricter reconstruction differ in how they handle gaps in quotes. For the stop comparison, I paired each change with the original rule.",
+      "The portfolio curves combine the original stop and volatility tests with later results for the same rules. I chose the portfolios after seeing historical returns. The placebo and resampling tests use that history too."
     ],
     "expanded": true,
     "market": "USDJPY and AUDJPY",
     "verdict": "No clear winner",
     "scope": "Retrospective portfolios",
-    "primary": "Compare the two allocations on matched dates after selection. The ranking reversed, but the later window was too short for the planned interval.",
-    "limits": "The same-clock comparison tests the entry rule. Random directions, shuffled trades and resampled paths cannot remove selection bias."
+    "primary": "I tested entry timing separately from portfolio choice. For the portfolio comparison I held the weights fixed and compared returns on the same dates.",
+    "limits": "The follow-up was too short for the confidence interval I’d planned. Randomising directions, shuffling trades and resampling days can’t undo the advantage of choosing portfolios in hindsight."
   },
   "noise-band-momentum": {
     "name": "Noise Band Momentum",
     "topic": "Index momentum and sizing",
-    "subtitle": "A move that looks extreme half an hour after the open might be ordinary by lunchtime. Noise Band Momentum gives the market more room as the day goes on.",
-    "decision": "The Nasdaq rule stayed profitable on the originally reserved dates. Delaying entry by one second cut the combined result by about a third. One R is the initial risk per trade.",
-    "caveat": "Missing quotes interrupt the history. The portfolio replay restarts after gaps.",
+    "subtitle": "A move that looks unusual half an hour after the open might be ordinary by lunchtime. I let the threshold rise through the day and traded only when the Nasdaq crossed it.",
+    "decision": "The rule made money on the dates I’d set aside. But across the full test, waiting just one second to enter cost about a third of the gain. I measure returns in R, the initial risk on a trade.",
+    "caveat": "Some gaps in the quotes left me unable to tell how a trade ended. In the separate portfolio test, I restarted the account after each gap.",
     "sections": [
       {
         "heading": "Why the band widens",
@@ -1108,7 +1115,7 @@ STUDIES = json.loads(r"""{
         "chapter": "The idea",
         "paper": true,
         "detail": [
-          "{valueae}",
+          "{paper}",
           "Imagine independent half-hour moves of similar variance. After four steps the variance is four times as large, but the standard deviation only doubles. I use that square-root relationship as a starting point. Actual returns can be dependent, and average true range (ATR) is only a proxy for dispersion.",
           "{valueaf}"
         ],
@@ -1119,7 +1126,7 @@ STUDIES = json.loads(r"""{
         "caption": "{valueag}"
       },
       {
-        "heading": "From a signal to an exit",
+        "heading": "From a half-hour close to a trade",
         "paragraphs": [
           "{valueah}"
         ],
@@ -1166,7 +1173,7 @@ STUDIES = json.loads(r"""{
         }
       },
       {
-        "heading": "Did the gains continue after the split?",
+        "heading": "What the Nasdaq rule earned",
         "paragraphs": [
           "{valueap}"
         ],
@@ -1175,9 +1182,9 @@ STUDIES = json.loads(r"""{
         ],
         "chapter": "Performance",
         "detail": [
-          "Returns are added before rounding. The vertical marker shows the first calendar day of the later test. Monthly totals hide fluctuations within each month."
+          "The line carries the earlier gains and losses across the split. I added the returns before rounding. The monthly points can hide a drawdown and recovery within the same month."
         ],
-        "label": "Returns by period and how to read the line",
+        "label": "Period totals and chart assumptions",
         "fold": true,
         "table": {
           "heading": [
@@ -1200,7 +1207,7 @@ STUDIES = json.loads(r"""{
         "caption": "{valueau}"
       },
       {
-        "heading": "The first backtest barely had a signal to test",
+        "heading": "Why the first backtest barely traded",
         "paragraphs": [
           "{valueav}"
         ],
@@ -1209,9 +1216,9 @@ STUDIES = json.loads(r"""{
         ],
         "chapter": "{valueaw}",
         "detail": [
-          "{valueax}",
+          "A bar could be present even when the earlier bars needed to calculate volatility were missing. I loaded the missing history before running the test again. Sometimes the platform also received a quote outside its configured trading hours. The corrected replay assumes trading was allowed throughout the research session.",
           "{valueay}",
-          "The discovery years include both weak and strong periods. The next chart counts individual completed trades, so it includes known exits on partially observed days. That distinction explains why its annual returns add to more than the primary result."
+          "The annual chart includes every trade with a known exit, even on a day I couldn’t reconstruct in full. That’s why the bars add up to more than the main result."
         ],
         "label": "Data repairs, missing quotes and exclusions",
         "fold": false,
@@ -1220,7 +1227,7 @@ STUDIES = json.loads(r"""{
         "caption": "{valueaz}"
       },
       {
-        "heading": "Did the unchanged rule keep working?",
+        "heading": "The win rate barely moved",
         "paragraphs": [
           "{valueba}"
         ],
@@ -1229,7 +1236,7 @@ STUDIES = json.loads(r"""{
         ],
         "chapter": "{valuebb}",
         "detail": [
-          "{valuebc}",
+          "The table shows why the average improved. Divide the sum of winning trades in R by the absolute sum of losing trades in R. That ratio, the profit factor, rose even though the share of trades that won barely changed.",
           "{valuebd}"
         ],
         "label": "Sample history, resolved trades and complete dates",
@@ -1290,7 +1297,7 @@ STUDIES = json.loads(r"""{
         }
       },
       {
-        "heading": "Two totals for the same backtest",
+        "heading": "Why the same backtest has two totals",
         "paragraphs": [
           "{valuebx}"
         ],
@@ -1305,7 +1312,7 @@ STUDIES = json.loads(r"""{
         "fold": false
       },
       {
-        "heading": "Did the signal beat the placebos?",
+        "heading": "Random directions and random entry times",
         "paragraphs": [
           "{valuebz}"
         ],
@@ -1321,9 +1328,9 @@ STUDIES = json.loads(r"""{
         "fold": false
       },
       {
-        "heading": "Would annual refitting help?",
+        "heading": "Changing the settings each year",
         "paragraphs": [
-          "I chose new settings using past data, then tested them on the next year. The refitted version won twice in five attempts. Delaying entries by one second did much more damage."
+          "Each year I used the history available at the time to choose settings for the following year. Changing them beat leaving them alone twice in five tries. A one-second delay in placing orders made a much bigger difference."
         ],
         "sources": [
           "NBM"
@@ -1339,7 +1346,7 @@ STUDIES = json.loads(r"""{
         "caption": "The upper pair covers five walk-forward comparisons. The lower pair measures a one-second delay on the full matched replay. The two experiments use different support and costs."
       },
       {
-        "heading": "Did I pick lucky settings?",
+        "heading": "How the scoring rule changed the winner",
         "paragraphs": [
           "{valuece}"
         ],
@@ -1383,9 +1390,9 @@ STUDIES = json.loads(r"""{
         }
       },
       {
-        "heading": "What survived when orders had to fit a small account?",
+        "heading": "Could a small account trade both indices?",
         "paragraphs": [
-          "The question now changes from whether a Nasdaq signal works to whether a small account can trade two indices together. The following dollar results use overlapping dates and restart after gaps.",
+          "So far I’ve counted Nasdaq returns in units of risk. For the next test I had to work in dollars and respect minimum order sizes. The dates overlap the earlier test, and each break in the data starts a new account simulation.",
           "{valuecu}"
         ],
         "sources": [
@@ -1485,23 +1492,23 @@ STUDIES = json.loads(r"""{
         "caption": "{valueeg}"
       },
       {
-        "heading": "Where the evidence stops",
+        "heading": "The second after the signal",
         "paragraphs": [
-          "The signal held up better than the case for tuning it. The next test should measure what orders actually cost in the second after a signal, including rejected orders."
+          "I’d test the cost of waiting a second before placing an order. That delay mattered more in these tests than changing the settings each year."
         ],
         "sources": [
           "NBM"
         ],
         "chapter": "Verdict",
         "detail": [
-          "The Nasdaq signal persisted in the later period. The portfolio could lose its entire modeled surplus to a combination of higher costs and a few missed winners. A useful next measurement would compare the recorded signal price with actual executable quotes one second later, including rejected orders.",
+          "The portfolio lost its entire simulated gain when I combined higher costs with missing a few large wins. For the next test I’d compare the price at each signal with the quote I could trade one second later, and keep the rejected orders in the record.",
           "{valueeh}"
         ],
         "label": "Return conventions and limits of the replay",
         "fold": false
       }
     ],
-    "title": "How far must the Nasdaq move to signal a trend?",
+    "title": "When is a Nasdaq move big enough to follow?",
     "cover": "noise-band-momentum.svg",
     "cover_alt": "Modeled USD across reset segments",
     "technical": "studies/noise-band-momentum.md",
@@ -1954,6 +1961,10 @@ STUDIES = json.loads(r"""{
       "valueeh": {
         "value": "The standalone replay and walk-forward reports use normalized returns. The paired account ledgers use cash gains divided by absolute cash losses for profit factor. Daily Sharpe uses the mean divided by the sample standard deviation times √252. No additional commission is booked in the base case. Cash totals sum reset segments. Drawdown is the largest reported within-segment marked loss. The separate platform simulation uses different capital and risk settings.",
         "source": "NBM"
+      },
+      "paper": {
+        "value": "Their band uses absolute moves at the same clock time over the preceding 14 sessions and accounts for the overnight gap. I borrowed the question and tested a different volatility measure on a Nasdaq-100 contract for difference.",
+        "source": "NBM"
       }
     },
     "verification": [
@@ -1965,18 +1976,18 @@ STUDIES = json.loads(r"""{
     "market": "Nasdaq and S&P indices",
     "verdict": "Sensitive to execution",
     "scope": "Originally reserved test",
-    "primary": "Check the unchanged Nasdaq signal on fully supported dates after the split. The result stayed positive.",
-    "limits": "The later tests reuse those dates. Random controls and refitting probe the signal. The two-index replay separately tests account constraints."
+    "primary": "I kept the Nasdaq rule fixed and counted only days I could reconstruct in full, including days when it stayed out of the market.",
+    "limits": "I later reused those dates to test random alternatives and to see whether changing the settings each year helped. The two-index test asks a different question about what a small account could actually trade."
   },
   "usdjpy-london-orb": {
     "name": "London Breakout",
     "topic": "FX session timing",
-    "subtitle": "A simple USDJPY rule gives the market one hour to break out and the rest of the London day to keep going. There is no profit target.",
+    "subtitle": "I gave USDJPY an hour to break its morning range. After entry, I let the trade run until it hit the stop or reached the evening exit. There was no profit target.",
     "decision": "{valueaa}",
-    "caveat": "{valueau} Related yen research had already used some of the later history.",
+    "caveat": "{zerospread} I’d also used some of the later dates in related yen research.",
     "sections": [
       {
-        "heading": "A one-hour window in London",
+        "heading": "The entry window",
         "paragraphs": [
           "{valueac}",
           "{valuead}"
@@ -1990,7 +2001,7 @@ STUDIES = json.loads(r"""{
         "caption": "Illustrative long trade. The trigger uses the first qualifying quote, without waiting for the candle to close. If neither edge breaks in the entry hour, the day finishes flat."
       },
       {
-        "heading": "How much came after the split?",
+        "heading": "How much did trading costs take out?",
         "paragraphs": [
           "{valueae}"
         ],
@@ -1999,9 +2010,9 @@ STUDIES = json.loads(r"""{
         ],
         "chapter": "Performance",
         "detail": [
-          "Returns are added before rounding. The vertical marker shows the first calendar day of the later test. Monthly totals hide fluctuations within each month."
+          "The line carries the earlier gains and losses across the split. I added the returns before rounding. The monthly points can hide a drawdown and recovery within the same month."
         ],
-        "label": "Returns by period and how to read the line",
+        "label": "Period totals and chart assumptions",
         "fold": true,
         "table": {
           "heading": [
@@ -2030,7 +2041,7 @@ STUDIES = json.loads(r"""{
         "caption": "{valueal}"
       },
       {
-        "heading": "Which days count?",
+        "heading": "Why I count days without a trade",
         "paragraphs": [
           "{valueam}"
         ],
@@ -2039,7 +2050,7 @@ STUDIES = json.loads(r"""{
         ],
         "chapter": "{valuean}",
         "detail": [
-          "Each London date starts hypothetically flat. Before scoring a trade I check whether Exness Raw Spread quotes can support that day’s range, entry and exit rules. This gives the return on an eligible day. It leaves continuous account exposure during outages unanswered.",
+          "I start each London day with no open position. I include a date only if the Exness Raw Spread quotes let me reconstruct the range and apply the entry and exit rules. This leaves a gap in the evidence about positions an actual account might have held through an outage.",
           "{valueao}",
           "{valueap}"
         ],
@@ -2047,7 +2058,7 @@ STUDIES = json.loads(r"""{
         "fold": false
       },
       {
-        "heading": "Did the same clock still work?",
+        "heading": "Most of the later profit came in the first year",
         "paragraphs": [
           "{valueaq}"
         ],
@@ -2063,7 +2074,7 @@ STUDIES = json.loads(r"""{
         "fold": false
       },
       {
-        "heading": "What if spreads were wider?",
+        "heading": "What if the quoted spread was too optimistic?",
         "paragraphs": [
           "{valueau}"
         ],
@@ -2102,10 +2113,10 @@ STUDIES = json.loads(r"""{
         }
       },
       {
-        "heading": "How many winners carried the result?",
+        "heading": "Missing the biggest wins",
         "paragraphs": [
           "{valuebe}",
-          "A trader cannot identify those winners in advance. This exercise measures how sensitive the history is to missing a handful of moves. It also explains why capping profits would change the strategy enough to require its own test."
+          "I only know which trades were the biggest winners because I’ve already seen the results. Removing them tells me what missing a few moves could cost. Putting a cap on every win would change the exit rule and need a separate test."
         ],
         "sources": [
           "LORB"
@@ -2115,7 +2126,7 @@ STUDIES = json.loads(r"""{
         "caption": "{valuebf}"
       },
       {
-        "heading": "Could I have picked a better hour?",
+        "heading": "What if I’d picked different hours?",
         "paragraphs": [
           "{valuebg}"
         ],
@@ -2161,7 +2172,7 @@ STUDIES = json.loads(r"""{
         }
       },
       {
-        "heading": "Sharpe ratios after costs and selection",
+        "heading": "How much confidence to put in the Sharpe ratio",
         "paragraphs": [
           "{valuebs}"
         ],
@@ -2200,7 +2211,7 @@ STUDIES = json.loads(r"""{
         }
       },
       {
-        "heading": "The two historical samples side by side",
+        "heading": "Both samples at the original hours",
         "paragraphs": [
           "{valuecd}"
         ],
@@ -2208,7 +2219,7 @@ STUDIES = json.loads(r"""{
           "LORB"
         ],
         "detail": [
-          "{valuece}",
+          "The schedule comparison used only dates shared by all the rules. The schedules overlap and I don’t know the full number of earlier trials, so there’s little reason to switch to the top-ranked hour now.",
           "The table returns to the full eligible samples. Profit factor (PF) divides gains by absolute losses in net R. Drawdown (DD) measures declines in cumulative closed daily returns. Open-position losses can be larger."
         ],
         "label": "Full comparison and metric definitions",
@@ -2283,23 +2294,23 @@ STUDIES = json.loads(r"""{
         "caption": "The historical comparison and the winner-removal test answer different questions. The last pair uses base costs and excludes the top ten winners in each period."
       },
       {
-        "heading": "What would count as new evidence?",
+        "heading": "What I’d record next",
         "paragraphs": [
-          "I still need genuinely new dates and real execution costs. A few missed breakouts could change the conclusion."
+          "On fresh dates I’d keep the clock fixed and record every rejected order, missed breakout and actual fill. With so much profit coming from a few trades, which ones get through matters."
         ],
         "sources": [
           "LORB"
         ],
         "chapter": "Verdict",
         "detail": [
-          "The later period finished positive at both cost levels. The much weaker middle year, the dependence on a few winners and the uncertain stressed mean make execution central to the next test. I would need unseen dates with the clock unchanged, including rejected orders, missed breakouts and realized costs. I have no completed prospective sample to append.",
-          "The reconstruction and chronological evaluation provide the daily and cost ledgers. The interval estimates and local schedule rankings come from separate reports. Financing, actual account access and fills remain unresolved. The monthly curve represents hypothetical trades starting flat each day."
+          "The strategy finished ahead under both cost assumptions, but the middle year was weak and the interval for the average under higher costs included zero. I don’t yet have a completed test on new dates.",
+          "I used daily trade records to rebuild the monthly curve, starting each day with no position. The intervals and the rankings for nearby schedules come from separate reports. I still can’t verify financing, account access or actual fills."
         ],
         "label": "What the historical records can establish",
         "fold": false
       }
     ],
-    "title": "What happens after London breaks the morning range?",
+    "title": "What if I missed the biggest London breakouts?",
     "cover": "usdjpy-london-orb.svg",
     "cover_alt": "Modeled net R by historical sample",
     "technical": "studies/usdjpy-london-orb.md",
@@ -2620,6 +2631,10 @@ STUDIES = json.loads(r"""{
       "valueda": {
         "value": "17.12",
         "source": "LORB"
+      },
+      "zerospread": {
+        "value": "The recorded spread was zero at 432 of 436 entries.",
+        "source": "LORB"
       }
     },
     "verification": [
@@ -2631,20 +2646,20 @@ STUDIES = json.loads(r"""{
     "market": "USDJPY",
     "verdict": "Dependent on a few wins",
     "scope": "Prior exposure",
-    "primary": "Check the unchanged London session on later dates. Profit stayed positive, but the interval under higher costs included zero.",
-    "limits": "The schedule search and removal of large wins measure sensitivity. A prospective test would need new dates and observed execution costs."
+    "primary": "I kept the same London hours in both samples. The later trades still made money at higher costs, although the interval for their average daily return included zero.",
+    "limits": "I tried nearby schedules and removed the biggest wins to see how much the result depended on them. To test the rule prospectively, I’d need new dates and a record of the prices I could actually trade."
   },
   "orb-setup-filters": {
     "name": "US Cash Open Breakouts",
-    "title": "Can a filter improve a breakout at the US open?",
+    "title": "Which breakouts were worth taking at the New York open?",
     "technical": "studies/orb-setup-filters.md",
     "appendix": "studies/orb-setup-filters-appendix.md",
     "data": "data/orb-setup-filters-public.json",
     "cover": "orb-setup-filters-comparison.svg",
     "cover_alt": "The same four opening-range setups compared on average gross risk units per close in discovery and two later historical cohorts",
-    "subtitle": "I tested whether volatility and trend filters could help distinguish a lasting move from a false start.",
-    "decision": "The cash-open filters looked promising in discovery, but their later returns weakened. The small remaining profit was sensitive to costs.",
-    "caveat": "Related research had already used some dates. Incomplete quotes limited the first evaluation, and only the S&P contract qualified for later testing.",
+    "subtitle": "The first few minutes of trading set a high and a low. I wanted to know whether the size of that range or the direction of the trend could tell me which breakouts would last.",
+    "decision": "Every buy-only rule lost money in both later tests. Trading in both directions with the volatility filter left a small profit after commission.",
+    "caveat": "Only the S&P contract had enough evidence for the later comparison. I’d seen some of those dates in other research, and parts of the first test were missing quotes.",
     "facts": {
       "range": {
         "value": "15",
@@ -3070,9 +3085,9 @@ STUDIES = json.loads(r"""{
     "sections": [
       {
         "chapter": "Cash-open filters",
-        "heading": "The original idea",
+        "heading": "The first minutes of trading",
         "paragraphs": [
-          "I wanted to test whether buying a breakout after the New York cash open could capture a longer move. I used historical Exness {us} and {tech} CFD quotes."
+          "I started with historical Exness quotes for two US index contracts, {us} and {tech}. The simplest rule buys when the price breaks above the early high."
         ],
         "figure": "orb-setup-filters-setup-candles.svg",
         "alt": "Synthetic M15 candles show the opening range, completed breakout confirmation, next eligible Ask entry, stop at the range low, a 1.5R target and the optional EMA200 filter",
@@ -3082,14 +3097,14 @@ STUDIES = json.loads(r"""{
         ],
         "label": "Why the opening range?",
         "detail": [
-          "The reference strategy buys after a breakout of the first {range} minutes from {open}. Its target is {target} times the initial price risk (R). I also tested two filters: average true range (ATR) for volatility, and an exponential moving average (EMA) for trend."
+          "I measured the first {range} minutes from {open} and set a profit target of {target} times the initial price risk (R). I tried filtering trades by volatility using average true range (ATR), and by trend using an exponential moving average (EMA)."
         ],
         "fold": false
       },
       {
-        "heading": "How the strategy works",
+        "heading": "Where I entered and placed the stop",
         "paragraphs": [
-          "I used the midpoint of Bid and Ask for signals, and the appropriate quote side for fills. The clock follows New York daylight saving time. Indicators include all available completed {timeframe} bars."
+          "I used the midpoint between bid and ask to detect a breakout. Buys used the ask and sells used the bid. I followed New York daylight saving time. I calculated the indicators from all available completed {timeframe} bars."
         ],
         "table": {
           "label": "Exact opening-range breakout trading rules",
@@ -3145,9 +3160,9 @@ STUDIES = json.loads(r"""{
         "fold": true
       },
       {
-        "heading": "The test periods",
+        "heading": "Which dates counted",
         "paragraphs": [
-          "I compared {configurations} configurations across the two markets. The search included range length, direction and both filters. I fixed seven candidates before looking at their nominated later results."
+          "I varied the length of the range, the direction of the trade and the two filters. That gave me {configurations} combinations across the two markets. I picked seven before checking their results on the later dates."
         ],
         "table": {
           "label": "Discovery and later evaluation entry-session dates",
@@ -3189,9 +3204,9 @@ STUDIES = json.loads(r"""{
         "fold": true
       },
       {
-        "heading": "How the same setups performed later",
+        "heading": "The buy-only rules lost money",
         "paragraphs": [
-          "Every selected {us} setup weakened. All the long-only variants lost in both later periods. The version that allowed longs and shorts with ATR kept a small positive result. These later tests all had EMA off."
+          "All the {us} rules I took forward did worse. Every buy-only version lost money in both periods. The one that could also sell short kept a small gain with the ATR filter. I left the EMA filter off in all these later tests."
         ],
         "table": {
           "label": "Four fixed {us} setups: mean gross R per natural close with close counts",
@@ -3242,7 +3257,7 @@ STUDIES = json.loads(r"""{
         "fold": true
       },
       {
-        "heading": "Did EMA help?",
+        "heading": "Did the trend filter help?",
         "paragraphs": [
           "I compared all {ema_pairs} matched pairs, switching EMA on or off while keeping everything else fixed."
         ],
@@ -3292,9 +3307,9 @@ STUDIES = json.loads(r"""{
         "fold": true
       },
       {
-        "heading": "How much profit survived costs?",
+        "heading": "How much room was there for costs?",
         "paragraphs": [
-          "The long-and-short ATR setup earned about {scenario_total}R across {closes} later closes under the published commission assumption, or {scenario_mean}R per close."
+          "With the assumed commission, the ATR rule that traded both ways earned about {scenario_total}R over {closes} completed trades in the later tests. That left just {scenario_mean}R per trade."
         ],
         "figure": "orb-setup-filters-cost-sensitivity.svg",
         "alt": "The positive observed closed-trade scenario total disappears as hypothetical extra cost per fill side increases",
@@ -3400,7 +3415,7 @@ STUDIES = json.loads(r"""{
       {
         "heading": "Why I stopped",
         "paragraphs": [
-          "I kept the rules fixed and did not promote any setup. The remaining positive result had too little margin for costs."
+          "I couldn’t count on keeping costs low enough to preserve that margin. I left the rules unchanged and took none of them forward."
         ],
         "sources": [
           "ORBF1",
@@ -3408,8 +3423,8 @@ STUDIES = json.loads(r"""{
         ],
         "label": "Execution and missing data",
         "detail": [
-          "Execution details mattered: {off_grid} of {signals} discovery signals in the selected bidirectional ATR setup were rejected because stops or targets fell off the price grid. Only {admitted} became trades.",
-          "Discovery counted missing-data sessions as zero recorded execution; the later test left incomplete outcomes missing. The appendix explains these conventions and the native execution checks."
+          "The trading platform rejected {off_grid} of {signals} signals for the two-way ATR rule in discovery because the stop or target fell between valid price increments. Only {admitted} signals became trades.",
+          "In discovery I counted sessions with missing data as having no recorded trades. In the later test I left incomplete outcomes unknown. The appendix covers both conventions and the platform checks."
         ],
         "fold": false
       }
@@ -3431,26 +3446,26 @@ STUDIES = json.loads(r"""{
       }
     ],
     "quick_read": [
-      "The cash-open filters looked promising in discovery, but their later returns weakened. The small remaining profit was sensitive to costs.",
-      "R measures returns in units of a trade’s initial price risk. I kept the rules fixed and closed the study."
+      "Every buy-only rule lost money in both later tests. Trading in both directions with the volatility filter left a small profit after commission.",
+      "R measures returns in units of a trade’s initial price risk. A small extra charge on each fill wiped out the gain, so I stopped here."
     ],
     "market": "US equity indices",
     "verdict": "Rejected",
     "scope": "Partial historical coverage",
-    "primary": "Compare fixed setups across the later windows after costs. The surviving margin was small and the first window had incomplete coverage.",
-    "limits": "Filter comparisons reuse the same history. A positive sum of known trades cannot resolve missing outcomes."
+    "primary": "I kept the chosen settings fixed. What mattered was how much of the return survived costs in the two later periods.",
+    "limits": "The filter comparisons share trades and dates. I can add up the trades with known exits, but the total tells me nothing about the missing ones."
   },
   "us500-breakout-timing": {
     "name": "US Index Breakout Timing",
-    "title": "Does the time of a breakout matter?",
+    "title": "Is there a better hour to trade a breakout?",
     "technical": "studies/orb-setup-filters.md",
     "appendix": "studies/orb-setup-filters-appendix.md",
     "data": "data/us500-timing-public.json",
     "cover": "us500-timing-surface.svg",
     "cover_alt": "The same four opening-range setups compared on average gross risk units per close in discovery and two later historical cohorts",
-    "subtitle": "I searched the full trading day for a reliable opening window on the S&P index, then froze a shortlist for later testing.",
-    "decision": "For {us}, I tested {plain_ad} configurations and froze {plain_ap} for later evaluation. None passed my statistical screen. Here, R measures returns in units of a trade's initial price risk. After a hypothetical {plain_av} cost per trade, the primary's total went from {plain_ax} in discovery to {plain_ay} later.",
-    "caveat": "The later dates test fixed settings on historical quotes. The replay lacks native execution confirmation. The failure analysis reuses the evaluation dates.",
+    "subtitle": "The US cash open is an obvious place to start a range. I tried moving that window around the clock to see whether another hour worked better.",
+    "decision": "None of the shortlisted rules passed the statistical test on later dates.",
+    "caveat": "I ran the rules against historical quotes. I haven’t confirmed that the trading platform would execute them the same way. I also used the later dates to investigate why the results weakened.",
     "facts": {
       "us": {
         "value": "US500",
@@ -3724,9 +3739,9 @@ STUDIES = json.loads(r"""{
     "sections": [
       {
         "chapter": "The strategy",
-        "heading": "How the timing test works",
+        "heading": "One rule, different start times",
         "paragraphs": [
-          "This experiment varies the start of the opening range. It uses Bid prices for the range, a completed {plain_aa} breakout, a midpoint stop and a target one range width beyond the break. New entries are allowed for up to two hours after the range ends. Positions can carry into the next day."
+          "I used bid prices to set the high and low. After a completed {plain_aa} bar confirmed the breakout, the rule had up to two hours from the end of the range to enter. The stop sat halfway across the range, with the target one range width beyond the break. A trade could stay open overnight."
         ],
         "sources": [
           "US5D",
@@ -3776,9 +3791,9 @@ STUDIES = json.loads(r"""{
         "fold": true
       },
       {
-        "heading": "Looking for a stable region",
+        "heading": "Did nearby start times work too?",
         "paragraphs": [
-          "Of {plain_ag} configurations, {plain_ah} passed the recorded replay checks and {plain_ai} were invalid. {plain_aj} valid cells had no trades or opening quotes. {plain_ak} had positive total R, and only {plain_al} remained positive after an extra {plain_am} per trade."
+          "Of {plain_ag} combinations, {plain_ah} passed the replay checks and {plain_ai} were invalid. Among the valid ones, {plain_aj} had no trades or opening quotes. Before the extra charge, {plain_ak} made money. At an extra {plain_am} per trade, only {plain_al} did."
         ],
         "figure": "us500-timing-surface.svg",
         "alt": "Three direction panels show the complete discovery grid; invalid and no-opening-quote states are distinct and the selected morning cell is outlined",
@@ -3788,14 +3803,14 @@ STUDIES = json.loads(r"""{
         ],
         "label": "Screening the timing grid",
         "detail": [
-          "I wanted a region of good settings, so I checked groups of three adjacent start times and two neighbouring range lengths, within each direction. {plain_an} cells passed the individual screen; none of the {plain_ao} groups passed in full."
+          "For each trade direction, I grouped three adjacent start times with two neighbouring range lengths. Although {plain_an} individual settings passed, none of the {plain_ao} groups passed in full."
         ],
         "fold": false
       },
       {
-        "heading": "Testing the shortlist",
+        "heading": "What I kept for the later test",
         "paragraphs": [
-          "I froze {plain_ap} configurations, including a comparison control. My main candidate was {plain_aq} (a long-only breakout of the hour starting at that time). The later test covered {plain_ar}, with October for positions that were still open. Some of this history had been used in related studies."
+          "I froze {plain_ap} settings, including a control. My main rule, {plain_aq}, bought breakouts above the high of the hour starting at that time. The later test covered {plain_ar}. I left October for trades still open. Related studies had already used some of those dates."
         ],
         "figure": "us500-timing-transfer.svg",
         "alt": "All frozen candidates and the control plotted on their discovery and later mean R per trade; primary and stressed survivors highlighted",
@@ -3811,9 +3826,9 @@ STUDIES = json.loads(r"""{
         "fold": false
       },
       {
-        "heading": "The primary did not hold up",
+        "heading": "The gain disappeared after costs",
         "paragraphs": [
-          "The primary went from {plain_ax} after the cost debit to {plain_ay} in later history. Both baskets also lost after the debit ({plain_az} and {plain_ba}). Their totals combine weighted standalone results, with no shared-account replay."
+          "After the extra cost, the main rule earned {plain_ax} in discovery and {plain_ay} later. The two baskets lost money too ({plain_az} and {plain_ba}). I weighted the individual results and added them up. I didn’t simulate those trades sharing one account."
         ],
         "table": {
           "label": "Full-day timing primary performance by period",
@@ -3867,15 +3882,15 @@ STUDIES = json.loads(r"""{
         ],
         "label": "See both periods side by side",
         "detail": [
-          "The primary's later mean was {plain_bb} per nominal origin date. The reported {plain_bc} interval was {plain_bd}. It includes both positive and negative means, so the strategy did not qualify; its true expectancy remains uncertain.",
-          "The table uses raw price R, before the extra debit. The cost-adjusted totals above show why the candidate did not qualify. Comparable {native_tester_name} account metrics are unavailable because native parity with the frozen {timing_revision} strategy was never established."
+          "The main rule averaged {plain_bb} per scheduled start date in the later test. The {plain_bc} interval, {plain_bd}, leaves room for both a gain and a loss. I couldn’t establish a positive average return.",
+          "The table shows returns before the extra cost. I left out {native_tester_name} account figures because I couldn’t verify that the platform followed the frozen {timing_revision} rules."
         ],
         "fold": true
       },
       {
-        "heading": "Why did returns fall?",
+        "heading": "Fewer trades won",
         "paragraphs": [
-          "I checked the original trades. The win rate dropped from {plain_be} to {plain_bf}. Signals and fills per calendar date had actually increased, and average winning and losing trade sizes changed very little."
+          "The rule generated more signals and fills per calendar day. Average wins and losses barely changed. What changed was how often a trade won, down from {plain_be} to {plain_bf}."
         ],
         "figure": "us500-timing-decomposition.svg",
         "alt": "Arithmetic contribution of win-frequency and average winning and losing sizes to the observed expectancy change",
@@ -3890,9 +3905,9 @@ STUDIES = json.loads(r"""{
         "fold": false
       },
       {
-        "heading": "What happened after entry?",
+        "heading": "The first move after entry",
         "paragraphs": [
-          "I grouped trades by whether price first moved {plain_bj} in their favour or against them. In later history, both groups hit their targets less often."
+          "I split the trades by which came first, a move of {plain_bj} in my favour or the same move against me. Both groups reached their targets less often in the later period."
         ],
         "table": {
           "heading": [
@@ -3928,9 +3943,9 @@ STUDIES = json.loads(r"""{
         "fold": true
       },
       {
-        "heading": "Was the market changing?",
+        "heading": "What happened at the same hour without an entry?",
         "paragraphs": [
-          "I compared the next-hour move after each actual fill with the next-hour move starting at {plain_bm} New York time. On matched trade dates, both measures weakened in later history. The clock-based move weakened more, but the uncertainty interval for the difference between their declines includes zero."
+          "On the same trade dates, I measured the next hour’s move twice, once from the fill and once from {plain_bm} New York time. Both weakened. The fixed-time move fell further, although the interval for the difference between the two declines includes zero."
         ],
         "figure": "us500-timing-benchmark.svg",
         "alt": "Five exploratory 60-minute period-change estimates and date-block intervals for clock, fill and paired difference",
@@ -3945,9 +3960,9 @@ STUDIES = json.loads(r"""{
         "fold": false
       },
       {
-        "heading": "Why I ended the research",
+        "heading": "Why I decided against another two years of testing",
         "paragraphs": [
-          "I considered a future observation study with the same strategy. I tested whether its proposed statistical method could reliably detect an edge under simulated market behaviour. In {plain_bt} fresh synthetic paths, {plain_bu} families passed both the {plain_bv} false-positive and {plain_bw} interval-coverage requirements."
+          "Before committing to another two years of observation, I tried the proposed test on {plain_bt} new simulated paths. Of the market scenarios I tested, {plain_bu} families met both requirements for false positives ({plain_bv}) and interval coverage ({plain_bw})."
         ],
         "figure": "us500-timing-calibration.svg",
         "alt": "Synthetic false-positive and interval-coverage results across ten predeclared validation families with long-regime failure highlighted",
@@ -3957,8 +3972,8 @@ STUDIES = json.loads(r"""{
         ],
         "label": "How I tested the proposed follow-up",
         "detail": [
-          "The last challenge modelled long, persistent regimes. It produced {plain_bx} false positives and {plain_by} coverage. The method needed every family to pass, so it remained unqualified. It also had poor power for small positive effects.",
-          "I closed the branch on {plain_bz}. The historical result was weak and the cause was still unclear. A two-year data collection study would cost more time than I thought the question justified. I withdrew it before it began."
+          "The test failed when market conditions persisted for long stretches. False positives reached {plain_bx} and coverage fell to {plain_by}. I’d required a pass in every family of simulations. The test also struggled to detect small gains.",
+          "I closed the study on {plain_bz}. I still couldn’t explain the weak result, and two more years of observations seemed unlikely to settle it. I withdrew the follow-up before it started."
         ],
         "fold": false
       }
@@ -3980,24 +3995,24 @@ STUDIES = json.loads(r"""{
       }
     ],
     "quick_read": [
-      "For {us}, I tested {plain_ad} configurations and froze {plain_ap} for later evaluation. None passed my statistical screen. Here, R measures returns in units of a trade's initial price risk. After a hypothetical {plain_av} cost per trade, the primary's total went from {plain_ax} in discovery to {plain_ay} later.",
-      "The win rate fell from {plain_be} to {plain_bf}, but I couldn't establish why. The proposed future statistical test also failed a synthetic stress test. I closed the study rather than spend another two years collecting data."
+      "I tested {plain_ad} combinations on {us} and kept {plain_ap} for the later test. None passed. With an extra {plain_av} per trade, the main rule went from {plain_ax} in discovery to {plain_ay} on the later dates. One R is a trade’s initial price risk.",
+      "The win rate fell from {plain_be} to {plain_bf}. I couldn’t pin down why. When the test I’d planned for the next two years also failed in simulation, I stopped the study."
     ],
     "market": "S&P index",
     "verdict": "Rejected",
     "scope": "Frozen historical test",
-    "primary": "Test the frozen shortlist for a positive mean after costs and correction for multiple comparisons. No setup passed.",
-    "limits": "Win rates and market benchmarks help explain the decline. They do not provide another independent test."
+    "primary": "I set the shortlist before the later test and checked for a positive average return after costs. I allowed for the number of rules I’d tried.",
+    "limits": "Once I’d seen the results, I could use those trades to investigate the drop in win rate. I couldn’t use them again as independent evidence for a new rule."
   },
   "orbindex": {
     "name": "Global Index Breakouts",
-    "title": "Do opening range breakouts transfer across markets?",
+    "title": "Why did gains in R turn into losses in euros?",
     "technical": "studies/orbindex.md",
     "cover": "orbindex-economics.svg",
     "cover_alt": "Fixed-volume EUR outcomes in discovery and the later historical comparison",
-    "subtitle": "I tested opening windows in Germany, Japan and the UK. Only the German market produced a group of promising timings.",
-    "decision": "None of the frozen portfolios was promoted. Each lost fixed-volume EUR in the later historical comparison before additional commission or financing.",
-    "caveat": "The later period may already have been inspected in other German-index research, so it cannot be treated as a completely fresh independent test. Broker-net returns also remain unverified.",
+    "subtitle": "I tried opening range breakouts in Germany, Japan and the UK. Only the German index had a cluster of promising start times.",
+    "decision": "Two portfolios gained in units of risk. All three lost euros when I traded a fixed number of contracts, even before commission and financing. None of the frozen portfolios was promoted.",
+    "caveat": "I may have seen some dates in earlier German index research, so this cannot be treated as a completely fresh independent test. Actual broker costs remain unverified.",
     "facts": {
       "configurations": {
         "value": "3,456",
@@ -4026,7 +4041,7 @@ STUDIES = json.loads(r"""{
     },
     "sections": [
       {
-        "heading": "Where the candidates came from",
+        "heading": "Choosing the opening range",
         "paragraphs": [
           "I measured the high and low of quoted bids during an opening window. A completed five-minute bar outside that range signalled a breakout. The stop sat halfway across the range and the target one range width beyond the break."
         ],
@@ -4039,16 +4054,16 @@ STUDIES = json.loads(r"""{
         ],
         "label": "Entry rules and timing search",
         "detail": [
-          "The discovery searched {configurations} opening-range configurations across German, Japanese and UK index CFDs. Different start times, range lengths and trade directions overlapped, so the strongest result was not automatically the most convincing.",
+          "I tested {configurations} combinations of start time, range length and trade direction on German, Japanese and UK index CFDs. Many captured the same price moves, so I looked at what worked around the best setting too.",
           "On the German index, some favourable timings had nearby settings that also looked promising. That mattered more than a single isolated peak, but the evidence was sensitive to even modest additional costs.",
           "The strategy had two hours to enter at market or on a retest. It bought at the Ask and sold at the Bid. Positions could stay open overnight."
         ],
         "fold": false
       },
       {
-        "heading": "Did the pattern hold across markets?",
+        "heading": "Japan and the UK",
         "paragraphs": [
-          "Japan and the UK produced occasional positive configurations, but neither supplied a neighbourhood that passed the same robustness screen. The result applies to this particular rule and search, not to those markets generally."
+          "A few settings made money in Japan and the UK. In neither market did nearby settings hold up well enough to pass the same test. That finding applies to the rules and times I tried here."
         ],
         "figure": "orbindex-jp-uk-heatmaps.svg",
         "alt": "Japanese and UK index opening-range timing heatmaps across directions and range lengths",
@@ -4058,9 +4073,9 @@ STUDIES = json.loads(r"""{
         ]
       },
       {
-        "heading": "From individual trades to portfolios",
+        "heading": "When one order blocks another",
         "paragraphs": [
-          "The German candidates were combined into three frozen portfolios. A shared pending-order or position slot mattered: an earlier order could block a later opportunity, so simply adding standalone backtest returns would have been misleading."
+          "Only one order or position could be active at a time. I built three German portfolios and replayed each with that limit. Adding the separate backtests would have counted trades I couldn’t take."
         ],
         "sources": [
           "IX2",
@@ -4071,14 +4086,14 @@ STUDIES = json.loads(r"""{
         "caption": "{chart_note_a}",
         "label": "How portfolio orders interact",
         "detail": [
-          "Each portfolio was evaluated under those same order-ownership rules before being carried into the later historical comparison."
+          "I froze each portfolio before the later test and kept the same rule for competing orders."
         ],
         "fold": false
       },
       {
-        "heading": "Discovery versus later performance",
+        "heading": "Starting each period at zero",
         "paragraphs": [
-          "Resetting each sample to zero makes the later drawdown easier to see. These are separate gross price R histories."
+          "I’ve redrawn the gross returns in R with each period starting at zero. That makes it easier to see how much of the later gain each portfolio gave back."
         ],
         "figure": "orbindex-curves.svg",
         "alt": "Cumulative gross price R lines for frozen German-index portfolios in discovery and the later historical test",
@@ -4088,10 +4103,10 @@ STUDIES = json.loads(r"""{
         ]
       },
       {
-        "heading": "What happened later",
+        "heading": "From risk units to euros",
         "paragraphs": [
           "One R is the distance from entry to the initial stop. With a fixed number of contracts, a wider stop puts more euros at risk. A loss on a wide stop can outweigh several narrow-stop gains.",
-          "Across the {period} historical scenario, all three portfolios lost money in fixed-volume euros with Bid/Ask spread already included. The comparison below is gross of additional commission and financing; it is not verified historical broker-net profit."
+          "For {period}, the fixed-size trades lost euros in every portfolio. The prices include the bid-ask spread. Commission and financing would come on top, so the figures don’t establish what a broker account would have earned."
         ],
         "table": {
           "heading": [
@@ -4121,9 +4136,9 @@ STUDIES = json.loads(r"""{
         ]
       },
       {
-        "heading": "What the result means",
+        "heading": "Was the spread to blame?",
         "paragraphs": [
-          "The subsequent review found that spread costs contributed to weaker results, but unfavourable midquote movement mattered too. Breakouts could briefly move in the expected direction and still fail to finish as winners."
+          "Spreads hurt. So did changes in the midpoint between bid and ask. Some breakouts went the right way at first, then reversed before the exit."
         ],
         "sources": [
           "IX3",
@@ -4131,7 +4146,7 @@ STUDIES = json.loads(r"""{
         ],
         "label": "Decision and limits of the later test",
         "detail": [
-          "The frozen portfolios were closed, not retuned using already-seen history. The finding is about these specific portfolios, not proof that opening-range strategies cannot work elsewhere.",
+          "I stopped testing these portfolios. Changing their settings to fit the losses would have meant using the same dates again. Other breakout rules could behave differently.",
           "The later test is informative but not a pristine independent holdout, because some of its history may have been inspected in earlier research."
         ],
         "fold": false
@@ -4142,18 +4157,18 @@ STUDIES = json.loads(r"""{
     "market": "Germany, Japan and the UK",
     "verdict": "Rejected",
     "scope": "Possible prior exposure",
-    "primary": "Check whether the frozen portfolios made money at fixed contract volume. All lost euros before additional commission or financing.",
-    "limits": "Normalized returns explain the trade pattern. The economic decision uses money at risk, which varied with the stop distance."
+    "primary": "I used the same number of contracts for every trade. Did the portfolio earn money in euros?",
+    "limits": "A wider stop puts more money at risk per contract. A loss on one trade can wipe out several smaller wins."
   },
   "macroimpulse": {
     "name": "Trading Economic News",
-    "title": "Why I stopped trading news releases",
+    "title": "Why I stopped trading the news",
     "technical": "studies/news-research.md",
     "cover": "macro-mechanics.svg",
     "cover_alt": "Conceptual buy-stop and sell-stop triggers around an economic release",
-    "subtitle": "A backtest assumed fills at the quoted prices. Around economic announcements, the price I could actually get was often worse.",
-    "decision": "Shelved because live spreads, fills and slippage across brokers made the trading conditions unworkable.",
-    "caveat": "This is a practical execution decision, not a verified broker-by-broker measurement of live trading costs. The historical tests used narrower cost assumptions.",
+    "subtitle": "The strategy needed to catch the first move after an announcement. By the time my order filled, I’d often missed part of it.",
+    "decision": "The backtest made money at quoted prices. Across the brokers I tried, wider spreads and slippage took too much of the move for me to keep trading it.",
+    "caveat": "I don’t have a controlled, broker-by-broker measurement of live costs. The historical tests included fewer costs than I faced in practice.",
     "facts": {
       "period": {
         "value": "2023–2024",
@@ -4196,21 +4211,21 @@ STUDIES = json.loads(r"""{
       {
         "heading": "Why I shelved this",
         "paragraphs": [
-          "The problem was execution, not a lack of interesting historical signals. Around scheduled releases, spreads widened, orders filled away from intended prices and slippage consumed too much of the move. Those were the conditions faced across the brokers tried."
+          "Just as the price started moving, the gap between bid and ask often widened. I had to buy at the ask or sell at the bid, sometimes well past the price that triggered my order."
         ],
         "sources": [
           "B08"
         ],
         "label": "What the execution evidence can support",
         "detail": [
-          "That was enough to stop pursuing the strategy. It does not establish that every news-trading approach is unworkable, and there is no new verified broker-level slippage study behind this decision."
+          "I saw enough to drop this setup. I don’t have a verified estimate of slippage for each broker, and my experience says little about other ways of trading news."
         ],
         "fold": false
       },
       {
-        "heading": "What the strategy attempted",
+        "heading": "Two orders around an announcement",
         "paragraphs": [
-          "Before a scheduled release, the strategy placed triggers on both sides of the market. A sharp move could activate one side; a stop-out could leave the opposite trigger available. Bid and Ask prices, order timing and broker fills are central to whether such a setup can be traded."
+          "Before each release, I set a buy trigger above the market and a sell trigger below it. If the first trade hit its stop, the other order could still open a position in the opposite direction."
         ],
         "figure": "macro-mechanics.svg",
         "alt": "Fictional two-sided order triggers with protective and possible opposite-side exits",
@@ -4220,30 +4235,30 @@ STUDIES = json.loads(r"""{
         ]
       },
       {
-        "heading": "What the backtest could, and couldn't, show",
+        "heading": "What the backtest assumed",
         "paragraphs": [
-          "The {period} high-impact baseline recorded {trades} trades and {pnl} under historical spread-only accounting, before commission. That justified further investigation; it did not prove that trades could be filled at those prices during live releases."
+          "The high-impact releases in {period} produced {trades} trades and {pnl} after the spread, before commission. The open question was whether I could actually trade at those prices."
         ],
         "figure": "macro-baseline.svg",
         "alt": "Historical FX news baseline trades and spread-only results by currency pair and year",
-        "caption": "Historical spread-only outcomes must not be read as independently verified live profitability.",
+        "caption": "The simulation includes the quoted spread. It doesn’t measure the price I received on a live order.",
         "sources": [
           "B09"
         ],
         "label": "Why the spread filter mattered",
         "detail": [
-          "A separate spread-filter comparison removed profitable trades rather than improving the historical result. The tested interventions did not solve the execution conditions that ultimately mattered."
+          "I also tried skipping entries when the spread was wide. That cut out winning trades and left the problem of execution during the announcement unresolved."
         ],
         "fold": false
       },
       {
-        "heading": "How profit accumulated",
+        "heading": "Why the chart starts over",
         "paragraphs": [
           "{chart_note_a}"
         ],
         "label": "How to read the two lines",
         "detail": [
-          "I summed realised dollars by exit month. The records do not establish a common risk unit or a starting account balance. This comparison cannot show performance on fresh future releases."
+          "I grouped dollar results by exit month. The records don’t establish a common starting balance or risk unit. The filter ran on earlier dates, so this wasn’t a forward test."
         ],
         "sources": [
           "B09"
@@ -4253,9 +4268,9 @@ STUDIES = json.loads(r"""{
         "caption": "{chart_note_b}"
       },
       {
-        "heading": "Did skipping wide spreads help?",
+        "heading": "Which trades did the spread filter skip?",
         "paragraphs": [
-          "No. The tighter filter skipped three trades. All three were winners."
+          "Three trades dropped out under the tighter rule. All three had made money."
         ],
         "label": "Compare the rules on the same releases",
         "detail": [
@@ -4269,9 +4284,9 @@ STUDIES = json.loads(r"""{
         "caption": "{chart_note_d}"
       },
       {
-        "heading": "What if both orders triggered?",
+        "heading": "When both sides triggered",
         "paragraphs": [
-          "The second trade recovered part of the first loss. Cancelling it would have made those events worse."
+          "By the time the second order triggered, the first trade had already hit its stop. The reversal earned back some of that loss. Cancelling the second order would have left those events worse off."
         ],
         "label": "Inspect the order sequence",
         "detail": [
@@ -4290,7 +4305,7 @@ STUDIES = json.loads(r"""{
     "market": "Foreign exchange",
     "verdict": "Shelved",
     "scope": "Separate historical samples",
-    "primary": "Ask whether the fills assumed around announcements were attainable. My execution experience led me to stop.",
-    "limits": "The earlier filter comparison tests a different question. The historical records cannot quantify a live execution penalty across brokers."
+    "primary": "I needed to know whether I could get the prices the backtest assumed. My experience with live orders was enough to make me stop.",
+    "limits": "The earlier spread test asked whether I could skip bad entries. It can’t tell me how far my own fills slipped during a release."
   }
 }""")
