@@ -62,14 +62,17 @@ class SiteRenderingTests(unittest.TestCase):
 
     def test_reader_guide_and_direct_chart_links(self):
         home = (ROOT / "docs/index.html").read_text(encoding="utf-8")
-        self.assertLess(home.index("How I test a strategy"), home.index('<article class="card">'))
+        self.assertLess(home.index("Research process"), home.index('<article class="card">'))
         self.assertIn("What are R and drawdown?", home)
         self.assertIn("What does the vertical line mean?", home)
         self.assertNotIn("undergraduate", home)
         process = home.split('id="method"', 1)[1].split("</section>", 1)[0]
-        stages = ("Hypothesis", "Trading rules", "Discovery backtest",
-                  "Out-of-sample (OOS) test", "Post-OOS analysis", "Engineering for deployment")
-        self.assertEqual(tuple(re.findall(r"<li><strong>([^<]+)\.</strong>", process)), stages)
+        stages = ("01. Hypothesis formation", "02. Experimental design",
+                  "03. Discovery and backtesting", "04. Out-of-sample validation",
+                  "05. Robustness and post-OOS analysis", "06. Engineering and deployment")
+        self.assertEqual(tuple(re.findall(r"<strong>([^<]+)</strong>", process)), stages)
+        self.assertIn("Research can stop at any stage.", process)
+        self.assertIn("A profitable backtest alone does not qualify a strategy for deployment.", process)
         self.assertNotIn("<details>", process)
         self.assertNotIn("ror-retest.html", process)
         for slug in STUDIES:
