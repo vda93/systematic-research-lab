@@ -1,18 +1,16 @@
 # Maintaining the research website
 
-The site has two layers: public reading editions and canonical research records. The public copy is in [scripts/site_studies.py](../scripts/site_studies.py), while the detailed [ORBINDEX](../studies/orbindex.md), [news-release](../studies/news-research.md), and [ORB setup and filter](../studies/orb-setup-filters.md) articles remain canonical for scientific results. The ORB setup page is an expanded case study: readers can assess its rules, samples, matched results and limitations directly on the website.
+The [study index](../studies/README.md) maps each article to its technical record, data and sources. Edit the [website copy](../scripts/site_studies.py) and regenerate the pages. Keep the titles, order and links in the [repository homepage](../README.md) in sync.
 
-## Editing a reading edition
+## Reviewing an article
 
-Edit the study's presentation copy around the question, the actual decision, the evidence and the most consequential uncertainty. Numeric facts, including table labels, are bound to registered paragraphs of the complete studies. The renderer refuses unbound numeric claims or figures without matching source IDs.
+Describe the rule, the selection process and what happened on later dates. State which costs the model includes, when the rules were frozen and whether related work had used the dates before. Explain what led to the decision and what remains uncertain.
 
-The ORB setup and filter study also links to a [technical appendix](../studies/orb-setup-filters-appendix.md) for implementation details, missing-data conventions, and statistical limits. Its expanded reading edition includes the exact rule and sample tables, every later-tested setup, the complete matched EMA summary, fixed-trade cost sensitivity, and supplemental uncertainty. It retains the illustrative setup and a concise account of signal admission; the complete admission breakdown stays in the appendix. Preserve each figure's denominator and limits: the setup is schematic, EMA pairs overlap, and the cost curve holds the observed closes fixed.
+Check every quantitative paragraph against the [evidence register](evidence.md) before updating the [claim registry](../data/claim-registry.json). Bind figures and numeric statements to their sources. Keep illustrative prices separate from historical observations and distinguish public calculations from private report results.
 
-The expanded article has a separate, explicit length budget in the rendering tests. Other studies keep their concise budgets. Its mobile contents remain visible, compact rule and sample tables fit the viewport, and wider numerical tables scroll within their own labeled regions. Preserve the existing source checks and exact asset hashes when revising layout or copy.
+Keep the cash open and timing results separate even though they share a [technical appendix](../studies/orb-setup-filters-appendix.md). Preserve the original denominators, including overlapping filter pairs and fixed trades in cost scenarios.
 
-The reading edition groups its distinct studies in the contents and offers direct routes from the opening summary. Figures fit the desktop reading column and retain readable dimensions on narrow screens inside named, keyboard-focusable scrolling regions, with captions and links to the original SVGs. Keep decision summaries and limitations equally visible. Layout changes must preserve the article's research conclusions and distinguish a failed promotion criterion from evidence of negative expectancy.
-
-The original ORBINDEX figures, tables and technical classifications remain in its complete record. The public page should explain potential prior exposure of the later period in ordinary language, not print internal status flags.
+## Checking the build
 
 Regenerate and verify from the repository root using the pinned environment:
 

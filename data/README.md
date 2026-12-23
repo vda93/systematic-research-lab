@@ -1,4 +1,10 @@
-# Public aggregate inputs and provenance
+# Data behind the charts
+
+[Find a study and its sources](../studies/README.md) · [Rebuild the figures](../docs/security.md#reproduce-the-checks)
+
+[FX Opening Range Breakouts](ror-retest-public.json), [Noise Band Momentum](noise-band-momentum-public.json) and [London Breakout](usdjpy-london-orb-public.json) each have a results table and chart inputs. The [cumulative curves](period-curves.json) record the plotted values and sample boundaries. These summaries omit individual orders and quotes.
+
+## Index and news studies
 
 [ORBINDEX](orbindex-public.json) contains the index discovery, portfolio, later-test and follow-up summaries. The [ORBINDEX source register](../docs/evidence.md#ix1) identifies which artifacts were checked against the original research packages and which follow-up summaries came through a handoff.
 

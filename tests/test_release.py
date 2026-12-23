@@ -230,6 +230,18 @@ class PublicationAuditTests(unittest.TestCase):
             'docs/site.css', PRE_EXPANSION_STYLESHEET_BLOB, 'pre-expansion-commit',
             prior_style_revisions=old))
 
+    def test_readme_matches_published_studies(self):
+        import re
+
+        root = Path(__file__).resolve().parents[1]
+        site = (root / 'docs/index.html').read_text(encoding='utf-8')
+        readme = (root / 'README.md').read_text(encoding='utf-8')
+        cards = re.findall(r'<h3><a href="([^"]+\.html)">([^<]+)</a>', site)
+        self.assertTrue(cards)
+        prefix = re.escape('https://vda93.github.io/systematic-research-lab/')
+        links = re.findall(r'\[([^\]]+)\]\(' + prefix + r'([^)]+\.html)\)', readme)
+        self.assertEqual([(url, title) for title, url in links], cards)
+
     def test_ownership_page_is_retired_without_erasing_git_history(self):
         root = Path(__file__).resolve().parents[1]
         archived = json.loads((root / 'archived-public-paths.json').read_text())

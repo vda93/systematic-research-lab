@@ -111,5 +111,8 @@
   "tests/test_historical.py",
   "tests/test_history_figures.py",
   "tests/test_orb_figures.py",
-  "docs/ownership.md"
+  "docs/ownership.md",
+  "docs/research-publishing-guide.md",
+  "docs/roadmap.md",
+  "docs/timeline.md"
 ]

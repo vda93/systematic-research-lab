@@ -1,19 +1,35 @@
-# Research atlas
+# What the later tests can tell us
 
-[Portfolio](../README.md) · [Evidence register](evidence.md) · [Research decisions](timeline.md)
+[Articles](https://vda93.github.io/systematic-research-lab/) · [Technical records](../studies/README.md) · [Evidence register](evidence.md)
 
-## ORBINDEX
+A vertical line on a chart marks a change of sample. To judge the result, ask whether the rules were fixed before that date and whether anyone had already used those prices to choose a strategy.
 
-I searched for opening times that worked across nearby settings, then tested the German index portfolios under a shared order limit. The later fixed-volume euro results led me to close all three portfolios. The article follows the search across Germany, Japan and the UK through the later test and its follow-up investigation. [Read ORBINDEX](../studies/orbindex.md) · [Search record](evidence.md#ix1) · [Portfolio construction](evidence.md#ix2) · [Later results](evidence.md#ix3) · [Follow-up evidence](evidence.md#ix4)
+## [FX Opening Range Breakouts](../studies/ror-retest.md)
 
-## ORB setup and filter study
+The portfolio comparison was retrospective. The entry rules also rejected different numbers of trades, so the difference in returns cannot be attributed to timing alone.
 
-Another ORB study examines a New York cash-open breakout with candle-close confirmation and fixed stop/target geometry. The article explains the setup, the later EMA extension, 48 discovery variants, and how the same selected US500 configurations performed in sample versus later history. Its setup and results are recorded separately from ORBINDEX.
+## [Noise Band Momentum](../studies/noise-band-momentum.md)
 
-[Read the article](https://vda93.github.io/systematic-research-lab/orb-setup-filters.html) · [Research case study](../studies/orb-setup-filters.md) · [Technical appendix](../studies/orb-setup-filters-appendix.md) · [Discovery evidence](evidence.md#orbf1) · [Later-period evidence](evidence.md#orbf2)
+The standalone Nasdaq test and the two-index portfolio answer different questions. The portfolio comparison uses Vantage contract terms for both price feeds.
 
-## News-Release Trading
+## [London Breakout](../studies/usdjpy-london-orb.md)
 
-I wanted to capture the sharp move around a scheduled currency release. The study traces the order from its trigger to its fill and explains why spreads and slippage led me to shelve it. [Read the news-release study](../studies/news-research.md) · [Execution checks](evidence.md#b08) · [Filter results](evidence.md#b09) · [My closeout](provenance.md#macroimpulse-closeout-clarification)
+Related work had already used some of the later USDJPY history. Removing the largest winners shows how much they mattered, but says little about how often they will recur.
 
-The [engineering notes](../studies/research-engineering.md) explain how the project tracks sources and tests implementations.
+## [US Cash Open Breakouts](../studies/orb-setup-filters.md)
+
+The later comparison covers selected setups. The moving average filter only has discovery results.
+
+## [US500 Breakout Timing](../studies/orb-setup-filters.md#us500-timing-search-extension)
+
+The follow-up used the same dates as the failed test. Any explanation it suggests needs fresh data.
+
+## [Global Index Breakouts](../studies/orbindex.md)
+
+Only the German portfolios reached the later comparison. Some dates may have been seen before. The fixed-volume losses came before additional commission or financing.
+
+## [Trading Economic News](../studies/news-research.md)
+
+The decision came from execution experience. The historical tests cannot establish a broker-by-broker estimate of live slippage.
+
+[How the studies measure returns](empirical-methods.md) · [Sources and limitations](provenance.md)

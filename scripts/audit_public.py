@@ -21,7 +21,9 @@ GENERATED = {'.git', '.venv', '__pycache__', 'build', 'dist', '.pytest_cache'}
 
 # Digest of sorted newline-separated paths in the reviewed depublication ledger.
 # A file count or name prefix cannot establish which exact paths were removed.
-ARCHIVE_SHA256 = 'e06a9c112c02b25fc35e1ec88d0c5a78ef924e7e1bf0b0095764ddc39972439d'
+ARCHIVE_SHA256 = 'f1ecfc315223c110297b8636d7e346f9bd91cadf60eb0b4448ab48c357997b09'
+LAST_SEPARATE_GUIDES_MAIN = '896c6dd9de153783c2e504cc67de8d49cf2c7eb9'
+RETIRED_GUIDES = {'docs/research-publishing-guide.md', 'docs/roadmap.md', 'docs/timeline.md'}
 LAST_FOUR_STUDY_MAIN = 'b1a8b0874625dac0d11074c718ec25e8e154d63a'
 LAST_OWNERSHIP_MAIN = '42aa84af30f5a532f9897826f5cbfbd5398259b4'
 LAST_OLD_STYLESHEET_HEAD = '14281034fde2588b0afd90f2d6a04ca033ea205c'
@@ -321,12 +323,15 @@ def audit_git(root: Path) -> dict:
         combined_revisions = set(git('rev-list', LAST_COMBINED_STUDY_HEAD).decode().splitlines())
         card_layout_revisions = set(git('rev-list', LAST_CARD_LAYOUT_HEAD).decode().splitlines())
         pre_redesign_revisions = set(git('rev-list', LAST_PRE_REDESIGN_HEAD).decode().splitlines())
-        original_retired_names = archived_names - {'docs/ownership.md'}
+        guide_revisions = set(git('rev-list', LAST_SEPARATE_GUIDES_MAIN).decode().splitlines())
+        original_retired_names = archived_names - {'docs/ownership.md'} - RETIRED_GUIDES
         if set(git('ls-files').decode().splitlines()) != approved_names:
             findings.append('tracked files differ from the exact public inventory')
         checked_blobs = set()
         for revision in revisions:
             allowed_history_names = set(approved_names)
+            if revision in guide_revisions:
+                allowed_history_names.update(archived_names & RETIRED_GUIDES)
             if revision in prior_revisions:
                 allowed_history_names.update(original_retired_names)
             if revision in ownership_revisions and 'docs/ownership.md' in archived_names:

@@ -3,21 +3,25 @@
   "documents": {
     "README.md": [
       {
-        "sha256": "830877960a82276463dc0662b5da79833c3cc0179d159954797e0d6b4b26be9d",
+        "sha256": "e4341f8a866f26c40858d86a4873e15b550f0c3d969252ebf2710a88f755306d",
         "kind": "historical_report",
         "source_ids": [
+          "RROR",
+          "NBM",
+          "LORB",
           "ORBF1",
-          "ORBF2"
-        ]
-      },
-      {
-        "sha256": "0df671ec0f11320d5b82e9129b0198a6f520366e5409a324aea069918a407a20",
-        "kind": "historical_report",
-        "source_ids": [
+          "ORBF2",
           "US5D",
           "US5O",
           "US5M",
-          "US5S"
+          "US5S",
+          "IX1",
+          "IX2",
+          "IX3",
+          "IX4",
+          "B08",
+          "B09",
+          "B10"
         ]
       }
     ],
@@ -484,12 +488,9 @@
     ],
     "docs/research-atlas.md": [
       {
-        "sha256": "12a127c230438273d2e8da88712d4d20db9b5fe2a8f7896d5cb533371f7eea8b",
-        "kind": "historical_report",
-        "source_ids": [
-          "ORBF1",
-          "ORBF2"
-        ]
+        "sha256": "a1cee5e78e570f010dc63136eeda9bb1f7c73d99ef74221eedbe918b96018a26",
+        "kind": "documentation",
+        "source_ids": []
       }
     ],
     "docs/research-os.md": [
@@ -504,7 +505,6 @@
         "source_ids": []
       }
     ],
-    "docs/roadmap.md": [],
     "docs/scientific-checks.md": [],
     "docs/security.md": [
       {
@@ -610,7 +610,6 @@
         "source_ids": []
       }
     ],
-    "docs/timeline.md": [],
     "studies/news-research.md": [
       {
         "kind": "historical_report",
@@ -1130,25 +1129,11 @@
     ],
     "studies/README.md": [
       {
-        "sha256": "af922a2a44c6e02d0f7ab06c4cffe55b7805f1e802620d7cb0d000f22b310ade",
-        "kind": "historical_report",
-        "source_ids": [
-          "ORBF1",
-          "ORBF2"
-        ]
-      },
-      {
-        "sha256": "eeda5d566dd301ca4cc3a2ac53d3eb78cf79ab10dd82d3c1281bb3946f7da06b",
-        "kind": "historical_report",
-        "source_ids": [
-          "US5D",
-          "US5O",
-          "US5M",
-          "US5S"
-        ]
+        "sha256": "ab9d456679ae1a0a4b32954eb0d3689ca9abfcbdfaef17fe3fcf9e8affeade94",
+        "kind": "documentation",
+        "source_ids": []
       }
     ],
-    "docs/research-publishing-guide.md": [],
     "docs/website-maintenance.md": [
       {
         "sha256": "899971c69c9519564951f9ea5bc4fe9d6bd7458b56509804478e6b9dfb9d9cbd",
