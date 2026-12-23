@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noise Band Momentum | Andrew Vu</title>
+<meta name="description" content="The same S&amp;P and Nasdaq momentum rules were tested on Vantage and Exness quotes. Higher trading costs left both results dependent on a handful of large wins.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Noise Band Momentum | Andrew Vu">
+<meta property="og:description" content="The same S&amp;P and Nasdaq momentum rules were tested on Vantage and Exness quotes. Higher trading costs left both results dependent on a handful of large wins.">
+<meta property="og:url" content="https://vda93.github.io/systematic-research-lab/noise-band-momentum.html">
+<meta property="og:image" content="https://vda93.github.io/systematic-research-lab/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Systematic trading research: robustness, validation and execution">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="shell nav">
+<a class="wordmark" href="index.html">Andrew Vu <span>Research</span></a>
+<nav aria-label="Main navigation"><a href="index.html#research">Studies</a>
+<a href="index.html#method">Methods</a>
+<a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md">Evidence</a> <a href="https://github.com/vda93/systematic-research-lab">GitHub</a></nav>
+</div></header>
+<main id="content" tabindex="-1" class="shell">
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#research">Studies</a>
+<span aria-hidden="true"> / </span><span aria-current="page">Noise Band Momentum</span></nav>
+<article class="study-expanded"><div class="article-head">
+<p class="study-meta">Nasdaq and S&amp;P indices · Originally reserved test</p>
+<h1>When is a Nasdaq move big enough to follow?</h1>
+<p class="lead">A move that looks unusual half an hour after the open might be ordinary by lunchtime. I let the threshold rise through the day and traded only when the Nasdaq crossed it.</p>
+<div class="study-summary"><div class="decision-panel"><p><strong>Sensitive to execution</strong></p>
+<p>The rule made money on the dates I’d set aside. But across the full test, waiting just one second to enter cost about a third of the gain. I measure returns in R, the initial risk on a trade.</p></div>
+<div class="limitation-panel"><p><strong>Main limitation.</strong></p>
+<p>Some gaps in the quotes left me unable to tell how a trade ended. In the separate portfolio test, I restarted the account after each gap.</p></div></div>
+<details><summary>What I checked</summary>
+<p>I kept the Nasdaq rule fixed and counted only days I could reconstruct in full, including days when it stayed out of the market.</p><p>I later reused those dates to test random alternatives and to see whether changing the settings each year helped. The two-index test asks a different question about what a small account could actually trade.</p>
+</details>
+<nav class="study-links" aria-label="Study shortcuts"><a href="#section-2">Trading rules</a><a href="#fit-nasdaq-history">Performance chart</a><a href="#verification">Data and sources</a></nav></div><div class="article-layout">
+<nav class="contents" aria-label="Article contents"><strong>In this study</strong>
+<ul><li class="contents-group"><span>The idea</span></li><li><a href="#section-1">Why the band widens</a></li><li><a href="#section-2">From a half-hour close to a trade</a></li><li class="contents-group"><span>Performance</span></li><li><a href="#section-3">What the Nasdaq rule earned</a></li><li class="contents-group"><span>In sample · 2020 to 2024</span></li><li><a href="#section-4">Why the first backtest barely traded</a></li><li class="contents-group"><span>Originally reserved test · January 2025 to July 2026</span></li><li><a href="#section-5">The win rate barely moved</a></li><li><a href="#section-6">Why the same backtest has two totals</a></li><li class="contents-group"><span>After the split · Retrospective checks</span></li><li><a href="#section-7">Random directions and random entry times</a></li><li><a href="#section-8">Changing the settings each year</a></li><li><a href="#section-9">How the scoring rule changed the winner</a></li><li class="contents-group"><span>Portfolio follow-up · Overlapping history</span></li><li><a href="#section-10">Could a small account trade both indices?</a></li><li class="contents-group"><span>Verdict</span></li><li><a href="#section-11">The second after the signal</a></li><li><a href="#verification">Data and verification</a></li></ul></nav>
+<details class="mobile-contents"><summary>In this study</summary><ul><li class="contents-group"><span>The idea</span></li><li><a href="#section-1">Why the band widens</a></li><li><a href="#section-2">From a half-hour close to a trade</a></li><li class="contents-group"><span>Performance</span></li><li><a href="#section-3">What the Nasdaq rule earned</a></li><li class="contents-group"><span>In sample · 2020 to 2024</span></li><li><a href="#section-4">Why the first backtest barely traded</a></li><li class="contents-group"><span>Originally reserved test · January 2025 to July 2026</span></li><li><a href="#section-5">The win rate barely moved</a></li><li><a href="#section-6">Why the same backtest has two totals</a></li><li class="contents-group"><span>After the split · Retrospective checks</span></li><li><a href="#section-7">Random directions and random entry times</a></li><li><a href="#section-8">Changing the settings each year</a></li><li><a href="#section-9">How the scoring rule changed the winner</a></li><li class="contents-group"><span>Portfolio follow-up · Overlapping history</span></li><li><a href="#section-10">Could a small account trade both indices?</a></li><li class="contents-group"><span>Verdict</span></li><li><a href="#section-11">The second after the signal</a></li><li><a href="#verification">Data and verification</a></li></ul></details>
+<div class="reading"><section id="section-1" class="chapter-start">
+<p class="chapter-label">The idea</p>
+<h2>Why the band widens</h2>
+<p>Zarattini, Aziz and Barbon asked how far the S&amp;P 500 ETF normally moves by each time of day. I adapted that idea for the Nasdaq-100. My threshold doubles when four times as much time has passed.</p>
+<p><a href="https://concretumgroup.com/wp-content/uploads/2026/02/Beat-the-Market.pdf">Beat the Market: An Effective Intraday Momentum Strategy for S&amp;P500 ETF (SPY) (PDF)</a> · <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4824172">SSRN</a></p>
+<details><summary>The paper’s rule and my square-root formula</summary>
+<p>Their band uses absolute moves at the same clock time over the preceding 14 sessions and accounts for the overnight gap. I borrowed the question and tested a different volatility measure on a Nasdaq-100 contract for difference.</p>
+<p>Imagine independent half-hour moves of similar variance. After four steps the variance is four times as large, but the standard deviation only doubles. I use that square-root relationship as a starting point. Actual returns can be dependent, and average true range (ATR) is only a proxy for dispersion.</p>
+<p>At checkpoint K, subtract the pre-open bid close from the latest completed bid close and divide by ATR. Buy above +1.4 × √K and sell below −1.4 × √K. Round the boundary to the nearest 0.05 ATR before comparing. A close exactly on the line does nothing.</p>
+</details>
+<figure class="figure-block">
+<span id="fit-noise-band-momentum-entry"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Why the band widens" id="zoom-noise-band-momentum-entry">
+<a class="chart" href="#zoom-noise-band-momentum-entry"><img src="plots/noise-band-momentum-entry.svg" width="920" height="440" alt="The same move matters more early in the day" loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-noise-band-momentum-entry">Fit chart to screen</a>
+<figcaption>Illustration with a fixed reference and volatility. At checkpoint four the upper boundary is 2.80 ATR. The blue close at 3.10 qualifies. Later points illustrate the signal only. <a href="plots/noise-band-momentum-entry.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-2">
+<h2>From a half-hour close to a trade</h2>
+<p>At each half-hour close, compare the move since before the open with recent volatility, measured by average true range (ATR). Buy above the band or sell below it. At the fourth check, the move must exceed 2.8 ATR.</p>
+<details><summary>How to calculate ATR and a worked example</summary>
+<p>The regular New York cash session provides eleven decision points. At each one I count back K bars from the completed bar to obtain the reference. I use bars that actually exist, including overnight history when estimating volatility. True range is the largest of the high minus low and the absolute distances from each extreme to the previous close. ATR is the simple average of the last 14 completed true ranges.</p>
+<p>For example, with a reference of 15,000 and ATR of 20 points, the fourth boundary sits 56 points away. A close of 15,062 qualifies. The buy pays the ask, so its initial 40-point risk is measured from the entry price. A short enters at the bid. I use the opposite side to exit.</p>
+</details>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="From a half-hour close to a trade"><table>
+<thead><tr><th scope="col">Decision</th><th scope="col">Frozen rule</th></tr></thead><tbody>
+<tr><td>Initial protection</td><td>Two ATR, the raw distance defining 1R</td></tr>
+<tr><td>Once ahead by 1R</td><td>Trail two ATR behind the best qualifying price</td></tr>
+<tr><td>Stop updates</td><td>At least 300 seconds apart</td></tr>
+<tr><td>Maximum hold</td><td>20 actual half-hour bars</td></tr>
+<tr><td>Time exit</td><td>90 seconds before the cash close, adjusted for short sessions</td></tr>
+<tr><td>Primary cost</td><td>Recorded bid and ask plus one index point per round trip</td></tr>
+</tbody></table></section>
+</section><section id="section-3" class="chapter-start">
+<p class="chapter-label">Performance</p>
+<h2>What the Nasdaq rule earned</h2>
+<p>The Nasdaq rule earned 67.78R in discovery. It added 31.69R from January 1, 2025 through July 2026, taking the total to 99.46R before rounding the separate periods.</p>
+<details><summary>Period totals and chart assumptions</summary>
+<p>The line carries the earlier gains and losses across the split. I added the returns before rounding. The monthly points can hide a drawdown and recovery within the same month.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="What the Nasdaq rule earned"><table>
+<thead><tr><th scope="col">Result in R</th><th scope="col">Discovery</th><th scope="col">Originally reserved test</th><th scope="col">Total</th></tr></thead><tbody>
+<tr><td>Nasdaq-100, spread plus one point</td><td>+67.78</td><td>+31.69</td><td>+99.46</td></tr>
+</tbody></table></section>
+</details>
+<figure class="figure-block">
+<span id="fit-nasdaq-history"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: What the Nasdaq rule earned" id="zoom-nasdaq-history">
+<a class="chart" href="#zoom-nasdaq-history"><img src="plots/nasdaq-history.svg" width="920" height="488" alt="Noise Band Momentum  /  Cumulative R" loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-nasdaq-history">Fit chart to screen</a>
+<figcaption>January 2020 to July 2026. The curve sums returns on 1,598 fully supported dates. It excludes unknown outcomes and keeps valid no-trade days at zero. This is the original signal test, separate from the two-index account replay. <a href="plots/nasdaq-history.svg">Open full-size figure</a></figcaption></figure>
+<p><a href="index.html#evidence">How to read the chart</a></p>
+</section><section id="section-4" class="chapter-start">
+<p class="chapter-label">In sample · 2020 to 2024</p>
+<h2>Why the first backtest barely traded</h2>
+<p>My first implementation had enough price history to calculate volatility at just four of 2,756 checkpoints in 2022. I corrected the history before evaluating the signal. Two discovery years still lost money.</p>
+<details><summary>Data repairs, missing quotes and exclusions</summary>
+<p>A bar could be present even when the earlier bars needed to calculate volatility were missing. I loaded the missing history before running the test again. Sometimes the platform also received a quote outside its configured trading hours. The corrected replay assumes trading was allowed throughout the research session.</p>
+<p>I read 79 monthly Exness USTEC2 archives containing about 198 million observations. I require an executable quote within five seconds at the cutoff. A gap over 60 seconds while exposed leaves the path unresolved. Of 1,653 scheduled dates across both periods, 18 predate the feed, 11 have no cash quotes and 26 are censored. A supported day with no trade adds zero. An unknown outcome stays unknown.</p>
+<p>The annual chart includes every trade with a known exit, even on a day I couldn’t reconstruct in full. That’s why the bars add up to more than the main result.</p>
+</details>
+<figure class="figure-block">
+<span id="fit-noise-band-momentum-years"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Why the first backtest barely traded" id="zoom-noise-band-momentum-years">
+<a class="chart" href="#zoom-noise-band-momentum-years"><img src="plots/noise-band-momentum-years.svg" width="920" height="596" alt="Two losing years in the original Nasdaq sample" loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-noise-band-momentum-years">Fit chart to screen</a>
+<figcaption>The feed begins on January 29, 2020. The year 2025 starts the later sample. Only the first seven months of 2026 are included. <a href="plots/noise-band-momentum-years.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-5" class="chapter-start">
+<p class="chapter-label">Originally reserved test · January 2025 to July 2026</p>
+<h2>The win rate barely moved</h2>
+<p>Average profit per usable day rose from 0.0559R to 0.0821R. The win rate hardly changed. The size of the wins relative to the losses made the difference.</p>
+<details><summary>Sample history, resolved trades and complete dates</summary>
+<p>The table shows why the average improved. Divide the sum of winning trades in R by the absolute sum of losing trades in R. That ratio, the profit factor, rose even though the share of trades that won barely changed.</p>
+<p>I originally reserved the later history. It was opened on November 16, 2026. I have since used it for diagnostics. A higher mean in the second column alone cannot establish that the underlying effect grew.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="The win rate barely moved"><table>
+<thead><tr><th scope="col">Nasdaq-100</th><th scope="col">Discovery</th><th scope="col">Later</th></tr></thead><tbody>
+<tr><td>Scheduled dates</td><td>1,258</td><td>395</td></tr>
+<tr><td>Fully supported dates</td><td>1,212</td><td>386</td></tr>
+<tr><td>Supported-date result</td><td>+67.78R</td><td>+31.69R</td></tr>
+<tr><td>Mean per supported date</td><td>+0.0559R</td><td>+0.0821R</td></tr>
+<tr><td>Resolved trades</td><td>857</td><td>282</td></tr>
+<tr><td>Censored trades</td><td>25</td><td>1</td></tr>
+<tr><td>Resolved-trade result</td><td>+76.43R</td><td>+31.69R</td></tr>
+<tr><td>Profit factor per trade</td><td>1.203</td><td>1.299</td></tr>
+<tr><td>Win rate</td><td>51.11%</td><td>51.42%</td></tr>
+</tbody></table></section>
+</details>
+</section><section id="section-6">
+<h2>Why the same backtest has two totals</h2>
+<p>Adding every known exit gives +108.11R. Restricting the calculation to days I can fully reconstruct gives +99.46R. I use the second figure to compare signals.</p>
+<details><summary>Why incomplete days matter</summary>
+<p>Across all 1,139 completed trades the total was +108.11R. Known exits on days with an unresolved path contributed +8.65R. Leaving those days out gives +99.46R for the primary comparison, computed before rounding. The five best months contributed +49.98R. The other months together earned +49.48R.</p>
+<p>I can sum returns across supported periods. I cannot tell how much an uninterrupted account would have lost during a gap. That is why a chart joining those periods into a continuous account balance would be misleading.</p>
+</details>
+</section><section id="section-7" class="chapter-start">
+<p class="chapter-label">After the split · Retrospective checks</p>
+<h2>Random directions and random entry times</h2>
+<p>The rule beat all 1,000 random direction controls and 999 of 1,000 random entry schedules. Moving the checkpoints gave no clear winner. Following the move looks more convincing than trading at these exact minutes.</p>
+<details><summary>Placebos, signal permutations and sign randomization</summary>
+<p>Each placebo used dates available to both rules. Reversing direction also hurt. The permutation test shuffled the order of signals. Only 74.16% of dates were usable across every shuffle, below the required 90%. The test was inconclusive.</p>
+<p>I also flipped the signs of entire blocks of returns 40,000 times per block length. Under the assumption that either sign was equally likely, the one-sided tail fractions were 0.315% for five-date blocks and 0.275% for twenty. These checks use history already examined during development.</p>
+</details>
+</section><section id="section-8">
+<h2>Changing the settings each year</h2>
+<p>Each year I used the history available at the time to choose settings for the following year. Changing them beat leaving them alone twice in five tries. A one-second delay in placing orders made a much bigger difference.</p>
+<details><summary>Walk-forward design, parameters and cost assumptions</summary>
+<p>I tried nine combinations of band width and ATR length on an expanding training window. Each time I took the training winner into the following held year and scored it against the original rule on common dates. All five rounds chose a multiplier of 1.6 and a 12-bar ATR. The refitted version won only two of five rounds at the two-point cost.</p>
+<p>Execution timing mattered more. In a separate one-point comparison on matching dates, waiting one second to enter reduced the result by 32.72R. A delayed order can pay a worse price precisely when a fast move triggers the signal.</p>
+</details>
+<figure class="figure-block">
+<span id="fit-noise-band-momentum-timing"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Changing the settings each year" id="zoom-noise-band-momentum-timing">
+<a class="chart" href="#zoom-noise-band-momentum-timing"><img src="plots/noise-band-momentum-timing.svg" width="920" height="410" alt="Refitting and execution delay answer different questions" loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-noise-band-momentum-timing">Fit chart to screen</a>
+<figcaption>The upper pair covers five walk-forward comparisons. The lower pair measures a one-second delay on the full matched replay. The two experiments use different support and costs. <a href="plots/noise-band-momentum-timing.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-9">
+<h2>How the scoring rule changed the winner</h2>
+<p>Using the original scoring rule, the best settings in one half of the data fell below the median in the other half about 70% of the time (PBO). Ranking by Sharpe cut that figure to 20%.</p>
+<details><summary>PBO, DSR and a Monte Carlo test across nine settings</summary>
+<p>For the Probability of Backtest Overfitting (PBO) check I compared nine band and ATR combinations on 1,591 shared dates. Each of 924 splits used six of twelve blocks for selection and the other six for evaluation. With two extra points of cost, the original return score penalized lost dates. Its winner fell below the median in 644 splits (69.70%). Sharpe ranking gave 188 (20.35%). The splits overlap.</p>
+<p>The Deflated Sharpe Ratio (DSR) compares the frozen signal with a hurdle for trying nine settings. Using the observed spread of Sharpe ratios gave 96.08% at two points. Assuming independent daily observations to estimate uncertainty gave 73.03%. The settings were highly correlated, and the original search may have been larger.</p>
+<p>For the Monte Carlo check I removed each setting’s mean return and sampled the same blocks across all nine. In 20,000 draws per block length, how often did the best simulated Sharpe reach the actual frozen rule’s Sharpe? Across 5, 20 and 60 sessions the frequencies ranged from 2.01% to 3.26% at two points and from 6.38% to 8.30% at three. These are results under a specified zero-mean model.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="How the scoring rule changed the winner"><table>
+<thead><tr><th scope="col">Added cost</th><th scope="col">Annualized Sharpe</th><th scope="col">DSR, nine settings</th><th scope="col">Alternative DSR</th></tr></thead><tbody>
+<tr><td>1 point</td><td>1.002</td><td>98.75%</td><td>84.98%</td></tr>
+<tr><td>2 points</td><td>0.842</td><td>96.08%</td><td>73.03%</td></tr>
+<tr><td>3 points</td><td>0.682</td><td>90.05%</td><td>57.82%</td></tr>
+</tbody></table></section>
+</details>
+</section><section id="section-10" class="chapter-start">
+<p class="chapter-label">Portfolio follow-up · Overlapping history</p>
+<h2>Could a small account trade both indices?</h2>
+<p>So far I’ve counted Nasdaq returns in units of risk. For the next test I had to work in dollars and respect minimum order sizes. The dates overlap the earlier test, and each break in the data starts a new account simulation.</p>
+<p>I then split risk equally between the S&amp;P 500 and Nasdaq-100. After a 0.10R charge per close, missing the five best wins turned both quote histories negative. Each stretch restarted at $10,000. The Nasdaq curve above uses a single index.</p>
+<details><summary>Account resets, quote sources and full portfolio results</summary>
+<p>I paired the S&amp;P 500 and Nasdaq-100 with half the nominal risk assigned to each. This later experiment asks whether a portfolio can implement the signal with minimum lot sizes. It reuses earlier dates. Each supported stretch starts flat with USD 10,000 and targets 0.20% combined nominal risk. Rounding can leave the legs with different actual cash risk.</p>
+<p>Vantage runs from March 28, 2022 to December 4, 2026. The Exness attempt runs from January 2, 2020 to October 23, 2026, with first support on January 30. The second replay projects Vantage monetary terms onto Exness quotes. The histories differ in length, and unusually frequent zero spreads on the S&amp;P feed make the base costs uncertain.</p>
+<p>S&amp;P alone made the most modeled dollars among five allocations at observed prices. Equal weights produced a higher daily Sharpe than S&amp;P alone on both feeds. On Vantage, the interval comparing a 70% S&amp;P tilt with equal weights still included zero at the smaller stress.</p>
+<p>In the separate five-allocation test at +0.05R, strict Sharpe PBO was 43.40% on Vantage and 35.71% on Exness quotes. The equal split’s five-trial DSR was 89.80% and 93.32%, respectively. The feeds share market history.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="Could a small account trade both indices?"><table>
+<thead><tr><th scope="col">Comparison</th><th scope="col">Vantage</th><th scope="col">Exness quotes</th></tr></thead><tbody>
+<tr><td>Period</td><td>Mar 2022–Dec 2026</td><td>Jan 2020–Oct 2026</td></tr>
+<tr><td>Supported / scheduled</td><td>1,142 / 1,178</td><td>1,598 / 1,712</td></tr>
+<tr><td>Reset segments</td><td>34</td><td>79</td></tr>
+<tr><td>Reported maximum segment drawdown (marked)</td><td>1.18%</td><td>1.51%</td></tr>
+<tr><td>Closes</td><td>1,193</td><td>1,649</td></tr>
+<tr><td>Win rate (%)</td><td>50.38</td><td>51.79</td></tr>
+<tr><td>Cash profit factor</td><td>1.272</td><td>1.277</td></tr>
+<tr><td>Observed quotes · USD</td><td>+1,156.41</td><td>+1,610.75</td></tr>
+<tr><td>Observed quotes · Sharpe</td><td>1.236</td><td>1.267</td></tr>
+<tr><td>+0.05R · USD</td><td>+653.13</td><td>+919.17</td></tr>
+<tr><td>+0.05R · Sharpe</td><td>0.701</td><td>0.726</td></tr>
+<tr><td>+0.10R · USD</td><td>+149.86</td><td>+227.59</td></tr>
+<tr><td>+0.10R · Sharpe</td><td>0.161</td><td>0.181</td></tr>
+<tr><td>+0.10R · USD excluding top five stressed wins</td><td>-81.49</td><td>-25.28</td></tr>
+</tbody></table></section>
+</details>
+<figure class="figure-block">
+<span id="fit-noise-band-momentum"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Could a small account trade both indices?" id="zoom-noise-band-momentum">
+<a class="chart" href="#zoom-noise-band-momentum"><img src="plots/noise-band-momentum.svg" width="780" height="370" alt="Modeled USD across reset segments" loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-noise-band-momentum">Fit chart to screen</a>
+<figcaption>Each extra debit is a fraction of initial dollar risk per close. Holding orders fixed, the 0.10R charge plus removal of the five largest remaining wins leaves both totals negative. <a href="plots/noise-band-momentum.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-11" class="chapter-start">
+<p class="chapter-label">Verdict</p>
+<h2>The second after the signal</h2>
+<p>I’d test the cost of waiting a second before placing an order. That delay mattered more in these tests than changing the settings each year.</p>
+<details><summary>Return conventions and limits of the replay</summary>
+<p>The portfolio lost its entire simulated gain when I combined higher costs with missing a few large wins. For the next test I’d compare the price at each signal with the quote I could trade one second later, and keep the rejected orders in the record.</p>
+<p>The standalone replay and walk-forward reports use normalized returns. The paired account ledgers use cash gains divided by absolute cash losses for profit factor. Daily Sharpe uses the mean divided by the sample standard deviation times √252. No additional commission is booked in the base case. Cash totals sum reset segments. Drawdown is the largest reported within-segment marked loss. The separate platform simulation uses different capital and risk settings.</p>
+</details>
+</section><section id="verification"><h2>Data and verification</h2><p>You can rebuild the charts from the published data. To rerun the backtests, you’d also need the private quotes and strategy code.</p><p>Zarattini, Aziz and Barbon (2024), Beat the Market: An Effective Intraday Momentum Strategy for S&amp;P500 ETF (SPY), SSRN 4824172.</p><p>Nasdaq technical record, revision 3. Corrected replay V003 and robustness study RB001 cover support, annual returns, controls, delays and walk-forward selection.</p><p>Synchronized portfolio replays. Retained account ledgers supply cash outcomes. Segment reports supply marked drawdown. The nine-setting review supplies selection diagnostics. The supported-date ledger supplies the Nasdaq curve.</p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#nbm">Evidence register</a></p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/noise-band-momentum.md">Complete research record</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/noise-band-momentum-public.json">Published aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/security.md#reproduce-the-checks">Reproduce the figures</a></p></section></div>
+</div></article>
+<nav class="related" aria-label="Study navigation"><a href="ror-retest.html">FX Opening Range Breakouts</a> · <a href="usdjpy-london-orb.html">London Breakout</a> · <a href="orb-setup-filters.html">US Cash Open Breakouts</a> · <a href="us500-breakout-timing.html">US500 Breakout Timing</a> · <a href="orbindex.html">Global Index Breakouts</a> · <a href="macroimpulse.html">Trading Economic News</a></nav>
+</main>
+<footer><div class="shell foot"><span>Andrew Vu · Systematic trading research</span>
+<nav aria-label="Publication information"><a href="https://www.linkedin.com/in/andrew-vu-4861b9191/">Andrew Vu on LinkedIn</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/provenance.md">Provenance</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/limitations.md">Limitations</a></nav></div></footer>
+</body>
+</html>

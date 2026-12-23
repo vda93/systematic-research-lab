@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Cash Open Breakouts | Andrew Vu</title>
+<meta name="description" content="How trend and volatility filters performed on US index breakouts after the cash open.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Opening-Range Breakout | Filters and Later Performance">
+<meta property="og:description" content="How trend and volatility filters performed on US index breakouts after the cash open.">
+<meta property="og:url" content="https://vda93.github.io/systematic-research-lab/orb-setup-filters.html">
+<meta property="og:image" content="https://vda93.github.io/systematic-research-lab/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Systematic trading research: robustness, validation and execution">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="shell nav">
+<a class="wordmark" href="index.html">Andrew Vu <span>Research</span></a>
+<nav aria-label="Main navigation"><a href="index.html#research">Studies</a>
+<a href="index.html#method">Methods</a>
+<a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md">Evidence</a> <a href="https://github.com/vda93/systematic-research-lab">GitHub</a></nav>
+</div></header>
+<main id="content" tabindex="-1" class="shell">
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#research">Studies</a>
+<span aria-hidden="true"> / </span><span aria-current="page">US Cash Open Breakouts</span></nav>
+<article class="study-expanded"><div class="article-head">
+<p class="study-meta">US equity indices · Partial historical coverage</p>
+<h1>Which breakouts were worth taking at the New York open?</h1>
+<p class="lead">The first few minutes of trading set a high and a low. I wanted to know whether the size of that range or the direction of the trend could tell me which breakouts would last.</p>
+<div class="study-summary"><div class="decision-panel"><p><strong>Rejected</strong></p>
+<p>Every buy-only rule lost money in both later tests. Trading in both directions with the volatility filter left a small profit after commission.</p>
+<p>R measures returns in units of a trade’s initial price risk. A small extra charge on each fill wiped out the gain, so I stopped here.</p></div>
+<div class="limitation-panel"><p><strong>Main limitation.</strong></p>
+<p>Only the S&amp;P contract had enough evidence for the later comparison. I’d seen some of those dates in other research, and parts of the first test were missing quotes.</p></div></div>
+<details><summary>What I checked</summary>
+<p>I kept the chosen settings fixed. What mattered was how much of the return survived costs in the two later periods.</p><p>The filter comparisons share trades and dates. I can add up the trades with known exits, but the total tells me nothing about the missing ones.</p>
+<ul><li><a href="#section-1">The setup · Opening range, volatility and trend</a></li><li><a href="#section-5">The evidence · Filter comparisons and trading costs</a></li></ul></details>
+<nav class="study-links" aria-label="Study shortcuts"><a href="#section-2">Trading rules</a><a href="#fit-orb-cash-history">Performance chart</a><a href="#verification">Data and sources</a></nav></div><div class="article-layout">
+<nav class="contents" aria-label="Article contents"><strong>In this study</strong>
+<ul><li class="contents-group"><span>Cash-open filters</span></li><li><a href="#section-1">The first minutes of trading</a></li><li><a href="#section-2">Where I entered and placed the stop</a></li><li><a href="#section-3">Which dates counted</a></li><li><a href="#section-4">The buy-only rules lost money</a></li><li><a href="#section-5">Did the trend filter help?</a></li><li><a href="#section-6">How much room was there for costs?</a></li><li><a href="#section-7">Why I stopped</a></li><li><a href="#verification">Data and verification</a></li></ul></nav>
+<details class="mobile-contents"><summary>In this study</summary><ul><li class="contents-group"><span>Cash-open filters</span></li><li><a href="#section-1">The first minutes of trading</a></li><li><a href="#section-2">Where I entered and placed the stop</a></li><li><a href="#section-3">Which dates counted</a></li><li><a href="#section-4">The buy-only rules lost money</a></li><li><a href="#section-5">Did the trend filter help?</a></li><li><a href="#section-6">How much room was there for costs?</a></li><li><a href="#section-7">Why I stopped</a></li><li><a href="#verification">Data and verification</a></li></ul></details>
+<div class="reading"><section id="section-1" class="chapter-start">
+<p class="chapter-label">Cash-open filters</p>
+<h2>The first minutes of trading</h2>
+<p>I started with historical Exness quotes for two US index contracts, US500 and USTEC. The simplest rule buys when the price breaks above the early high.</p>
+<details><summary>Why the opening range?</summary>
+<p>I measured the first 15 minutes from 09:30 and set a profit target of 1.5 times the initial price risk (R). I tried filtering trades by volatility using average true range (ATR), and by trend using an exponential moving average (EMA).</p>
+</details>
+<figure class="figure-block">
+<span id="fit-orb-setup-filters-setup-candles"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: The first minutes of trading" id="zoom-orb-setup-filters-setup-candles">
+<a class="chart" href="#zoom-orb-setup-filters-setup-candles"><img src="plots/orb-setup-filters-setup-candles.svg" width="1120" height="760" alt="Synthetic M15 candles show the opening range, completed breakout confirmation, next eligible Ask entry, stop at the range low, a 1.5R target and the optional EMA200 filter" loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-orb-setup-filters-setup-candles">Fit chart to screen</a>
+<figcaption>Illustrative candles. The breakout confirms at 10:00; the next eligible Ask quote is the entry. Prices and the EMA line are synthetic. <a href="plots/orb-setup-filters-setup-candles.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-2">
+<h2>Where I entered and placed the stop</h2>
+<p>I used the midpoint between bid and ask to detect a breakout. Buys used the ask and sells used the bid. I followed New York daylight saving time. I calculated the indicators from all available completed M15 bars.</p>
+<details><summary>Entry, exit and filter rules</summary>
+<section class="table-scroll" tabindex="0" aria-label="Exact opening-range breakout trading rules"><table class="compact-table">
+<thead><tr><th scope="col">Component</th><th scope="col">Tested rule</th></tr></thead><tbody>
+<tr><td>Opening range</td><td>Midpoint high and low over 15 minutes from 09:30; also 5 and 30 minutes.</td></tr>
+<tr><td>Signal</td><td>A completed M15 close outside the range, after a close inside it.</td></tr>
+<tr><td>Direction</td><td>Long only or both long and short.</td></tr>
+<tr><td>Fills</td><td>Buy at Ask, sell at Bid.</td></tr>
+<tr><td>Stop and target</td><td>Opposite range boundary; target 1.5R from entry.</td></tr>
+<tr><td>Entry window</td><td>First confirmation 10:00 or 10:15, depending on range. Last close 12:00.</td></tr>
+<tr><td>Positions</td><td>One open position per session. Older sessions may overlap. No daily liquidation or trailing stop.</td></tr>
+<tr><td>ATR</td><td>Optional Wilder ATR(1344); range width / ATR within [1.25, 3.0].</td></tr>
+<tr><td>EMA</td><td>Optional EMA200; long above the average, short below. Equality or missing EMA rejects.</td></tr>
+</tbody></table></section>
+</details>
+</section><section id="section-3">
+<h2>Which dates counted</h2>
+<p>I varied the length of the range, the direction of the trade and the two filters. That gave me 48 combinations across the two markets. I picked seven before checking their results on the later dates.</p>
+<details><summary>Sample dates and coverage</summary>
+<p>Some of the history had already been used in related research. Here, out-of-sample (OOS) means later history under frozen rules. I excluded March 2026 after an engineering test exposed an outcome. Only US500 had qualified later results.</p>
+<section class="table-scroll" tabindex="0" aria-label="Discovery and later evaluation entry-session dates"><table class="compact-table">
+<thead><tr><th scope="col">Sample</th><th scope="col">Entry-session dates and role</th></tr></thead><tbody>
+<tr><td>US500 discovery</td><td>1 March 2020 through 31 March 2025</td></tr>
+<tr><td>USTEC discovery</td><td>1 March 2020 through 28 February 2025</td></tr>
+<tr><td>Later A</td><td>1 June 2025 through 28 February 2026; 187 sessions, incomplete coverage.</td></tr>
+<tr><td>Later B</td><td>1 April through 31 October 2026; 148 sessions.</td></tr>
+</tbody></table></section>
+</details>
+<figure class="figure-block">
+<span id="fit-orb-cash-history"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Which dates counted" id="zoom-orb-cash-history">
+<a class="chart" href="#zoom-orb-cash-history"><img src="plots/orb-cash-history.svg" width="920" height="488" alt="Cash-open gross R flattens after discovery." loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-orb-cash-history">Fit chart to screen</a>
+<figcaption>The US500 primary earned +70.55R in discovery, then +4.69R and +2.22R. The gaps separate tests. The line sums verified closes, including a trade from an incompletely observed session. <a href="plots/orb-cash-history.svg">Open full-size figure</a></figcaption></figure>
+<p><a href="index.html#evidence">How to read the chart</a></p>
+</section><section id="section-4">
+<h2>The buy-only rules lost money</h2>
+<p>All the US500 rules I took forward did worse. Every buy-only version lost money in both periods. The one that could also sell short kept a small gain with the ATR filter. I left the EMA filter off in all these later tests.</p>
+<details><summary>Compare the selected setups</summary>
+<p>R expresses profit or loss relative to initial price risk. The figures include quoted spread and exclude account charges. Each entry in the table gives mean R per completed stop or target exit, followed by the number of closes.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="Four fixed US500 setups: mean gross R per natural close with close counts"><table>
+<thead><tr><th scope="col">US500 setup, EMA off</th><th scope="col">Discovery (IS)</th><th scope="col">Later A</th><th scope="col">Later B</th></tr></thead><tbody>
+<tr><td>OR15, long only, no ATR</td><td>+0.163 (322)</td><td>-0.110 (65)</td><td>-0.005 (35)</td></tr>
+<tr><td>OR15, long only, ATR</td><td>+0.245 (211)</td><td>-0.013 (41)</td><td>-0.045 (26)</td></tr>
+<tr><td>OR15, long and short, ATR</td><td>+0.187 (377)</td><td>+0.063 (74)</td><td>+0.056 (40)</td></tr>
+<tr><td>OR5, long only, no ATR</td><td>+0.238 (240)</td><td>-0.234 (54)</td><td>-0.142 (29)</td></tr>
+</tbody></table></section>
+</details>
+<figure class="figure-block">
+<span id="fit-orb-setup-filters-comparison"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: The buy-only rules lost money" id="zoom-orb-setup-filters-comparison">
+<a class="chart" href="#zoom-orb-setup-filters-comparison"><img src="plots/orb-setup-filters-comparison.svg" width="1120" height="630" alt="All four frozen US500 setups have lower mean gross R per natural close in both later cohorts than in discovery" loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-orb-setup-filters-comparison">Fit chart to screen</a>
+<figcaption>Cohort A has incomplete observations. Allowing shorts also changes which signals can enter, so the comparison cannot isolate the benefit of short selling. <a href="plots/orb-setup-filters-comparison.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-5">
+<h2>Did the trend filter help?</h2>
+<p>I compared all 24 matched pairs, switching EMA on or off while keeping everything else fixed.</p>
+<details><summary>How the pairs were matched</summary>
+<p>On USTEC, profit factor (total winning R divided by total losing R in absolute value) often improved. Both markets traded less. A lower drawdown with fewer trades does not establish better expectancy.</p>
+<p>None of the 27 fixed daily-return comparisons passed Holm&#x27;s correction for multiple tests. The EMA-on USTEC candidate could not be evaluated on qualified later data.</p>
+<section class="table-scroll" tabindex="0" aria-label="Effects of enabling EMA across all matched discovery comparisons"><table class="compact-table">
+<thead><tr><th scope="col">Effect of EMA</th><th scope="col">US500: 12 pairs</th><th scope="col">USTEC: 12 pairs</th></tr></thead><tbody>
+<tr><td>PF: higher / lower / same</td><td>5 / 6 / 1</td><td>11 / 1 / 0</td></tr>
+<tr><td>Daily R: higher / lower</td><td>2 / 10</td><td>6 / 6</td></tr>
+<tr><td>Drawdown: lower / higher / same</td><td>12 / 0 / 0</td><td>8 / 3 / 1</td></tr>
+<tr><td>Fewer trades</td><td>12</td><td>12</td></tr>
+</tbody></table></section>
+</details>
+<figure class="figure-block">
+<span id="fit-orb-setup-filters-ema"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Did the trend filter help?" id="zoom-orb-setup-filters-ema">
+<a class="chart" href="#zoom-orb-setup-filters-ema"><img src="plots/orb-setup-filters-ema.svg" width="1120" height="790" alt="All twenty-four matched EMA-on minus EMA-off differences in commission-scenario R per common eligible day, split by market" loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-orb-setup-filters-ema">Fit chart to screen</a>
+<figcaption>Positive differences favour EMA. These overlapping configurations share dates and trades. Daily R includes the assumed commission; drawdown uses gross R. <a href="plots/orb-setup-filters-ema.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-6">
+<h2>How much room was there for costs?</h2>
+<p>With the assumed commission, the ATR rule that traded both ways earned about +5.32R over 114 completed trades in the later tests. That left just +0.047R per trade.</p>
+<details><summary>Cost assumptions and scorecard</summary>
+<p>Adding a hypothetical 0.025R on each fill side changes the total to -0.38R. Financing and actual execution costs are still unknown.</p>
+<p>Cohort B&#x27;s daily mean was +0.0120R, with a 95% block-bootstrap interval from -0.0573 to +0.0870. Missing data in A prevented a complete primary test.</p>
+<p>The same setup is compared across the three separate runs. These metrics use observed natural closes and raw price R, which includes quoted spread but excludes other charges. The cost scenarios are discussed above; the complete metrics are in the research record.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="Cash-open primary performance by period"><table>
+<thead><tr><th scope="col">Primary metric</th><th scope="col">Discovery</th><th scope="col">Later A</th><th scope="col">Later B</th></tr></thead><tbody>
+<tr><td>Trade count</td><td>377</td><td>74</td><td>40</td></tr>
+<tr><td>Win rate</td><td>47.21%</td><td>43.24%</td><td>42.50%</td></tr>
+<tr><td>Raw total R</td><td>+70.55R</td><td>+4.69R</td><td>+2.22R</td></tr>
+<tr><td>Profit factor</td><td>1.348</td><td>1.101</td><td>1.095</td></tr>
+<tr><td>Expected payoff (R/trade)</td><td>+0.187</td><td>+0.063</td><td>+0.056</td></tr>
+<tr><td>Max closed-trade drawdown</td><td>23.90R</td><td>9.13R</td><td>7.07R</td></tr>
+</tbody></table></section>
+<h3>Cash-open MT5 account performance</h3>
+<p>MT5 account results use USD and the tester’s recorded charges. Each run started with $100,000 and used a fixed position size of 0.10 lots. OOS A still has an incomplete confirmation window on October 16, 2025. Historical broker net remains unknown.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="Cash-open MT5 account performance"><table>
+<thead><tr><th scope="col">Tester account metric</th><th scope="col">Discovery</th><th scope="col">OOS A</th><th scope="col">OOS B</th></tr></thead><tbody>
+<tr><td>Simulated net profit</td><td>$118.77</td><td>$1.51</td><td>$13.38</td></tr>
+<tr><td>Profit factor</td><td>1.35</td><td>1.02</td><td>1.24</td></tr>
+<tr><td>Expected payoff per trade</td><td>$0.32</td><td>$0.02</td><td>$0.33</td></tr>
+<tr><td>Max equity drawdown</td><td>$49.66 (0.05%)</td><td>$21.61 (0.02%)</td><td>$18.56 (0.02%)</td></tr>
+</tbody></table></section>
+</details>
+<figure class="figure-block">
+<span id="fit-orb-setup-filters-cost-sensitivity"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: How much room was there for costs?" id="zoom-orb-setup-filters-cost-sensitivity">
+<a class="chart" href="#zoom-orb-setup-filters-cost-sensitivity"><img src="plots/orb-setup-filters-cost-sensitivity.svg" width="1120" height="700" alt="The positive observed closed-trade scenario total disappears as hypothetical extra cost per fill side increases" loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-orb-setup-filters-cost-sensitivity">Fit chart to screen</a>
+<figcaption>Break-even extra cost was about 0.0233R per fill side. The calculation holds the observed trades fixed. <a href="plots/orb-setup-filters-cost-sensitivity.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-7">
+<h2>Why I stopped</h2>
+<p>I couldn’t count on keeping costs low enough to preserve that margin. I left the rules unchanged and took none of them forward.</p>
+<details><summary>Execution and missing data</summary>
+<p>The trading platform rejected 715 of 1,890 signals for the two-way ATR rule in discovery because the stop or target fell between valid price increments. Only 377 signals became trades.</p>
+<p>In discovery I counted sessions with missing data as having no recorded trades. In the later test I left incomplete outcomes unknown. The appendix covers both conventions and the platform checks.</p>
+</details>
+</section><section><span id="section-8"></span><span id="section-9"></span><span id="section-10"></span><span id="section-11"></span><span id="section-12"></span><span id="section-13"></span><span id="section-14"></span><span id="section-15"></span><h2>Looking for the timing study?</h2><p><a href="us500-breakout-timing.html">US500 Breakout Timing</a> covers the full trading day, the frozen shortlist and the follow-up tests.</p></section><section id="verification"><h2>Data and verification</h2><p>You can rebuild the charts from the published data. To rerun the backtests, you’d also need the private quotes and strategy code.</p><p>The account replays start separately. Their dollar results cannot be added into one account history.</p><details><summary>Evidence by research step</summary><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#orbf1">Discovery and filter comparisons</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#orbf2">Later historical evaluation</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#orbn1">MT5 report recovery</a></p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/data/period-curves.json">Cumulative chart data</a></p></details><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/orb-setup-filters.md">Complete research record</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/orb-setup-filters-appendix.md">Technical appendix</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/orb-setup-filters-public.json">Published aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/security.md#reproduce-the-checks">Reproduce the figures</a></p></section></div>
+</div></article>
+<nav class="related" aria-label="Study navigation"><a href="ror-retest.html">FX Opening Range Breakouts</a> · <a href="noise-band-momentum.html">Noise Band Momentum</a> · <a href="usdjpy-london-orb.html">London Breakout</a> · <a href="us500-breakout-timing.html">US500 Breakout Timing</a> · <a href="orbindex.html">Global Index Breakouts</a> · <a href="macroimpulse.html">Trading Economic News</a></nav>
+</main>
+<footer><div class="shell foot"><span>Andrew Vu · Systematic trading research</span>
+<nav aria-label="Publication information"><a href="https://www.linkedin.com/in/andrew-vu-4861b9191/">Andrew Vu on LinkedIn</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/provenance.md">Provenance</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/limitations.md">Limitations</a></nav></div></footer>
+</body>
+</html>

@@ -1,11 +1,10 @@
-"""Run the complete suite and replay the original synthetic experiment offline."""
+"""Verify retained historical presentations and synthetic calibration."""
 
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-import os
 from pathlib import Path
 import platform
 import sys
@@ -15,8 +14,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'src'), str(ROOT)]
 
 from scripts.audit_public import audit_directory, safe_name
+from scripts.render_site import site_artifacts
 from srl.study import load_protocol, run_study
 from srl.visuals import render_summary
+from scripts.render_orbindex import orbindex_artifacts
+from scripts.render_macro import build_figures as macro_artifacts
+from scripts.render_orb_setup_filters import build as orb_setup_filter_artifacts
+from scripts.render_us500_timing import build as us500_timing_artifacts
+from srl.claims import audit_claims
+from srl.evidence import load_manifest, verify_manifest
 
 
 def artifact_bytes(root: Path) -> dict[str, bytes]:
@@ -35,7 +41,7 @@ def write_output(destination: Path, artifacts: dict[str, bytes], source: dict) -
         raise ValueError('choose a new output directory; existing work is preserved')
     if any(not safe_name(name) or not isinstance(payload, bytes) for name, payload in artifacts.items()):
         raise ValueError('artifact names must be safe relative paths with byte payloads')
-    receipt = {'scope': 'SYNTHETIC_ONLY', 'python': platform.python_version(), 'source_sha256': source,
+    receipt = {'scope': 'PUBLIC_PRESENTATION_HISTORICAL_AND_SYNTHETIC_METHODS', 'python': platform.python_version(), 'source_sha256': source,
                'artifacts': {name: hashlib.sha256(payload).hexdigest() for name, payload in artifacts.items()}}
     destination.mkdir(parents=True)
     for name, payload in artifacts.items():
@@ -61,14 +67,32 @@ def main() -> int:
     if audit['status'] != 'PASS':
         print(json.dumps({'audit': audit}, indent=2, sort_keys=True))
         return 1
+    scientific = audit_claims(ROOT)
+    if scientific['status'] != 'PASS':
+        print(json.dumps({'scientific': scientific}, indent=2, sort_keys=True))
+        return 1
+    for name in ('experiments/evidence-example.json',):
+        verify_manifest(ROOT, load_manifest(ROOT / name))
     artifacts = artifact_bytes(ROOT)
+    orbindex = json.loads((ROOT / "data/orbindex-public.json").read_text(encoding="utf-8"))
+    artifacts.update(orbindex_artifacts(orbindex))
+    macro = json.loads((ROOT / 'data/macro-public.json').read_text(encoding='utf-8'))
+    artifacts.update({f'figures/{name}': blob for name, blob in macro_artifacts(macro).items()})
+    orb_setup_filters = json.loads((ROOT / 'data/orb-setup-filters-public.json').read_text(encoding='utf-8'))
+    artifacts.update({f'figures/{name}': svg.encode('utf-8')
+                      for name, svg in orb_setup_filter_artifacts(orb_setup_filters).items()})
+    us500_timing = json.loads((ROOT / 'data/us500-timing-public.json').read_text(encoding='utf-8'))
+    artifacts.update({f'figures/{name}': svg.encode('utf-8')
+                      for name, svg in us500_timing_artifacts(us500_timing).items()})
+    artifacts.update(site_artifacts(ROOT))
     differences = check_artifacts(ROOT, artifacts)
     if differences:
         print(json.dumps({'artifact_mismatch': differences}, indent=2))
         return 1
-    receipt = {'status': 'PASS', 'scope': 'SYNTHETIC_ONLY', 'python': platform.python_version(),
+    receipt = {'status': 'PASS', 'scope': 'PUBLIC_PRESENTATION_HISTORICAL_AND_SYNTHETIC_METHODS', 'python': platform.python_version(),
                'tests': tested.testsRun, 'skipped': len(tested.skipped),
                'source_files': len(audit['files']),
+               'scientific': scientific,
                'artifacts': {name: hashlib.sha256(payload).hexdigest() for name, payload in artifacts.items()}}
     if args.output:
         target = args.output.resolve()

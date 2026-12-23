@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Index Breakouts | Andrew Vu</title>
+<meta name="description" content="Why three German index portfolios lost money at fixed trade sizes, even though two gained in units of risk.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Global Index Breakouts | Andrew Vu">
+<meta property="og:description" content="Why three German index portfolios lost money at fixed trade sizes, even though two gained in units of risk.">
+<meta property="og:url" content="https://vda93.github.io/systematic-research-lab/orbindex.html">
+<meta property="og:image" content="https://vda93.github.io/systematic-research-lab/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Systematic trading research: robustness, validation and execution">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="shell nav">
+<a class="wordmark" href="index.html">Andrew Vu <span>Research</span></a>
+<nav aria-label="Main navigation"><a href="index.html#research">Studies</a>
+<a href="index.html#method">Methods</a>
+<a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md">Evidence</a> <a href="https://github.com/vda93/systematic-research-lab">GitHub</a></nav>
+</div></header>
+<main id="content" tabindex="-1" class="shell">
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#research">Studies</a>
+<span aria-hidden="true"> / </span><span aria-current="page">Global Index Breakouts</span></nav>
+<article class="study-expanded"><div class="article-head">
+<p class="study-meta">Germany, Japan and the UK · Possible prior exposure</p>
+<h1>Why did gains in R turn into losses in euros?</h1>
+<p class="lead">I tried opening range breakouts in Germany, Japan and the UK. Only the German index had a cluster of promising start times.</p>
+<div class="study-summary"><div class="decision-panel"><p><strong>Rejected</strong></p>
+<p>Two portfolios gained in units of risk. All three lost euros when I traded a fixed number of contracts, even before commission and financing. None of the frozen portfolios was promoted.</p></div>
+<div class="limitation-panel"><p><strong>Main limitation.</strong></p>
+<p>I may have seen some dates in earlier German index research, so this cannot be treated as a completely fresh independent test. Actual broker costs remain unverified.</p></div></div>
+<details><summary>What I checked</summary>
+<p>I used the same number of contracts for every trade. Did the portfolio earn money in euros?</p><p>A wider stop puts more money at risk per contract. A loss on one trade can wipe out several smaller wins.</p>
+</details>
+<nav class="study-links" aria-label="Study shortcuts"><a href="#section-1">Trading rules</a><a href="#fit-orbindex-history">Performance chart</a><a href="#verification">Data and sources</a></nav></div><div class="article-layout">
+<nav class="contents" aria-label="Article contents"><strong>In this study</strong>
+<ul><li><a href="#section-1">Choosing the opening range</a></li><li><a href="#section-2">Japan and the UK</a></li><li><a href="#section-3">When one order blocks another</a></li><li><a href="#section-4">Starting each period at zero</a></li><li><a href="#section-5">From risk units to euros</a></li><li><a href="#section-6">Was the spread to blame?</a></li><li><a href="#verification">Data and verification</a></li></ul></nav>
+<details class="mobile-contents"><summary>In this study</summary><ul><li><a href="#section-1">Choosing the opening range</a></li><li><a href="#section-2">Japan and the UK</a></li><li><a href="#section-3">When one order blocks another</a></li><li><a href="#section-4">Starting each period at zero</a></li><li><a href="#section-5">From risk units to euros</a></li><li><a href="#section-6">Was the spread to blame?</a></li><li><a href="#verification">Data and verification</a></li></ul></details>
+<div class="reading"><section id="section-1">
+<h2>Choosing the opening range</h2>
+<p>I measured the high and low of quoted bids during an opening window. A completed five-minute bar outside that range signalled a breakout. The stop sat halfway across the range and the target one range width beyond the break.</p>
+<details><summary>Entry rules and timing search</summary>
+<p>I tested 3,456 combinations of start time, range length and trade direction on German, Japanese and UK index CFDs. Many captured the same price moves, so I looked at what worked around the best setting too.</p>
+<p>On the German index, some favourable timings had nearby settings that also looked promising. That mattered more than a single isolated peak, but the evidence was sensitive to even modest additional costs.</p>
+<p>The strategy had two hours to enter at market or on a retest. It bought at the Ask and sold at the Bid. Positions could stay open overnight.</p>
+</details>
+<figure class="figure-block">
+<span id="fit-orbindex-search"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Choosing the opening range" id="zoom-orbindex-search">
+<a class="chart" href="#zoom-orbindex-search"><img src="plots/orbindex-search.svg" width="965" height="436" alt="German-index timing heatmap showing results across the local trading day" loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-orbindex-search">Fit chart to screen</a>
+<figcaption>The verified German-index heatmap shows one slice of the discovery search, not net broker profit. <a href="plots/orbindex-search.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-2">
+<h2>Japan and the UK</h2>
+<p>A few settings made money in Japan and the UK. In neither market did nearby settings hold up well enough to pass the same test. That finding applies to the rules and times I tried here.</p>
+<figure class="figure-block">
+<span id="fit-orbindex-jp-uk-heatmaps"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Japan and the UK" id="zoom-orbindex-jp-uk-heatmaps">
+<a class="chart" href="#zoom-orbindex-jp-uk-heatmaps"><img src="plots/orbindex-jp-uk-heatmaps.svg" width="1022" height="605" alt="Japanese and UK index opening-range timing heatmaps across directions and range lengths" loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-orbindex-jp-uk-heatmaps">Fit chart to screen</a>
+<figcaption>The original cross-market heatmaps help distinguish isolated peaks from a supported region. <a href="plots/orbindex-jp-uk-heatmaps.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-3">
+<h2>When one order blocks another</h2>
+<p>Only one order or position could be active at a time. I built three German portfolios and replayed each with that limit. Adding the separate backtests would have counted trades I couldn’t take.</p>
+<details><summary>How portfolio orders interact</summary>
+<p>I froze each portfolio before the later test and kept the same rule for competing orders.</p>
+</details>
+<figure class="figure-block">
+<span id="fit-orbindex-history"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: When one order blocks another" id="zoom-orbindex-history">
+<a class="chart" href="#zoom-orbindex-history"><img src="plots/orbindex-history.svg" width="920" height="488" alt="All three portfolios rose in discovery and gave back much of their later gains." loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-orbindex-history">Fit chart to screen</a>
+<figcaption>After the January 2024 split, A added 12.87R and B added 8.60R. C lost 7.66R. Each line carries its discovery total forward. Prior exposure limits the independence of the later test. <a href="plots/orbindex-history.svg">Open full-size figure</a></figcaption></figure>
+<p><a href="index.html#evidence">How to read the chart</a></p>
+</section><section id="section-4">
+<h2>Starting each period at zero</h2>
+<p>I’ve redrawn the gross returns in R with each period starting at zero. That makes it easier to see how much of the later gain each portfolio gave back.</p>
+<figure class="figure-block">
+<span id="fit-orbindex-curves"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Starting each period at zero" id="zoom-orbindex-curves">
+<a class="chart" href="#zoom-orbindex-curves"><img src="plots/orbindex-curves.svg" width="979" height="468" alt="Cumulative gross price R lines for frozen German-index portfolios in discovery and the later historical test" loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-orbindex-curves">Fit chart to screen</a>
+<figcaption>Quarter-end cumulative gross price R snapshots are connected by straight segments. They do not show intraperiod drawdowns, and the periods differ in length. This is not an annualized or broker-net comparison. <a href="plots/orbindex-curves.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-5">
+<h2>From risk units to euros</h2>
+<p>One R is the distance from entry to the initial stop. With a fixed number of contracts, a wider stop puts more euros at risk. A loss on a wide stop can outweigh several narrow-stop gains.</p>
+<p>For 2024–July 2026, the fixed-size trades lost euros in every portfolio. The prices include the bid-ask spread. Commission and financing would come on top, so the figures don’t establish what a broker account would have earned.</p>
+<p class="table-note">On small screens, scroll sideways to see every column.</p>
+<section class="table-scroll" tabindex="0" aria-label="From risk units to euros"><table>
+<thead><tr><th scope="col">Frozen portfolio</th><th scope="col">Later gross EUR</th></tr></thead><tbody>
+<tr><td>A</td><td>−€18.73</td></tr>
+<tr><td>B</td><td>−€15.34</td></tr>
+<tr><td>C</td><td>−€159.73</td></tr>
+</tbody></table></section>
+<figure class="figure-block">
+<span id="fit-orbindex-economics"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: From risk units to euros" id="zoom-orbindex-economics">
+<a class="chart" href="#zoom-orbindex-economics"><img src="plots/orbindex-economics.svg" width="965" height="461" alt="Discovery and later-period fixed-volume EUR results for three frozen German-index portfolios" loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-orbindex-economics">Fit chart to screen</a>
+<figcaption>All three later monetary outcomes were negative before additional commission or financing. <a href="plots/orbindex-economics.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-6">
+<h2>Was the spread to blame?</h2>
+<p>Spreads hurt. So did changes in the midpoint between bid and ask. Some breakouts went the right way at first, then reversed before the exit.</p>
+<details><summary>Decision and limits of the later test</summary>
+<p>I stopped testing these portfolios. Changing their settings to fit the losses would have meant using the same dates again. Other breakout rules could behave differently.</p>
+<p>The later test is informative but not a pristine independent holdout, because some of its history may have been inspected in earlier research.</p>
+</details>
+</section><section id="verification"><h2>Data and verification</h2><p>You can rebuild the charts from the published data. To rerun the backtests, you’d also need the private quotes and strategy code.</p><details><summary>Evidence by research step</summary><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#ix1">Timing search</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#ix2">Portfolio simulation</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#ix3">Later-period results</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#ix4">Follow-up analysis</a></p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/data/period-curves.json">Cumulative chart data</a></p></details><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/orbindex.md">Complete research record</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/orbindex-public.json">Published aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/security.md#reproduce-the-checks">Reproduce the figures</a></p></section></div>
+</div></article>
+<nav class="related" aria-label="Study navigation"><a href="ror-retest.html">FX Opening Range Breakouts</a> · <a href="noise-band-momentum.html">Noise Band Momentum</a> · <a href="usdjpy-london-orb.html">London Breakout</a> · <a href="orb-setup-filters.html">US Cash Open Breakouts</a> · <a href="us500-breakout-timing.html">US500 Breakout Timing</a> · <a href="macroimpulse.html">Trading Economic News</a></nav>
+</main>
+<footer><div class="shell foot"><span>Andrew Vu · Systematic trading research</span>
+<nav aria-label="Publication information"><a href="https://www.linkedin.com/in/andrew-vu-4861b9191/">Andrew Vu on LinkedIn</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/provenance.md">Provenance</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/limitations.md">Limitations</a></nav></div></footer>
+</body>
+</html>

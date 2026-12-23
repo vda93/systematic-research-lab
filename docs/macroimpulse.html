@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Economic News | Andrew Vu</title>
+<meta name="description" content="Why I stopped trading news releases even though the historical test made money.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Trading Economic News | Andrew Vu">
+<meta property="og:description" content="Why I stopped trading news releases even though the historical test made money.">
+<meta property="og:url" content="https://vda93.github.io/systematic-research-lab/macroimpulse.html">
+<meta property="og:image" content="https://vda93.github.io/systematic-research-lab/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Systematic trading research: robustness, validation and execution">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="shell nav">
+<a class="wordmark" href="index.html">Andrew Vu <span>Research</span></a>
+<nav aria-label="Main navigation"><a href="index.html#research">Studies</a>
+<a href="index.html#method">Methods</a>
+<a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md">Evidence</a> <a href="https://github.com/vda93/systematic-research-lab">GitHub</a></nav>
+</div></header>
+<main id="content" tabindex="-1" class="shell">
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#research">Studies</a>
+<span aria-hidden="true"> / </span><span aria-current="page">Trading Economic News</span></nav>
+<article class="study-expanded"><div class="article-head">
+<p class="study-meta">Foreign exchange · Separate historical samples</p>
+<h1>Why I stopped trading the news</h1>
+<p class="lead">The strategy needed to catch the first move after an announcement. By the time my order filled, I’d often missed part of it.</p>
+<div class="study-summary"><div class="decision-panel"><p><strong>Shelved</strong></p>
+<p>The backtest made money at quoted prices. Across the brokers I tried, wider spreads and slippage took too much of the move for me to keep trading it.</p></div>
+<div class="limitation-panel"><p><strong>Main limitation.</strong></p>
+<p>I don’t have a controlled, broker-by-broker measurement of live costs. The historical tests included fewer costs than I faced in practice.</p></div></div>
+<details><summary>What I checked</summary>
+<p>I needed to know whether I could get the prices the backtest assumed. My experience with live orders was enough to make me stop.</p><p>The earlier spread test asked whether I could skip bad entries. It can’t tell me how far my own fills slipped during a release.</p>
+</details>
+<nav class="study-links" aria-label="Study shortcuts"><a href="#section-2">Trading rules</a><a href="#fit-macro-history">Performance chart</a><a href="#verification">Data and sources</a></nav></div><div class="article-layout">
+<nav class="contents" aria-label="Article contents"><strong>In this study</strong>
+<ul><li><a href="#section-1">Why I shelved this</a></li><li><a href="#section-2">Two orders around an announcement</a></li><li><a href="#section-3">What the backtest assumed</a></li><li><a href="#section-4">Why the chart starts over</a></li><li><a href="#section-5">Which trades did the spread filter skip?</a></li><li><a href="#section-6">When both sides triggered</a></li><li><a href="#verification">Data and verification</a></li></ul></nav>
+<details class="mobile-contents"><summary>In this study</summary><ul><li><a href="#section-1">Why I shelved this</a></li><li><a href="#section-2">Two orders around an announcement</a></li><li><a href="#section-3">What the backtest assumed</a></li><li><a href="#section-4">Why the chart starts over</a></li><li><a href="#section-5">Which trades did the spread filter skip?</a></li><li><a href="#section-6">When both sides triggered</a></li><li><a href="#verification">Data and verification</a></li></ul></details>
+<div class="reading"><section id="section-1">
+<h2>Why I shelved this</h2>
+<p>Just as the price started moving, the gap between bid and ask often widened. I had to buy at the ask or sell at the bid, sometimes well past the price that triggered my order.</p>
+<details><summary>What the execution evidence can support</summary>
+<p>I saw enough to drop this setup. I don’t have a verified estimate of slippage for each broker, and my experience says little about other ways of trading news.</p>
+</details>
+</section><section id="section-2">
+<h2>Two orders around an announcement</h2>
+<p>Before each release, I set a buy trigger above the market and a sell trigger below it. If the first trade hit its stop, the other order could still open a position in the opposite direction.</p>
+<figure class="figure-block">
+<span id="fit-macro-mechanics"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Two orders around an announcement" id="zoom-macro-mechanics">
+<a class="chart" href="#zoom-macro-mechanics"><img src="plots/macro-mechanics.svg" width="950" height="446" alt="Fictional two-sided order triggers with protective and possible opposite-side exits" loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-macro-mechanics">Fit chart to screen</a>
+<figcaption>Conceptual order mechanics, not a measured historical fill or price path. <a href="plots/macro-mechanics.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-3">
+<h2>What the backtest assumed</h2>
+<p>The high-impact releases in 2023–2024 produced 1,396 trades and +$4,250.48 after the spread, before commission. The open question was whether I could actually trade at those prices.</p>
+<details><summary>Why the spread filter mattered</summary>
+<p>I also tried skipping entries when the spread was wide. That cut out winning trades and left the problem of execution during the announcement unresolved.</p>
+</details>
+<figure class="figure-block">
+<span id="fit-macro-baseline"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: What the backtest assumed" id="zoom-macro-baseline">
+<a class="chart" href="#zoom-macro-baseline"><img src="plots/macro-baseline.svg" width="922" height="425" alt="Historical FX news baseline trades and spread-only results by currency pair and year" loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-macro-baseline">Fit chart to screen</a>
+<figcaption>The simulation includes the quoted spread. It doesn’t measure the price I received on a live order. <a href="plots/macro-baseline.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-4">
+<h2>Why the chart starts over</h2>
+<p>The frozen spread filter was tested on 2021 and 2022, before the 2023 and 2024 baseline in calendar time. These are separate simulations.</p>
+<details><summary>How to read the two lines</summary>
+<p>I grouped dollar results by exit month. The records don’t establish a common starting balance or risk unit. The filter ran on earlier dates, so this wasn’t a forward test.</p>
+</details>
+<figure class="figure-block">
+<span id="fit-macro-history"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Why the chart starts over" id="zoom-macro-history">
+<a class="chart" href="#zoom-macro-history"><img src="plots/macro-history.svg" width="920" height="488" alt="Two cumulative dollar paths with a reset between the earlier test and the baseline." loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-macro-history">Fit chart to screen</a>
+<figcaption>The filter earned +$2,733.57 in its own sample. The baseline earned +$4,250.48 in a different sample. Compare filters on matching dates below. <a href="plots/macro-history.svg">Open full-size figure</a></figcaption></figure>
+<p><a href="index.html#evidence">How to read the chart</a></p>
+</section><section id="section-5">
+<h2>Which trades did the spread filter skip?</h2>
+<p>Three trades dropped out under the tighter rule. All three had made money.</p>
+<details><summary>Compare the rules on the same releases</summary>
+<p>The control earned $2,741.19 across 700 closes. The tighter rule earned $2,733.57 across 697 closes. Both include spread and exclude commission.</p>
+</details>
+<figure class="figure-block">
+<span id="fit-macro-spread-filter"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: Which trades did the spread filter skip?" id="zoom-macro-spread-filter">
+<a class="chart" href="#zoom-macro-spread-filter"><img src="plots/macro-spread-filter.svg" width="922" height="425" alt="Matched spread-filter comparison showing lost winners." loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-macro-spread-filter">Fit chart to screen</a>
+<figcaption>The filter reduced profit by $7.62. Events that triggered both sides contributed the same amount under either rule. <a href="plots/macro-spread-filter.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="section-6">
+<h2>When both sides triggered</h2>
+<p>By the time the second order triggered, the first trade had already hit its stop. The reversal earned back some of that loss. Cancelling the second order would have left those events worse off.</p>
+<details><summary>Inspect the order sequence</summary>
+<p>In all 139 double triggers examined, the first trade had stopped out before the second opened. The first trades lost $287.99. The reversals recovered $188.22.</p>
+</details>
+<figure class="figure-block">
+<span id="fit-macro-sequential"></span>
+<p class="figure-note">Tap to enlarge, then swipe across the chart.</p>
+<section class="figure-scroll" tabindex="0" aria-label="Figure: When both sides triggered" id="zoom-macro-sequential">
+<a class="chart" href="#zoom-macro-sequential"><img src="plots/macro-sequential.svg" width="922" height="425" alt="First losses and partial recovery from the opposite trades." loading="lazy"></a>
+</section>
+<a class="fit-chart" href="#fit-macro-sequential">Fit chart to screen</a>
+<figcaption>The two legs together lost $99.77 before commission. <a href="plots/macro-sequential.svg">Open full-size figure</a></figcaption></figure>
+</section><section id="verification"><h2>Data and verification</h2><p>You can rebuild the charts from the published data. To rerun the backtests, you’d also need the private quotes and strategy code.</p><details><summary>Evidence by research step</summary><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#b08">Execution rules</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#b09">Historical baseline</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/evidence.md#b10">Sequential reversals</a></p><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/data/period-curves.json">Cumulative chart data</a></p></details><p><a href="https://github.com/vda93/systematic-research-lab/blob/main/studies/news-research.md">Complete research record</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/data/macro-public.json">Published aggregate data</a> · <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/security.md#reproduce-the-checks">Reproduce the figures</a></p></section></div>
+</div></article>
+<nav class="related" aria-label="Study navigation"><a href="ror-retest.html">FX Opening Range Breakouts</a> · <a href="noise-band-momentum.html">Noise Band Momentum</a> · <a href="usdjpy-london-orb.html">London Breakout</a> · <a href="orb-setup-filters.html">US Cash Open Breakouts</a> · <a href="us500-breakout-timing.html">US500 Breakout Timing</a> · <a href="orbindex.html">Global Index Breakouts</a></nav>
+</main>
+<footer><div class="shell foot"><span>Andrew Vu · Systematic trading research</span>
+<nav aria-label="Publication information"><a href="https://www.linkedin.com/in/andrew-vu-4861b9191/">Andrew Vu on LinkedIn</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/provenance.md">Provenance</a> <a href="https://github.com/vda93/systematic-research-lab/blob/main/docs/limitations.md">Limitations</a></nav></div></footer>
+</body>
+</html>

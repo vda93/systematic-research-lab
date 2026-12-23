@@ -1,12 +1,19 @@
-# What the evidence supports
+# Limits of the curated public research
 
-- Every observation is synthetic. There is no real trading ledger, vendor feed, market forecast or evidence of a tradable edge.
-- The concentration example was deliberately constructed to fail. It demonstrates arithmetic, grouping and decision discipline rather than discovering a phenomenon.
-- The calibration audits one artificial AR(1) family at fixed parameters. Its 80 trials are a finite Monte Carlo diagnostic. All specified methods under-cover nominal 95% in this run; this does not prove that block bootstrap always fails or that one length is generally optimal.
-- The supplied paths have explicit close-date net amounts, not portfolio NAV, flows, marked exposure or executable prices. CAGR, annualized Sharpe, account pass probabilities and economic viability are not inferred.
-- Event correspondence does not regenerate opportunities after changed exits, position overlap or risk constraints. No production strategy, position-sizing engine or broker integration is included.
-- Same-date record keys impose deterministic ordering for drawdown. Intraday timing is absent. Known synthetic costs are teaching inputs; financing and realistic fill costs are not modeled.
-- Results are conditional on the protocol and implementation. Cross-platform CI provides engineering evidence, not independent scientific replication or a proof of statistical coverage.
-- Hashes establish replay identity. They do not confer an earlier timestamp, establish unseen-data access or turn a constructed recipe into prospective validation.
+These case studies report selected completed private research. The public repository can verify aggregate consistency, source claims, software examples and presentational figures, but cannot independently rerun the historical market strategies without the private data, trade records and exact implementations.
 
-Natural extensions would be a separately governed empirical study using redistributable data, a broader predeclared calibration grid with uncertainty on coverage, and additional inferential methods such as studentized intervals. They would create new evidence; none is implied by this release.
+Discovery, validation, previously inspected out-of-sample periods, spent holdouts, invalid economic-calendar universes and not-run experiments must remain distinguishable. A passing implementation-parity gate is not a claim of post-cost profit, broker portability or live deployment eligibility.
+
+Matched event studies can reduce specified observational differences but do not randomize market events or prove causality. Search over correlated configurations, reused historical samples, small paired samples and model-selection effects restrict generalization. Invalid input data cannot establish an economic pass or a clean strategy failure.
+
+R-space outcomes, price-space outcomes, monetary profit factor, commission, financing and realized brokerage execution are different objects. Numerical precision or a reproducible chart cannot recover absent fills or independently authenticate a private report.
+
+The featured [ORBINDEX study](../studies/orbindex.md) was chosen after a large correlated development search. Its later 2024–2026 comparison carries possible prior historical exposure; the underlying custom-symbol physical template is not the full historical Exness broker contract. All fixed-lot EUR scenarios were negative in the later period, but broker-net accounting and a calibrated alpha significance claim remain unqualified. Subsequent quote-path forensics cannot retrospectively restore independent OOS status.
+
+## Synthetic methods appendix
+
+The [synthetic study](study.md) deliberately generates artificial concentration and inference examples. Its 80 Monte Carlo trials reflect one finite calibration experiment, not historical trading performance or a general coverage guarantee. Deterministic hashes show repeatability, not future alpha.
+
+## Publication scope
+
+The [publication record](provenance.md#publication-history-and-rights) explains which materials readers can reuse and which inputs remain private.

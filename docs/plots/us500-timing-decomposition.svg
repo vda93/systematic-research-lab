@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 504" role="img" font-family="Arial, sans-serif">
+<title>Why recorded expectancy fell</title>
+<rect x="0" y="0" width="1120" height="504" fill="#ffffff" stroke="none"/>
+<text x="34" y="44" font-size="31" fill="#182737" font-weight="700" text-anchor="start">Why recorded expectancy fell</text>
+<text x="34" y="76" font-size="19" fill="#455b69" font-weight="400" text-anchor="start">Symmetric arithmetic decomposition | change in raw R per trade</text>
+<rect x="35" y="99" width="20" height="17" fill="#215e79" stroke="none"/>
+<text x="64" y="113" font-size="18" fill="#455b69" font-weight="400" text-anchor="start">Contribution (R/trade)</text>
+<line x1="354" y1="137" x2="354" y2="426" stroke="#d7e1e7" stroke-width="1"/>
+<text x="354" y="134" font-size="16" fill="#455b69" font-weight="400" text-anchor="middle">-0.150000</text>
+<line x1="529" y1="137" x2="529" y2="426" stroke="#d7e1e7" stroke-width="1"/>
+<text x="529" y="134" font-size="16" fill="#455b69" font-weight="400" text-anchor="middle">-0.100000</text>
+<line x1="703" y1="137" x2="703" y2="426" stroke="#d7e1e7" stroke-width="1"/>
+<text x="703" y="134" font-size="16" fill="#455b69" font-weight="400" text-anchor="middle">-0.050000</text>
+<line x1="877" y1="137" x2="877" y2="426" stroke="#182737" stroke-width="2"/>
+<text x="877" y="134" font-size="16" fill="#455b69" font-weight="400" text-anchor="middle">0.000000</text>
+<text x="34" y="176" font-size="21" fill="#182737" font-weight="600" text-anchor="start">Win/loss frequency</text>
+<rect x="397" y="158" width="480" height="17" fill="#215e79" stroke="none"/>
+<text x="1084" y="173" font-size="19" fill="#182737" font-weight="500" text-anchor="end">-0.137835</text>
+<line x1="34" y1="211" x2="1084" y2="211" stroke="#d7e1e7" stroke-width="1"/>
+<text x="34" y="248" font-size="21" fill="#182737" font-weight="600" text-anchor="start">Average winning size</text>
+<rect x="877" y="230" width="14" height="17" fill="#215e79" stroke="none"/>
+<text x="1084" y="245" font-size="19" fill="#182737" font-weight="500" text-anchor="end">+0.004154</text>
+<line x1="34" y1="283" x2="1084" y2="283" stroke="#d7e1e7" stroke-width="1"/>
+<text x="34" y="320" font-size="21" fill="#182737" font-weight="600" text-anchor="start">Average loss magnitude</text>
+<rect x="877" y="302" width="13" height="17" fill="#215e79" stroke="none"/>
+<text x="1084" y="317" font-size="19" fill="#182737" font-weight="500" text-anchor="end">+0.003867</text>
+<line x1="34" y1="355" x2="1084" y2="355" stroke="#d7e1e7" stroke-width="1"/>
+<text x="34" y="392" font-size="21" fill="#182737" font-weight="600" text-anchor="start">Total change</text>
+<rect x="425" y="374" width="452" height="17" fill="#215e79" stroke="none"/>
+<text x="1084" y="389" font-size="19" fill="#182737" font-weight="500" text-anchor="end">-0.129814</text>
+<line x1="34" y1="427" x2="1084" y2="427" stroke="#d7e1e7" stroke-width="1"/>
+<text x="34" y="484" font-size="17" fill="#455b69" font-weight="400" text-anchor="start">Descriptive attribution, not a causal or independently significant structural break.</text>
+</svg>
